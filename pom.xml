@@ -9,11 +9,11 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>11</maven.compiler.source>
-    <maven.compiler.target>11</maven.compiler.target>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
 
     <!-- Default: holder de andre utviklerne på JavaFX 11 -->
-    <javafx.version>11</javafx.version>
+    <javafx.version>21</javafx.version>
     <!-- settes av profiler under til mac/win/linux -->
     <javafx.platform></javafx.platform>
   </properties>
@@ -22,7 +22,7 @@
   <dependencies>
     <dependency>
       <groupId>org.openjfx</groupId>
-      <artifactId>javafx-controls</artifactId>
+      <artifactId>javafx-controls</artifactId>  
       <version>${javafx.version}</version>
       <classifier>${javafx.platform}</classifier>
     </dependency>
