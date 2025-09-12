@@ -26,6 +26,14 @@
       <version>${javafx.version}</version>
       <classifier>${javafx.platform}</classifier>
     </dependency>
+
+  <dependency>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-fxml</artifactId>
+        <version>21.0.2</version>
+        <classifier>${javafx.platform}</classifier>
+    </dependency>
+
     <dependency>
       <groupId>org.openjfx</groupId>
       <artifactId>javafx-graphics</artifactId>
@@ -58,6 +66,7 @@
           <modules>
             <module>javafx.controls</module>
             <module>javafx.graphics</module>
+            <module>javafx-fxml</module>
           </modules>
         </configuration>
       </plugin>
