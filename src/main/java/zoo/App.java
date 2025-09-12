@@ -1,4 +1,4 @@
-package org.openjfx;
+package zoo;
 
 import javafx.application.Application;
 import javafx.scene.Scene;

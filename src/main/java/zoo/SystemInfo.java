@@ -1,4 +1,4 @@
-package org.openjfx;
+package zoo;
 
 public class SystemInfo {
 
