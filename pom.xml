@@ -40,7 +40,13 @@
       <version>${javafx.version}</version>
       <classifier>${javafx.platform}</classifier>
     </dependency>
-    <!-- Legg evt. til javafx-fxml/media/web med samme mønster -->
+      <dependency>
+          <groupId>org.junit.jupiter</groupId>
+          <artifactId>junit-jupiter</artifactId>
+          <version>RELEASE</version>
+          <scope>test</scope>
+      </dependency>
+      <!-- Legg evt. til javafx-fxml/media/web med samme mønster -->
   </dependencies>
 
   <build>
