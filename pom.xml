@@ -52,7 +52,7 @@
         <artifactId>javafx-maven-plugin</artifactId>
         <version>0.0.8</version>
         <configuration>
-          <mainClass>zoo.App</mainClass>
+          <mainClass>zoo.ui.App</mainClass>
           <launcher>app</launcher>
           <stripNativeCommands>true</stripNativeCommands>
           <modules>
