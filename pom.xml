@@ -78,7 +78,7 @@
       </activation>
       <properties>
         <javafx.platform>mac-aarch64</javafx.platform>
-        <javafx.version>23</javafx.version>
+        <javafx.version>21</javafx.version>
       </properties>
     </profile>
 
@@ -93,7 +93,7 @@
       </activation>
       <properties>
         <javafx.platform>mac</javafx.platform>
-        <javafx.version>11</javafx.version>
+        <javafx.version>21</javafx.version>
       </properties>
     </profile>
 
@@ -105,7 +105,7 @@
       </activation>
       <properties>
         <javafx.platform>win</javafx.platform>
-        <javafx.version>11</javafx.version>
+        <javafx.version>21</javafx.version>
       </properties>
     </profile>
 
@@ -117,7 +117,7 @@
       </activation>
       <properties>
         <javafx.platform>linux</javafx.platform>
-        <javafx.version>11</javafx.version>
+        <javafx.version>21</javafx.version>
       </properties>
     </profile>
   </profiles>
