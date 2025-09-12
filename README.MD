@@ -13,7 +13,10 @@ This folder contains the actual coding project, following the standard Maven str
 
 ### Dependencies
 - Java version 21  
-- OpenJFX version 21  
+- OpenJFX version 21
+- Jacoco version 0.8.11
+- Maven compiler plugin version 3.11.0
+- Javafx maven plugin version 0.0.8
 
 ---
 
