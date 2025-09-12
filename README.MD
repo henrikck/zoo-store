@@ -1,7 +1,6 @@
 ### Link to eclipse che
 
-[Open repository in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2502.git?new)
-
+[![Open in Eclipse Che](https://img.shields.io/badge/Open%20in-Eclipse%20Che-blue?logo=eclipseche)](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2502.git?new)
 ### The project is in
 
 ### Dependencies
