@@ -7,6 +7,8 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import zoo.core.utils.SystemInfo;
 
+import javafx.fxml.FXMLLoader;
+
 
 /**
  * JavaFX App
@@ -14,13 +16,11 @@ import zoo.core.utils.SystemInfo;
 public class App extends Application {
 
     @Override
-    public void start(Stage stage) {
-        var javaVersion = SystemInfo.javaVersion();
-        var javafxVersion = SystemInfo.javafxVersion();
-
-        var label = new Label("Hello, JavaFX " + javafxVersion + ", running on Java " + javaVersion + ".");
-        var scene = new Scene(new StackPane(label), 640, 480);
+    public void start(Stage stage) throws Exception {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("ZooMainView.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
         stage.setScene(scene);
+        stage.setTitle("JavaFX + Scene Builder");
         stage.show();
     }
 
