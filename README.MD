@@ -12,7 +12,7 @@
   - add: 
   - fix:
   - doc:
-- followed by a space and then a short description all in lowercase
+- followed by a space and then a short description. All in lowercase
 - The git commit message should not end with punctuation
 - New features and fixes should be done on its own branch and then be merged using a pull request, requiring at least one code review before being merged.
 - Small changes to docs can be commited directly to main, but use common sense and caution
