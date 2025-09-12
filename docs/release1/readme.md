@@ -32,6 +32,11 @@ Bedre brukeropplevelse: bilder, filtrering, søk, kategorier.
 På sikt: støtte for f.eks. brukerprofiler, rabatter og database-lagring i stedet for fil.
 
 
+Her ligger illustrerende skjermbilde: 
+
+src\test\resources\ZooStore.jpg
+
+
 
 ## Brukerhistorie 1
 Johannes Ulvang driver Stockholm Dyrehage. Tigeren de har, som heter Thomas, begynner å bli gammel, så Johannes måtte dessverre avlive ham forrige torsdag. Johannes trenger derfor en ny tiger, men han har lyst til å skaffe to nye tigere. Han fant heldigvis nettsiden vår og bestemte seg for å bestille to tigere. Da Johannes var inne på appen, så han at det også ble solgt løver. Løver er noe Johannes alltid har drømt om å ha i dyreparken sin. Han bestemte seg derfor for å kjøpe fire løver. Johannes synes denne appen var veldig intuitiv og enkel å forstå. Han anbefaler den derfor til sine kollegaer!

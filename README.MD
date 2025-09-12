@@ -6,7 +6,7 @@
 ---
 
 ### The project is in
-📂 `src/`  
+`src/`  
 This folder contains the actual coding project, following the standard Maven structure.
 
 ---
