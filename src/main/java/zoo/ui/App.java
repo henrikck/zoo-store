@@ -1,14 +1,9 @@
 package zoo.ui;
 
 import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
-import zoo.core.utils.SystemInfo;
-
 import javafx.fxml.FXMLLoader;
-
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 /**
  * JavaFX App
