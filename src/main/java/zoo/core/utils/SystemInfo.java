@@ -1,4 +1,4 @@
-package zoo;
+package zoo.core.utils;
 
 public class SystemInfo {
 
