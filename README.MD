@@ -5,6 +5,16 @@
 ### The project is in
 
 ### Dependencies
-- Java version 17
-- Openjfx version 11
+- Java version 21
+- Openjfx version 21
+
+### Git standards
+- Every commit message should start with either
+  - add: 
+  - fix:
+  - doc:
+- followed by a space and then a short description all in lowercase
+- The git commit message should not end with punctuation
+- New features and fixes should be done on its own branch and then be merged using a pull request, requiring at least one code review before being merged.
+- Small changes to docs can be commited directly to main, but use common sense and caution
 

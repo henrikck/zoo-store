@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+
+<AnchorPane prefHeight="456.0" prefWidth="615.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Button layoutX="242.0" layoutY="163.0" mnemonicParsing="false" prefHeight="66.0" prefWidth="131.0" text="Kjøp Løve">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Button>
+      <Text layoutX="166.0" layoutY="68.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ZOO STORE" wrappingWidth="266.9375">
+         <font>
+            <Font size="50.0" />
+         </font>
+      </Text>
+      <Text layoutX="14.0" layoutY="211.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Løve" wrappingWidth="114.4375">
+         <font>
+            <Font size="37.0" />
+         </font>
+      </Text>
+      <Text layoutX="17.0" layoutY="289.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tiger" wrappingWidth="108.4375">
+         <font>
+            <Font size="40.0" />
+         </font>
+      </Text>
+      <Button layoutX="242.0" layoutY="242.0" mnemonicParsing="false" prefHeight="66.0" prefWidth="131.0" text="Kjøp Tiger">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Button>
+      <Text layoutX="127.0" layoutY="159.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Pris:" wrappingWidth="114.4375">
+         <font>
+            <Font size="40.0" />
+         </font>
+      </Text>
+      <Text layoutX="125.0" layoutY="209.0" strokeType="OUTSIDE" strokeWidth="0.0" text="500kr" wrappingWidth="114.4375">
+         <font>
+            <Font size="37.0" />
+         </font>
+      </Text>
+      <Text layoutX="125.0" layoutY="288.0" strokeType="OUTSIDE" strokeWidth="0.0" text="600kr" wrappingWidth="114.4375">
+         <font>
+            <Font size="37.0" />
+         </font>
+      </Text>
+      <Text layoutX="424.0" layoutY="151.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Antall:" wrappingWidth="114.4375">
+         <font>
+            <Font size="40.0" />
+         </font>
+      </Text>
+      <Text layoutX="460.0" layoutY="210.0" strokeType="OUTSIDE" strokeWidth="0.0" text="8" wrappingWidth="114.4375">
+         <font>
+            <Font size="40.0" />
+         </font>
+      </Text>
+      <Text layoutX="460.0" layoutY="289.0" strokeType="OUTSIDE" strokeWidth="0.0" text="8" wrappingWidth="114.4375">
+         <font>
+            <Font size="40.0" />
+         </font>
+      </Text>
+      <Text layoutX="299.0" layoutY="366.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sum: " wrappingWidth="114.4375">
+         <font>
+            <Font size="40.0" />
+         </font>
+      </Text>
+      <Text layoutX="413.0" layoutY="366.0" strokeType="OUTSIDE" strokeWidth="0.0" text="10000" wrappingWidth="161.9375">
+         <font>
+            <Font size="40.0" />
+         </font>
+      </Text>
+      <Button layoutX="413.0" layoutY="376.0" mnemonicParsing="false" prefHeight="66.0" prefWidth="131.0" text="Betal">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>
