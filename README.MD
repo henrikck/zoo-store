@@ -15,7 +15,7 @@ This folder contains the actual coding project, following the standard Maven str
 ### How to run?
 You can run the project by running 
 `mvn javafx:run`
-while in the main project folder
+while in the main project folder.
 
 ---
 
