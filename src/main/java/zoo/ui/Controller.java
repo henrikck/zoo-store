@@ -12,6 +12,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import zoo.core.Animal;
 import zoo.core.Animal.Diet;
+import zoo.core.utils.ZooHelper;
 import zoo.core.Cart;
 import zoo.core.Filter;
 
@@ -22,7 +23,7 @@ public class Controller {
 
 
     private static final int COLS = 2;
-    private final List<Animal> animals = new ArrayList<>();
+    private List<Animal> animals = ZooHelper.generateAnimalsFromJSON();
     private final Map<Animal, List<Node>> nodesByAnimal = new HashMap<>();
     private final Cart cart = new Cart();
     @FXML
@@ -43,19 +44,10 @@ public class Controller {
 
     @FXML
     public void initialize() {
-
-        animals.addAll(List.of(
-                new Animal("Løve", 10000, Diet.CARNIVORE),
-                new Animal("Tiger", 12000, Diet.CARNIVORE),
-                new Animal("Nesehorn", 8000, Diet.HERBIVORE),
-                new Animal("Elefant", 5000, Diet.HERBIVORE),
-                new Animal("Zebra", 1000, Diet.HERBIVORE),
-                new Animal("Sjiraff", 7000, Diet.HERBIVORE)));
-
-
+        System.out.println(animals);
         Map<Cell, List<Node>> byCell = grid.getChildren().stream()
                 .collect(Collectors.groupingBy(n -> new Cell(colOf(n), rowOf(n))));
-
+        
         List<Cell> cellsInVisualOrder = new ArrayList<>(byCell.keySet());
         cellsInVisualOrder.sort(Comparator
                 .comparingInt((Cell c) -> c.row)

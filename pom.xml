@@ -47,6 +47,17 @@
           <scope>test</scope>
       </dependency>
       <!-- Legg evt. til javafx-fxml/media/web med samme mønster -->
+      <dependency>
+          <groupId>com.fasterxml.jackson.core</groupId>
+          <artifactId>jackson-databind</artifactId>
+          <version>2.17.1</version> <!-- Use the latest stable version -->
+      </dependency>
+      <!-- https://mvnrepository.com/artifact/commons-io/commons-io -->
+      <dependency>
+          <groupId>commons-io</groupId>
+          <artifactId>commons-io</artifactId>
+          <version>2.20.0</version>
+      </dependency>
   </dependencies>
 
   <build>

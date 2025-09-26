@@ -2,13 +2,19 @@ package zoo.core;
 
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class Animal {
     private final String species;
     private final int price;
     private final Diet diet;
     private final String description;
+    private String imagePath;
 
-    public Animal(String species, int price, Diet diet) {
+    
+    @JsonCreator
+    public Animal(@JsonProperty("species") String species, @JsonProperty("price") int price, @JsonProperty("diet") Diet diet, @JsonProperty("imagePath") String imagePath) {
         this.species = species;
         this.price = price;
         this.diet = diet;
@@ -18,7 +24,7 @@ public class Animal {
     public String getDisplayName() {
         return species;
     }
-
+    
     public int getPrice() {
         return price;
     }
@@ -74,5 +80,9 @@ public class Animal {
         public String getDisplayName() {
             return displayName;
         }
+    }
+    
+    public String getImagePath() {
+        return imagePath;
     }
 }
