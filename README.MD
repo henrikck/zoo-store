@@ -3,11 +3,19 @@
 ### Link to Eclipse Che
 [![Open in Eclipse Che](https://img.shields.io/badge/Open%20in-Eclipse%20Che-blue?logo=eclipseche)](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2502.git?new)
 
+
 ---
 
 ### The project is in
 `src/`  
 This folder contains the actual coding project, following the standard Maven structure.
+
+---
+
+### How to run?
+You can run the project by running 
+`mvn javafx:run`
+while in the main project folder
 
 ---
 
