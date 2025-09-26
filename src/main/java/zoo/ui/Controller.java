@@ -50,6 +50,8 @@ public class Controller {
 
     @FXML
     public void initialize() {
+        updateCartCounter();
+
         Map<Cell, List<Node>> byCell = grid.getChildren().stream()
                 .collect(Collectors.groupingBy(n -> new Cell(colOf(n), rowOf(n))));
         
