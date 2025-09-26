@@ -4,15 +4,13 @@
 
 ZOO appen skal være en nettbutikk der man kan kjøpe forksjellige dyr.
 
-## Kort sikt (versjon 2.x)
+## Mål for siste release 
 
+Kunne logge in som en bruker
 
+Oppdatere UI på handlekurv
 
-
-## Lang sikt (versjon 2.x og videre)
-
-
-
+Legge til en progressbar som viser når man har oppnådd frifrakt 
 
 
 
