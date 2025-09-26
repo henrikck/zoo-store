@@ -30,7 +30,7 @@ Miriam Johanson jobber i Kristiansand Dyrepark. Løven deres, Andreas, begynner 
 ## Brukerhistorie 3
 Johannes Ulvang var superfornøyd med sin første opplevelse av appen vår, og han trengte nå å kjøpe flere dyr. Da han åpnet appen denne gangen, oppdaget han at den var fullstendig redesignet! Layouten var tydeligere, og de nye bildene gjorde det mye mer intuitivt å handle. Han satte spesielt pris på den forbedrede handlekurven.
 
-Denne gangen ønsket Johannes å kjøpe 7 zebraer, siden løvene han kjøpte tidligere måtte ha noe å jakte på av og til. Men ved en feil trykket han inn 8 zebraer. Heldigvis fant han enkelt en knapp for å fjerne et dyr fra handlekurven. Noe som gjorde opplevelsen enda bedre enn sist.
+Johannes var ganske usikker på hvor mange zebraer han ville ha, han la til og fjernet de. Til slutt fant han ut at han ville ha 7 zebraer, siden løvene han kjøpte tidligere måtte ha noe å jakte på av og til. Men ved en feil trykket han inn 8 zebraer. Heldigvis fant han enkelt en knapp for å fjerne et dyr fra handlekurven. Noe som gjorde opplevelsen enda bedre enn sist.
 
 
 ## Brukerhistorie 4
