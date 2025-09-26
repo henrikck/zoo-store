@@ -60,6 +60,9 @@ public class Cart {
         return cartItems.entrySet().stream().mapToInt(entry -> entry.getKey().getPrice() * entry.getValue()).sum();
     }
 
+    public int getTotalAmount() {
+        return cartItems.entrySet().stream().mapToInt(entry -> entry.getValue()).sum();
+    }
 
     public String getFormattedTotal() {
         return getTotalPrice() + " kr";

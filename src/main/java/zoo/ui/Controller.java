@@ -7,7 +7,9 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.scene.shape.Circle;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import zoo.core.Animal;
@@ -41,10 +43,13 @@ public class Controller {
         return r == null ? 0 : r;
     }
 
+    @FXML
+    private Label cartItemCount;
+    @FXML
+    private Circle cartItemCountCircle;
 
     @FXML
     public void initialize() {
-        System.out.println(animals);
         Map<Cell, List<Node>> byCell = grid.getChildren().stream()
                 .collect(Collectors.groupingBy(n -> new Cell(colOf(n), rowOf(n))));
         
@@ -181,10 +186,21 @@ public class Controller {
             }
             System.out.println("Totalt: " + cart.getFormattedTotal() + " (" + cart.getTotalItems() + " dyr)");
         }
+        updateCartCounter();
 
         System.out.println("==================");
     }
 
+    private void updateCartCounter() {
+        if (cart.isEmpty()) {
+            cartItemCount.setVisible(false);
+            cartItemCountCircle.setVisible(false);
+        } else {
+            cartItemCount.setVisible(true);
+            cartItemCountCircle.setVisible(true);
+            cartItemCount.setText(Integer.toString(cart.getTotalAmount()));
+        }
+    }
 
     private static final class Cell {
         final int col;
