@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 public class FileHandling {
     
+    // Used tutorial at https://www.w3schools.com/java/java_files_write.asp
     public static void saveCartToFile(int lionAmount, int tigerAmount , String filename) {
         try {
             FileWriter cartFile = new FileWriter(filename);
@@ -16,7 +17,9 @@ public class FileHandling {
             e.printStackTrace();
         }
     }
-
+    // Tutorial end
+    
+    // Used tutorial at https://www.w3schools.com/java/java_files_read.asp
     public static int[] loadCartFromFile(String filename) {
         try {
             File cartFile = new File(filename);
@@ -34,6 +37,8 @@ public class FileHandling {
         return new int[2]; // TODO need better error handling here if file reading fails
 
     }
+    // Tutorial end
+    
     public static int[] parseCartData(String data) {
         int[] output = new int[2];
         String[] list = data.split(",");

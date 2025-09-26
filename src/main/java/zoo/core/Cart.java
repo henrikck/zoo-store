@@ -1,27 +1,101 @@
 package zoo.core;
 
+import java.util.HashMap;
+import java.util.Map;
+
+
 public class Cart {
 
-    private int numberOfLions;
-    private int numberOfTigers;
+    private final Map<Animal, Integer> cartItems = new HashMap<>();
 
-    public int getNumberOfLions() {
-        return numberOfLions;
+
+    public void addItem(Animal animal) {
+
+        Animal existingAnimal = findExistingAnimal(animal);
+        if (existingAnimal != null) {
+            cartItems.put(existingAnimal, cartItems.get(existingAnimal) + 1);
+        } else {
+            cartItems.put(animal, 1);
+        }
     }
 
-    public int getNumberOfTigers() {
-        return numberOfTigers;
+
+    public void removeItem(Animal animal) {
+        Animal existingAnimal = findExistingAnimal(animal);
+        if (existingAnimal != null) {
+            int currentQuantity = cartItems.get(existingAnimal);
+            if (currentQuantity > 1) {
+                cartItems.put(existingAnimal, currentQuantity - 1);
+            } else {
+                cartItems.remove(existingAnimal);
+            }
+        }
     }
 
-    public void addLion() {
-        numberOfLions += 1;
+
+    public void removeAllOfItem(Animal animal) {
+        Animal existingAnimal = findExistingAnimal(animal);
+        if (existingAnimal != null) {
+            cartItems.remove(existingAnimal);
+        }
     }
 
-    public void addTiger() {
-        numberOfTigers += 1;
+
+    private Animal findExistingAnimal(Animal animal) {
+        return cartItems.keySet().stream().filter(existingAnimal -> existingAnimal.equals(animal)).findFirst().orElse(null);
     }
 
-    public String getTotal() {
-        return String.valueOf(numberOfLions * 500 + numberOfTigers * 600);
+
+    public Map<Animal, Integer> getCartItems() {
+        return new HashMap<>(cartItems);
+    }
+
+
+    public int getTotalItems() {
+        return cartItems.values().stream().mapToInt(Integer::intValue).sum();
+    }
+
+
+    public int getTotalPrice() {
+        return cartItems.entrySet().stream().mapToInt(entry -> entry.getKey().getPrice() * entry.getValue()).sum();
+    }
+
+
+    public String getFormattedTotal() {
+        return getTotalPrice() + " kr";
+    }
+
+
+    public void clear() {
+        cartItems.clear();
+    }
+
+
+    public boolean isEmpty() {
+        return cartItems.isEmpty();
+    }
+
+
+    public String getSummary() {
+        if (isEmpty()) {
+            return "Tom handlekurv";
+        }
+
+        StringBuilder summary = new StringBuilder();
+        summary.append("Handlekurv (").append(getTotalItems()).append(" dyr):\n");
+
+        for (Map.Entry<Animal, Integer> entry : cartItems.entrySet()) {
+            Animal animal = entry.getKey();
+            Integer quantity = entry.getValue();
+            summary.append("- ").append(quantity).append("x ").append(animal.getDisplayName()).append(" (").append(animal.getPrice()).append(" kr hver)\n");
+        }
+
+        summary.append("Total: ").append(getFormattedTotal());
+        return summary.toString();
+    }
+
+    @Override
+    public String toString() {
+        return getSummary();
     }
 }
