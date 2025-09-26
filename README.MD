@@ -72,25 +72,32 @@ while in the main project folder.
 
 ## Arkitektur
 
-Vår applikasjon består av tre hoveddeler:
+Prosjektet består av tre hovedpakker:
 
-- **UI**: JavaFX-klasser for visning og interaksjon (f.eks. `ShopController`, `CartController`)
-- **Logikk**: Domeneklasser som håndterer funksjonalitet (`Cart`, `Filter`, `Animal`)
-- **Data**: JSON-filer med dyredata, som lastes inn via `Animals`-klassen
+- **core**: Domenelogikk (`Animal`, `Cart`, `Filter`, `Item`) + hjelpeklasser (`ZooHelper`/`FileHandling`, `SystemInfo`)
+- **ui**: JavaFX-brukergrensesnitt (`App`, `Controller`, `CartController`) og FXML-filer
+- **resources**: statiske ressurser som `animals.json` og bilder
 
 ```mermaid
 classDiagram
-    class ShopController
+    class Controller
     class CartController
+    class App
     class Cart
     class Animal
+    class Item
     class Filter
-    class Animals
+    class ZooHelper
 
-    ShopController --> CartController
-    ShopController --> Filter
-    ShopController --> Animal
+    Controller --> Filter
+    Controller --> Animal
+    Controller --> Cart
     CartController --> Cart
     Cart --> Animal
-    Animals --> Animal
+    Cart --> Item
+    ZooHelper --> Animal : creates from JSON
+    App --> Controller
+    App --> CartController
+
+
 
