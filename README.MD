@@ -69,3 +69,28 @@ while in the main project folder.
 - Small documentation changes can be committed directly to `main`, but use common sense and caution.  
 
 ---
+
+## Arkitektur
+
+Vår applikasjon består av tre hoveddeler:
+
+- **UI**: JavaFX-klasser for visning og interaksjon (f.eks. `ShopController`, `CartController`)
+- **Logikk**: Domeneklasser som håndterer funksjonalitet (`Cart`, `Filter`, `Animal`)
+- **Data**: JSON-filer med dyredata, som lastes inn via `Animals`-klassen
+
+```mermaid
+classDiagram
+    class ShopController
+    class CartController
+    class Cart
+    class Animal
+    class Filter
+    class Animals
+
+    ShopController --> CartController
+    ShopController --> Filter
+    ShopController --> Animal
+    CartController --> Cart
+    Cart --> Animal
+    Animals --> Animal
+
