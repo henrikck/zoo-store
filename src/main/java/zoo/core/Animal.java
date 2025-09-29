@@ -19,6 +19,7 @@ public class Animal {
         this.price = price;
         this.diet = diet;
         this.description = generateDescription();
+        this.imagePath = imagePath;
     }
 
     public String getDisplayName() {

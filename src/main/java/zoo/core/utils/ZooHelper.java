@@ -10,7 +10,16 @@ import org.apache.commons.io.FileUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import javafx.geometry.Pos;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import zoo.core.Animal;
 
 public class ZooHelper {
@@ -53,4 +62,58 @@ public class ZooHelper {
         }
     }
     // END OF CHATGPT GENERATION
+
+    public static GridPane generateGridPaneFromAnimals(List<Animal> animals) {
+        GridPane gridPane = new GridPane();
+
+        final int COLUMNS = 2;
+        int counter = 0;
+
+        // Gridpane settings
+        gridPane.setAlignment(Pos.CENTER);
+        gridPane.setHgap(20);
+        gridPane.setVgap(20);
+        gridPane.setId("grid");
+ 
+        for (Animal animal : animals) {
+            // Making Javafx elements using animal properties
+            Text speciesText = new Text(animal.getDisplayName());
+            Text priceText = new Text(String.valueOf(animal.getPrice()));
+            ImageView animalImage = new ImageView(getImageFromPath(animal.getImagePath()));
+            ImageView buttonImage = new ImageView(getImageFromPath("src/main/resources/zoo/ui/pictures/add-icon.png"));
+            Button button = new Button();
+            VBox vBox = new VBox();
+            HBox hBox = new HBox();
+
+            vBox.getChildren().addAll(speciesText, priceText, button);
+            hBox.getChildren().addAll(vBox, animalImage);
+
+            // Javafx element settings
+            animalImage.setFitWidth(160);
+            animalImage.setFitHeight(120);
+            buttonImage.setFitHeight(40);
+            buttonImage.setFitWidth(40);
+            button.setGraphic(buttonImage);
+
+            gridPane.add(hBox, counter % COLUMNS, counter / 2);
+            counter++;
+        }
+        return gridPane;
+    }
+
+    // TUTORIAL https://stackoverflow.com/questions/24986776/how-do-i-get-all-nodes-in-a-parent-in-javafx
+    public static ArrayList<Node> getAllNodes(Parent root) {
+        ArrayList<Node> nodes = new ArrayList<Node>();
+        addAllDescendents(root, nodes);
+        return nodes;
+    }
+
+    private static void addAllDescendents(Parent parent, ArrayList<Node> nodes) {
+        for (Node node : parent.getChildrenUnmodifiable()) {
+            nodes.add(node);
+            if (node instanceof Parent)
+                addAllDescendents((Parent)node, nodes);
+        }
+    }
+    // TUTORIAL END
 }
