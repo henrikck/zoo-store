@@ -1,36 +1,36 @@
 [
     {
-    "species":"lion",
+    "species":"Lion",
     "price":"10000",
     "diet":"CARNIVORE",
     "imagePath":"src/main/resources/zoo/ui/pictures/Lion.png"
     },
     {
-    "species":"tiger",
+    "species":"Tiger",
     "price":"12000",
     "diet":"CARNIVORE",
     "imagePath":"src/main/resources/zoo/ui/pictures/Tiger.png"
     },
     {
-    "species":"elephant",
+    "species":"Elephant",
     "price":"5000",
     "diet":"HERBIVORE",
     "imagePath":"src/main/resources/zoo/ui/pictures/Elefant.png"
     },
     {
-    "species":"zebra",
+    "species":"Zebra",
     "price":"1000",
     "diet":"HERBIVORE",
     "imagePath":"src/main/resources/zoo/ui/pictures/Zebra.png"
     },
     {
-    "species":"rhino",
+    "species":"Rhino",
     "price":"8000",
     "diet":"HERBIVORE",
     "imagePath":"src/main/resources/zoo/ui/pictures/Nesehorn.png"
     },
     {
-    "species":"giraffe",
+    "species":"Giraffe",
     "price":"7000",
     "diet":"HERBIVORE",
     "imagePath":"src/main/resources/zoo/ui/pictures/Sjiraff.png"

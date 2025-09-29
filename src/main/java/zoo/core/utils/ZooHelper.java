@@ -10,6 +10,7 @@ import org.apache.commons.io.FileUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -35,9 +36,11 @@ public class ZooHelper {
         }
 
         ObjectMapper mapper = new ObjectMapper();
-        List<Animal> dyrFraJSON = new ArrayList<Animal>() {};
+        List<Animal> dyrFraJSON = new ArrayList<Animal>() {
+        };
         try {
-            dyrFraJSON =  mapper.readValue(JSONString, new TypeReference<List<Animal>>() {});
+            dyrFraJSON = mapper.readValue(JSONString, new TypeReference<List<Animal>>() {
+            });
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -49,7 +52,7 @@ public class ZooHelper {
         return dyrFraJSON;
     }
     // END OF PARTIAL TUTORIAL HELP
-    
+
     // GENERATED USING CHATGPT
     public static Image getImageFromPath(String path) {
         try {
@@ -74,11 +77,11 @@ public class ZooHelper {
         gridPane.setHgap(20);
         gridPane.setVgap(20);
         gridPane.setId("grid");
- 
+
         for (Animal animal : animals) {
             // Making Javafx elements using animal properties
             Text speciesText = new Text(animal.getDisplayName());
-            Text priceText = new Text(String.valueOf(animal.getPrice()));
+            Text priceText = new Text(animal.getFormattedPrice());
             ImageView animalImage = new ImageView(getImageFromPath(animal.getImagePath()));
             ImageView buttonImage = new ImageView(getImageFromPath("src/main/resources/zoo/ui/pictures/add-icon.png"));
             Button button = new Button();
@@ -95,13 +98,26 @@ public class ZooHelper {
             buttonImage.setFitWidth(40);
             button.setGraphic(buttonImage);
 
+            VBox.setMargin(button, new Insets(10, 0, 0, 0));
+
+            speciesText.setStyle(
+                    "-fx-font-size: 20px;" +
+                            "-fx-font-weight: bold;" +
+                            "-fx-fill: #333;");
+
+            priceText.setStyle(
+                    "-fx-font-size: 16px;" +
+                            "-fx-text-fill: #666;" +
+                            "-fx-font-style: italic;");
+
             gridPane.add(hBox, counter % COLUMNS, counter / 2);
             counter++;
         }
         return gridPane;
     }
 
-    // TUTORIAL https://stackoverflow.com/questions/24986776/how-do-i-get-all-nodes-in-a-parent-in-javafx
+    // TUTORIAL
+    // https://stackoverflow.com/questions/24986776/how-do-i-get-all-nodes-in-a-parent-in-javafx
     public static ArrayList<Node> getAllNodes(Parent root) {
         ArrayList<Node> nodes = new ArrayList<Node>();
         addAllDescendents(root, nodes);
@@ -112,7 +128,7 @@ public class ZooHelper {
         for (Node node : parent.getChildrenUnmodifiable()) {
             nodes.add(node);
             if (node instanceof Parent)
-                addAllDescendents((Parent)node, nodes);
+                addAllDescendents((Parent) node, nodes);
         }
     }
     // TUTORIAL END

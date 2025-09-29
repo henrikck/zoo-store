@@ -63,7 +63,7 @@ public class Animal {
         return species + " (" + getFormattedPrice() + ", " + diet.getDisplayName() + ")";
     }
 
-    private String getFormattedPrice() {
+    public String getFormattedPrice() {
         return price + " kr";
     }
 
