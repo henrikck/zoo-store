@@ -11,6 +11,9 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import zoo.core.Animal;
 import zoo.core.Cart;
+import zoo.persistance.FileHandler;
+
+// --- END ---
 
 import java.util.Map;
 
@@ -187,6 +190,8 @@ public class CartController {
             updateCartDisplay();
             notifyCartUpdated();
         }
+        //Cart c = FileHandler.loadCartFromFile("src/main/resources/zoo/core/saving.json");
+        //setCart(c, onCartUpdated);
     }
 
     @FXML

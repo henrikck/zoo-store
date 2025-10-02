@@ -8,7 +8,6 @@ public class Cart {
 
     private final Map<Animal, Integer> cartItems = new HashMap<>();
 
-
     public void addItem(Animal animal) {
 
         Animal existingAnimal = findExistingAnimal(animal);
