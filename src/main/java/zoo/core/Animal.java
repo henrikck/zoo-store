@@ -19,6 +19,7 @@ public class Animal {
         this.price = price;
         this.diet = diet;
         this.description = generateDescription();
+        this.imagePath = imagePath;
     }
 
     public String getDisplayName() {
@@ -62,7 +63,7 @@ public class Animal {
         return species + " (" + getFormattedPrice() + ", " + diet.getDisplayName() + ")";
     }
 
-    private String getFormattedPrice() {
+    public String getFormattedPrice() {
         return price + " kr";
     }
 

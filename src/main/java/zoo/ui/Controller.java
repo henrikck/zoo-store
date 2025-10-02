@@ -9,11 +9,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Circle;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import zoo.core.Animal;
-import zoo.core.Animal.Diet;
 import zoo.core.utils.ZooHelper;
 import zoo.persistance.FileHandler;
 import zoo.core.Cart;
@@ -32,21 +33,18 @@ import java.io.IOException;
 
 public class Controller {
 
-
     private static final int COLS = 2;
     private List<Animal> animals = ZooHelper.generateAnimalsFromJSON();
     private final Map<Animal, List<Node>> nodesByAnimal = new HashMap<>();
     private final Cart cart = new Cart();
-
+  
     private static final String SAVING_PATH = "src/main/resources/zoo/core/saving.json";
-
-
-    //private ObjectMapper mapper = new ObjectMapper();
 
     @FXML
     private ComboBox<String> sortBox;
+
     @FXML
-    private GridPane grid;
+    private StackPane stackPane;
 
     private static int colOf(Node n) {
         Integer c = GridPane.getColumnIndex(n);
@@ -60,19 +58,21 @@ public class Controller {
 
     @FXML
     private Label cartItemCount;
+
     @FXML
     private Circle cartItemCountCircle;
 
     @FXML
     public void initialize() {
-        //ObjectMapper mapper = new ObjectMapper();
-        //Cart loadCart = mapper.readValue(new File(SAVING_PATH), Cart.class);
-        //CartController.setCart(loadCart, this::updateMainWindowDisplay);
+
+        GridPane grid = ZooHelper.generateGridPaneFromAnimals(animals);
+        stackPane.getChildren().add(grid);
+      
         updateCartCounter();
 
         Map<Cell, List<Node>> byCell = grid.getChildren().stream()
                 .collect(Collectors.groupingBy(n -> new Cell(colOf(n), rowOf(n))));
-        
+
         List<Cell> cellsInVisualOrder = new ArrayList<>(byCell.keySet());
         cellsInVisualOrder.sort(Comparator
                 .comparingInt((Cell c) -> c.row)
@@ -83,28 +83,27 @@ public class Controller {
                     "Forventer " + animals.size() + " ruter i GridPane, fant " + cellsInVisualOrder.size());
         }
 
-
         for (int i = 0; i < animals.size(); i++) {
             Animal animal = animals.get(i);
             List<Node> nodes = byCell.get(cellsInVisualOrder.get(i));
             nodesByAnimal.put(animal, nodes);
-
-
             for (Node node : nodes) {
-                node.setUserData(animal);
-
-
-                if (node instanceof Button) {
-                    Button button = (Button) node;
-                    button.setOnAction(e -> {
+                HBox hBox = (HBox) node;
+                ArrayList<Node> children = ZooHelper.getAllNodes(hBox);
+                for (Node child : children) {
+                    if (child instanceof Button) {
+                        Button button = (Button) child;
+                        button.setOnAction(e -> {
                         cart.addItem(animal);
                         updateMainWindowDisplay();
-                        System.out.println("La til " + animal.getDisplayName() + " i handlekurven! Antall dyr: " + cart.getTotalItems());
+                        System.out.println("La til " + animal.getDisplayName() + " i handlekurven! Antall dyr: "
+                                + cart.getTotalItems());
                     });
+                    }
                 }
             }
-        }
 
+        }
 
         sortBox.getItems().setAll("A-Z", "Z-A", "Low-High", "High-Low");
         sortBox.setValue("A-Z");
@@ -112,7 +111,27 @@ public class Controller {
 
         onSortChanged();
     }
-
+    /**
+     * Handles the action event triggered when the user selects a new sort option
+     * from the {@link #sortBox} combo box.
+     * <p>
+     * Based on the selected option, this method calls the appropriate sorting
+     * method in {@link Filter} to produce a new ordered list of {@link Animal}
+     * objects. The resulting list is then passed to
+     * {@link #relayoutByOrder(List)} to update the visual arrangement of the
+     * tiles in the grid.
+     * </p>
+     *
+     * <p>
+     * Supported sort options:
+     * <ul>
+     * <li>"A-Z" – sorts animals alphabetically by species name (ascending).</li>
+     * <li>"Z-A" – sorts animals alphabetically by species name (descending).</li>
+     * <li>"Low-High" – sorts animals by price in ascending order.</li>
+     * <li>"High-Low" – sorts animals by price in descending order.</li>
+     * </ul>
+     * </p>
+     */
     @FXML
     private void onSortChanged() {
         String choice = sortBox.getSelectionModel().getSelectedItem();
@@ -137,6 +156,28 @@ public class Controller {
         relayoutByOrder(ordered);
     }
 
+    /**
+     * Re-arranges the nodes in the {@link GridPane} so that their layout matches
+     * the order of the given list of {@link Animal} objects.
+     * <p>
+     * Each {@code Animal} is mapped to a group of {@link Node}s (labels, images,
+     * buttons, etc.) that together represent one tile in the grid. This method
+     * updates the grid constraints ({@code row} and {@code col}) of all nodes
+     * in each group so that tiles are displayed in the same sequence as in the
+     * provided {@code order} list.
+     * </p>
+     *
+     * <p>
+     * The layout is calculated row by row, using the constant {@code COLS} to
+     * determine how many columns the grid should have. Visibility and layout
+     * management of each node are also enforced to ensure they are displayed.
+     * </p>
+     *
+     * @param order the list of animals defining the new display order.
+     *              Must match the animals previously registered in
+     *              {@code nodesByAnimal}.
+     */
+
     private void relayoutByOrder(List<Animal> order) {
         for (int i = 0; i < order.size(); i++) {
             int col = i % COLS;
@@ -152,6 +193,28 @@ public class Controller {
             }
         }
     }
+
+    /**
+     * Opens the shopping cart view in a new modal window.
+     * <p>
+     * This method loads the {@code Cart.fxml} file using an {@link FXMLLoader},
+     * retrieves its {@link CartController}, and injects the current cart object
+     * together with a callback method to update the main window display when
+     * changes occur. The cart view is displayed in a new {@link Stage} with
+     * {@link Modality#APPLICATION_MODAL}, blocking interaction with the main
+     * window until the cart window is closed.
+     * </p>
+     *
+     * <p>
+     * If the {@code CartController} cannot be loaded, or if an exception occurs
+     * while opening the view, an error message is printed to {@code System.err}.
+     * </p>
+     *
+     * <p>
+     * The window title shows the current number of items in the cart, and the
+     * main window is set as the owner of the cart window if available.
+     * </p>
+     */
 
     @FXML
     private void openCartView() {
@@ -185,16 +248,29 @@ public class Controller {
         }
     }
 
+    /**
+     * Finds and returns the main application stage.
+     * <p>
+     * Tries to get the stage from {@code sortBox}, then from {@code grid}.
+     * Returns {@code null} if no stage is found.
+     * </p>
+     *
+     * @return the main stage, or {@code null} if not available
+     */
+
     private Stage findMainStage() {
         if (sortBox != null && sortBox.getScene() != null) {
             return (Stage) sortBox.getScene().getWindow();
         }
-        if (grid != null && grid.getScene() != null) {
-            return (Stage) grid.getScene().getWindow();
-        }
         return null;
     }
 
+    /**
+     * Updates the main window display of the shopping cart.
+     * <p>
+     * Prints cart contents to the console and refreshes the cart counter.
+     * </p>
+     */
     private void updateMainWindowDisplay() {
         System.out.println("Handlekurv oppdatert:");
         if (cart.isEmpty()) {
@@ -232,6 +308,13 @@ public class Controller {
         System.out.println("==================");
     }
 
+    /**
+     * Updates the cart counter display.
+     * <p>
+     * Hides the counter if the cart is empty, otherwise shows it with the
+     * current total item count.
+     * </p>
+     */
     private void updateCartCounter() {
         if (cart.isEmpty()) {
             cartItemCount.setVisible(false);

@@ -1,5 +1,7 @@
 package zoo.ui;
 
+import java.util.Map;
+
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -14,9 +16,6 @@ import zoo.core.Cart;
 import zoo.persistance.FileHandler;
 
 // --- END ---
-
-import java.util.Map;
-
 
 public class CartController {
 
@@ -38,11 +37,25 @@ public class CartController {
     @FXML
     private Label emptyCartLabel;
 
+    /**
+     * Sets the cart and a callback to run when the cart updates.
+     * Also refreshes the cart display right away.
+     *
+     * @param cart          the cart to display
+     * @param onCartUpdated code to run when the cart changes
+     */
+
     public void setCart(Cart cart, Runnable onCartUpdated) {
         this.cart = cart;
         this.onCartUpdated = onCartUpdated;
         updateCartDisplay();
     }
+
+    /**
+     * Refreshes the cart display in the UI.
+     * Clears old items, shows either an empty message or the cart items,
+     * and updates the total price.
+     */
 
     private void updateCartDisplay() {
 
@@ -63,6 +76,9 @@ public class CartController {
         }
     }
 
+    /**
+     * Shows the empty cart message and disables the checkout button.
+     */
     private void showEmptyCart() {
         if (emptyCartLabel != null) {
             emptyCartLabel.setVisible(true);
@@ -73,6 +89,12 @@ public class CartController {
         }
     }
 
+    /**
+     * Displays the cart items in the UI.
+     * Hides the empty message, enables checkout, and adds each item row.
+     *
+     * @param cartItems the items in the cart
+     */
     private void showCartItems(Map<Animal, Integer> cartItems) {
         if (emptyCartLabel != null) {
             emptyCartLabel.setVisible(false);
@@ -81,7 +103,6 @@ public class CartController {
         if (checkoutButton != null) {
             checkoutButton.setDisable(false);
         }
-
 
         for (Map.Entry<Animal, Integer> itemEntry : cartItems.entrySet()) {
             Animal animal = itemEntry.getKey();
@@ -96,12 +117,20 @@ public class CartController {
         }
     }
 
+    /**
+     * Creates a row in the cart UI for a given animal and quantity.
+     * Includes animal info on the left and controls on the right.
+     *
+     * @param animal   the animal in the cart
+     * @param quantity how many of this animal
+     * @return an HBox representing the cart row
+     */
+
     private HBox createAnimalRow(Animal animal, Integer quantity) {
         HBox itemRow = new HBox(10);
         itemRow.setAlignment(Pos.CENTER_LEFT);
 
         VBox animalInfo = createAnimalInfoSection(animal, quantity);
-
 
         HBox controls = createControlsSection(animal, quantity);
 
@@ -111,25 +140,40 @@ public class CartController {
         return itemRow;
     }
 
+    /**
+     * Creates the info section for a cart item.
+     * Shows name, description, and price calculation.
+     *
+     * @param animal   the animal in the cart
+     * @param quantity how many of this animal
+     * @return a VBox with the item info
+     */
+
     private VBox createAnimalInfoSection(Animal animal, Integer quantity) {
         VBox animalInfo = new VBox(2);
-
 
         Label nameLabel = new Label(animal.getDisplayName());
 
         Label descLabel = new Label(animal.getDescription());
 
-
-        Label priceInfo = new Label(animal.getPrice() + " kr × " + quantity + " = " + (animal.getPrice() * quantity) + " kr");
+        Label priceInfo = new Label(
+                animal.getPrice() + " kr × " + quantity + " = " + (animal.getPrice() * quantity) + " kr");
 
         animalInfo.getChildren().addAll(nameLabel, descLabel, priceInfo);
         return animalInfo;
     }
 
+    /**
+     * Creates the control section for a cart item.
+     * Lets the user increase, decrease, or remove the item.
+     *
+     * @param animal   the animal in the cart
+     * @param quantity how many of this animal
+     * @return an HBox with the item controls
+     */
     private HBox createControlsSection(Animal animal, Integer quantity) {
         HBox controls = new HBox(5);
         controls.setAlignment(Pos.CENTER_RIGHT);
-
 
         Label quantityLabel = new Label("Antall: " + quantity);
 
@@ -158,17 +202,30 @@ public class CartController {
         return controls;
     }
 
+    /**
+     * Updates the total price text with the cart's current total.
+     */
     private void updateTotals() {
         if (cart != null && totalPriceText != null) {
             totalPriceText.setText(cart.getFormattedTotal());
         }
     }
 
+    /**
+     * Runs the update callback if one is set.
+     */
+
     private void notifyCartUpdated() {
         if (onCartUpdated != null) {
             onCartUpdated.run();
         }
     }
+
+    /**
+     * Handles the checkout action.
+     * Prints the order, clears the cart, updates the display,
+     * notifies listeners, and closes the window.
+     */
 
     @FXML
     private void handleCheckout() {
@@ -183,6 +240,10 @@ public class CartController {
         }
     }
 
+    /**
+     * Handles the clear cart action.
+     * Empties the cart, updates the display, and notifies listeners.
+     */
     @FXML
     private void handleClearCart() {
         if (cart != null) {
@@ -194,6 +255,10 @@ public class CartController {
         //setCart(c, onCartUpdated);
     }
 
+    /**
+     * Handles closing the window.
+     * Closes the stage if the close button exists, otherwise logs an error.
+     */
     @FXML
     private void handleClose() {
         if (closeButton != null) {
