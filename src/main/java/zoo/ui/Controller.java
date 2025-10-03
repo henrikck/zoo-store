@@ -36,7 +36,7 @@ public class Controller {
     private static final int COLS = 2;
     private List<Animal> animals = ZooHelper.generateAnimalsFromJSON();
     private final Map<Animal, List<Node>> nodesByAnimal = new HashMap<>();
-    private final Cart cart = new Cart();
+    private Cart cart = new Cart();
   
     private static final String SAVING_PATH = "src/main/resources/zoo/core/saving.json";
 
@@ -67,12 +67,10 @@ public class Controller {
 
         GridPane grid = ZooHelper.generateGridPaneFromAnimals(animals);
         stackPane.getChildren().add(grid);
-      
-        updateCartCounter();
 
         Map<Cell, List<Node>> byCell = grid.getChildren().stream()
                 .collect(Collectors.groupingBy(n -> new Cell(colOf(n), rowOf(n))));
-
+        
         List<Cell> cellsInVisualOrder = new ArrayList<>(byCell.keySet());
         cellsInVisualOrder.sort(Comparator
                 .comparingInt((Cell c) -> c.row)
@@ -82,6 +80,10 @@ public class Controller {
             throw new IllegalStateException(
                     "Forventer " + animals.size() + " ruter i GridPane, fant " + cellsInVisualOrder.size());
         }
+
+        Cart loadCart = FileHandler.loadCartFromFile(SAVING_PATH);
+        cart = loadCart; // loading cart from file.
+        updateCartCounter();
 
         for (int i = 0; i < animals.size(); i++) {
             Animal animal = animals.get(i);
@@ -224,13 +226,10 @@ public class Controller {
             CartController cartController = loader.getController();
             if (cartController != null) {
                 cartController.setCart(cart, this::updateMainWindowDisplay);
-                
-                
-                //cartController.setCart(new Cart(), this::updateMainWindowDisplay);
 
                 Stage cartStage = new Stage();
                 cartStage.setTitle("Handlekurv - " + cart.getTotalItems() + " dyr");
-                cartStage.setScene(new Scene(root, 2000, 1600.0));
+                cartStage.setScene(new Scene(root, 800, 600.0));
                 cartStage.initModality(Modality.APPLICATION_MODAL);
                 Stage mainStage = findMainStage();
                 if (mainStage != null) {
@@ -290,20 +289,6 @@ public class Controller {
 
 
         FileHandler.saveCartToFile(cart, SAVING_PATH);
-
-        /*
-        try {
-            mapper.writeValue(new File(SAVING_PATH), cart);
-        } catch (StreamWriteException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        } catch (DatabindException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        } catch (IOException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }*/
 
         System.out.println("==================");
     }
