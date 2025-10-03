@@ -1,5 +1,7 @@
 package zoo.ui;
 
+import java.util.Map;
+
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -11,23 +13,29 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import zoo.core.Animal;
 import zoo.core.Cart;
+import zoo.persistance.FileHandler;
 
-import java.util.Map;
+// --- END ---
 
 public class CartController {
 
-    @FXML
-    public Text totalPriceText;
-    @FXML
-    public Button checkoutButton;
-    @FXML
-    public Label emptyCartLabel;
-    @FXML
-    public VBox cartItemsContainer;
-    @FXML
-    public Button closeButton;
     private Cart cart;
     private Runnable onCartUpdated;
+
+    @FXML
+    private VBox cartItemsContainer;
+
+    @FXML
+    private Text totalPriceText;
+
+    @FXML
+    private Button checkoutButton;
+
+    @FXML
+    private Button closeButton;
+
+    @FXML
+    private Label emptyCartLabel;
 
     /**
      * Sets the cart and a callback to run when the cart updates.
@@ -243,6 +251,8 @@ public class CartController {
             updateCartDisplay();
             notifyCartUpdated();
         }
+        //Cart c = FileHandler.loadCartFromFile("src/main/resources/zoo/core/saving.json");
+        //setCart(c, onCartUpdated);
     }
 
     /**

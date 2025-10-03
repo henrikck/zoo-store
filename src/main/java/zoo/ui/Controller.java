@@ -16,18 +16,29 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import zoo.core.Animal;
 import zoo.core.utils.ZooHelper;
+import zoo.persistance.FileHandler;
 import zoo.core.Cart;
 import zoo.core.Filter;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+/*
+import com.fasterxml.jackson.core.exc.StreamWriteException;
+import com.fasterxml.jackson.databind.DatabindException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.File;
+import java.io.IOException;
+*/
+
 public class Controller {
 
     private static final int COLS = 2;
     private List<Animal> animals = ZooHelper.generateAnimalsFromJSON();
     private final Map<Animal, List<Node>> nodesByAnimal = new HashMap<>();
-    private final Cart cart = new Cart();
+    private Cart cart = new Cart();
+  
+    private static final String SAVING_PATH = "src/main/resources/zoo/core/saving.json";
 
     @FXML
     private ComboBox<String> sortBox;
@@ -53,13 +64,13 @@ public class Controller {
 
     @FXML
     public void initialize() {
+
         GridPane grid = ZooHelper.generateGridPaneFromAnimals(animals);
         stackPane.getChildren().add(grid);
-        updateCartCounter();
 
         Map<Cell, List<Node>> byCell = grid.getChildren().stream()
                 .collect(Collectors.groupingBy(n -> new Cell(colOf(n), rowOf(n))));
-
+        
         List<Cell> cellsInVisualOrder = new ArrayList<>(byCell.keySet());
         cellsInVisualOrder.sort(Comparator
                 .comparingInt((Cell c) -> c.row)
@@ -69,6 +80,10 @@ public class Controller {
             throw new IllegalStateException(
                     "Forventer " + animals.size() + " ruter i GridPane, fant " + cellsInVisualOrder.size());
         }
+
+        Cart loadCart = FileHandler.loadCartFromFile(SAVING_PATH);
+        cart = loadCart; // loading cart from file.
+        updateCartCounter();
 
         for (int i = 0; i < animals.size(); i++) {
             Animal animal = animals.get(i);
@@ -211,9 +226,10 @@ public class Controller {
             CartController cartController = loader.getController();
             if (cartController != null) {
                 cartController.setCart(cart, this::updateMainWindowDisplay);
+
                 Stage cartStage = new Stage();
                 cartStage.setTitle("Handlekurv - " + cart.getTotalItems() + " dyr");
-                cartStage.setScene(new Scene(root, 1000, 800));
+                cartStage.setScene(new Scene(root, 800, 600.0));
                 cartStage.initModality(Modality.APPLICATION_MODAL);
                 Stage mainStage = findMainStage();
                 if (mainStage != null) {
@@ -270,6 +286,9 @@ public class Controller {
             System.out.println("Totalt: " + cart.getFormattedTotal() + " (" + cart.getTotalItems() + " dyr)");
         }
         updateCartCounter();
+
+
+        FileHandler.saveCartToFile(cart, SAVING_PATH);
 
         System.out.println("==================");
     }
