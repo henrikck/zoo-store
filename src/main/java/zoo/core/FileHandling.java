@@ -12,7 +12,6 @@ public class FileHandling {
             FileWriter cartFile = new FileWriter(filename);
             cartFile.write(lionAmount + "," + tigerAmount);
             cartFile.close();
-
         } catch (Exception e) {
             e.printStackTrace();
         }
