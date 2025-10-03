@@ -8,7 +8,6 @@ public class Cart {
 
     private final Map<Animal, Integer> cartItems = new HashMap<>();
 
-
     public void addItem(Animal animal) {
 
         Animal existingAnimal = findExistingAnimal(animal);
@@ -40,6 +39,15 @@ public class Cart {
         }
     }
 
+        /**
+     * Finds an existing animal in the cart that is equal to the given one.
+     * <p>
+     * This ensures that animals considered equal (by {@link Animal#equals(Object)})
+     * are treated as the same key in the cart.
+     *
+     * @param animal the animal to look for
+     * @return the matching animal from the cart, or {@code null} if not found
+     */
 
     private Animal findExistingAnimal(Animal animal) {
         return cartItems.keySet().stream().filter(existingAnimal -> existingAnimal.equals(animal)).findFirst().orElse(null);
@@ -78,7 +86,14 @@ public class Cart {
         return cartItems.isEmpty();
     }
 
-
+    /**
+     * Builds a human-readable summary of the cart.
+     * <p>
+     * If the cart is empty, returns "Tom handlekurv". Otherwise, lists each animal
+     * with quantity, price, and the total.
+     *
+     * @return a formatted summary of the cart contents
+     */
     public String getSummary() {
         if (isEmpty()) {
             return "Tom handlekurv";
