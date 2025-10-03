@@ -9,11 +9,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Circle;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import zoo.core.Animal;
-import zoo.core.Animal.Diet;
 import zoo.core.utils.ZooHelper;
 import zoo.core.Cart;
 import zoo.core.Filter;
@@ -27,10 +28,12 @@ public class Controller {
     private List<Animal> animals = ZooHelper.generateAnimalsFromJSON();
     private final Map<Animal, List<Node>> nodesByAnimal = new HashMap<>();
     private final Cart cart = new Cart();
+
     @FXML
     private ComboBox<String> sortBox;
+
     @FXML
-    private GridPane grid;
+    private StackPane stackPane;
 
     private static int colOf(Node n) {
         Integer c = GridPane.getColumnIndex(n);
@@ -44,11 +47,14 @@ public class Controller {
 
     @FXML
     private Label cartItemCount;
+
     @FXML
     private Circle cartItemCountCircle;
 
     @FXML
     public void initialize() {
+        GridPane grid = ZooHelper.generateGridPaneFromAnimals(animals);
+        stackPane.getChildren().add(grid);
         updateCartCounter();
 
         Map<Cell, List<Node>> byCell = grid.getChildren().stream()
@@ -68,20 +74,22 @@ public class Controller {
             Animal animal = animals.get(i);
             List<Node> nodes = byCell.get(cellsInVisualOrder.get(i));
             nodesByAnimal.put(animal, nodes);
-
             for (Node node : nodes) {
-                node.setUserData(animal);
-
-                if (node instanceof Button) {
-                    Button button = (Button) node;
-                    button.setOnAction(e -> {
+                HBox hBox = (HBox) node;
+                ArrayList<Node> children = ZooHelper.getAllNodes(hBox);
+                for (Node child : children) {
+                    if (child instanceof Button) {
+                        Button button = (Button) child;
+                        button.setOnAction(e -> {
                         cart.addItem(animal);
                         updateMainWindowDisplay();
                         System.out.println("La til " + animal.getDisplayName() + " i handlekurven! Antall dyr: "
                                 + cart.getTotalItems());
                     });
+                    }
                 }
             }
+
         }
 
         sortBox.getItems().setAll("A-Z", "Z-A", "Low-High", "High-Low");
@@ -90,7 +98,6 @@ public class Controller {
 
         onSortChanged();
     }
-
     /**
      * Handles the action event triggered when the user selects a new sort option
      * from the {@link #sortBox} combo box.
@@ -237,9 +244,6 @@ public class Controller {
     private Stage findMainStage() {
         if (sortBox != null && sortBox.getScene() != null) {
             return (Stage) sortBox.getScene().getWindow();
-        }
-        if (grid != null && grid.getScene() != null) {
-            return (Stage) grid.getScene().getWindow();
         }
         return null;
     }

@@ -38,6 +38,7 @@ public class Animal {
         this.price = price;
         this.diet = diet;
         this.description = generateDescription();
+        this.imagePath = imagePath;
     }
 
       /**
@@ -133,7 +134,7 @@ public class Animal {
      * @return the price in the format "{@code <amount> kr}".
      */
 
-    private String getFormattedPrice() {
+    public String getFormattedPrice() {
         return price + " kr";
     }
 
