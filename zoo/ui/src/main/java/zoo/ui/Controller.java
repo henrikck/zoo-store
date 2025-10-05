@@ -38,7 +38,7 @@ public class Controller {
     private final Map<Animal, List<Node>> nodesByAnimal = new HashMap<>();
     private Cart cart = new Cart();
 
-    private static final String SAVING_PATH = "../core/src/main/resources/zoo/core/saving.json";
+    private static final String SAVING_PATH = "zoo/core/src/main/resources/zoo/core/saving.json";
 
     @FXML
     private ComboBox<String> sortBox;
@@ -64,6 +64,7 @@ public class Controller {
 
     @FXML
     public void initialize() {
+        System.out.println("working dir: " + System.getProperty("user.dir"));
 
         InputStream is = Controller.class.getResourceAsStream("/zoo/ui/pictures/Lion.png");
         System.out.println(is != null ? "Found!" : "Not found!");
