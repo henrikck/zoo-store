@@ -10,4 +10,3 @@ target/
 .settings/
 *.log
 *.txt
-**/saving.json

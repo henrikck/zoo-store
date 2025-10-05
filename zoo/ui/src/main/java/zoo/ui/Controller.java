@@ -38,7 +38,7 @@ public class Controller {
     private final Map<Animal, List<Node>> nodesByAnimal = new HashMap<>();
     private Cart cart = new Cart();
 
-    private static final String SAVING_PATH = "zoo/core/src/main/resources/zoo/core/saving.json";
+    private static final String SAVING_PATH = "../persistance/src/main/resources/zoo/persistance/saving.json";
 
     @FXML
     private ComboBox<String> sortBox;
