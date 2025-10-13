@@ -1,0 +1,24 @@
+.animalGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4em;
+} 
+
+.animal {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 2em;
+    background-color: rgb(75, 75, 75);
+    padding: 1em;
+}
+
+.animal p {
+    font-size: 25px;
+}
+
+.animalImg {
+    max-width: 200px;
+    max-height:200px;
+}
