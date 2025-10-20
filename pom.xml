@@ -9,6 +9,7 @@
     <module>zoo/core</module>
     <module>zoo/persistance</module>
     <module>zoo/ui</module>
+    <module>zoo/server</module>
   </modules>
 
   <properties>
@@ -73,7 +74,7 @@
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
-        <version>0.8.11</version>
+        <version>0.8.12</version>
         <executions>
           <execution>
             <goals>
