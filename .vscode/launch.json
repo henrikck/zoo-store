@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "ServerApplication",
+            "request": "launch",
+            "mainClass": "ServerApplication",
+            "projectName": "sample"
+        },
+        {
+            "type": "java",
             "name": "App",
             "request": "launch",
             "mainClass": "App",

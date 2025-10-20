@@ -9,7 +9,10 @@ import {
   ArrowUp01,
   ArrowDownAZ,
   Search,
+  LogIn,
 } from "lucide-react";
+
+const backend = "http://localhost:8080"
 
 const exampleAnimals = [
   { id: "ex-1", image: placeholderImage, name: "Løve", price: "5000,-" },
@@ -28,14 +31,21 @@ const filterOptions = [
   { label: "Navn: Å-A", value: "name-desc", symbol: <ArrowUpAZ /> },
 ];
 
-function AnimalCard({ imagePath, name, price }) {
+function AnimalCard({ animal }) {
+    const imgUrl = `${backend}/pictures/${encodeURIComponent(animal.species)}.png`
   return (
     <div className="animal">
       <div className="animalTextDiv">
-        <p>{name}</p>
-        <p>{price}</p>
+        <p>{animal.species}</p>
+        <p>{animal.price}</p>
       </div>
-      <img className="animalImg" src={imagePath} alt={name || "animal"} />
+      <img
+        className="animalImg"
+        src={imgUrl}
+        onError={(e) => {
+            e.target.onerror = null 
+            e.target.src = placeholderImage}}
+        alt="animal" />
     </div>
   );
 }
@@ -46,7 +56,7 @@ function AnimalGrid() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3001/api/animals")
+      .get(`${backend}/api/animals`)
       .then((response) => {
         setAnimals(response.data || []);
       })
@@ -55,6 +65,7 @@ function AnimalGrid() {
         setAnimals([]);
       });
   }, []);
+  
 
   const parsePrice = (p) => {
     if (p == null) return 0;
@@ -72,9 +83,9 @@ function AnimalGrid() {
     } else if (option.value === "price-desc") {
       dataToShow.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
     } else if (option.value === "name-asc") {
-      dataToShow.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+      dataToShow.sort((a, b) => (a.species || "").localeCompare(b.species || ""));
     } else if (option.value === "name-desc") {
-      dataToShow.sort((a, b) => (b.name || "").localeCompare(a.name || ""));
+      dataToShow.sort((a, b) => (b.species || "").localeCompare(a.species || ""));
     }
     setAnimals([...dataToShow]);
   };
@@ -83,18 +94,13 @@ function AnimalGrid() {
 
   const filtered = dataToShow.filter((a) => {
     if (!search) return true;
-    return a.name && a.name.toLowerCase().includes(search.toLowerCase());
+    return a.species && a.species.toLowerCase().includes(search.toLowerCase());
   });
 
   const rows =
     filtered.length > 0 ? (
-      filtered.map((a, idx) => (
-        <AnimalCard
-          key={a.id || `${a.name}-${idx}`}
-          imagePath={a.image}
-          name={a.name}
-          price={a.price}
-        />
+      filtered.map((animal, index) => (
+        <AnimalCard animal={animal}/>
       ))
     ) : (
       <p key="no-results" className="noResults">
