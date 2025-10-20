@@ -1,3 +1,5 @@
+import React, {useState, useEffect} from "react"
+import axios from "axios"
 import '../styles/AnimalGrid.css'
 import placeholderImage from "../assets/placeholder.png"
 
@@ -6,6 +8,7 @@ const placeholderPrice = "Pris på dyr"
 const numOfPlaceholderAnimals = 10
 
 function Animal(imagePath, name, price) {
+
     return (
         <div className="animal">
             <div className="animalTextDiv">
@@ -18,10 +21,29 @@ function Animal(imagePath, name, price) {
 }
 
 function AnimalGrid() {
+    const [animals, setAnimals] = useState([]);
+    useEffect(() => {
+        axios.get("http://localhost:3001/api/animals")
+        .then(response => {
+            setAnimals(response.data);
+        })
+        .catch(error => {
+            console.error(error);
+        })
+    }, []);
+
     const rows = []
-    for (let index = 0; index < numOfPlaceholderAnimals; index++) {
-        rows.push(Animal(placeholderImage, placeholderName, placeholderPrice))
-    } 
+    console.log(animals.length);
+    if (animals.length != 0) {
+        for (let i = 0; i < animals.length; i++) {
+            rows.push(Animal(animals[i].image, animals[i].name, animals[i].price))
+        }    
+    } else {
+        for (let i = 0; i < numOfPlaceholderAnimals; i++) {
+            rows.push(Animal(placeholderImage, placeholderName, placeholderPrice))
+        } 
+    }
+
 
     return (
         <div className="animalGrid">
