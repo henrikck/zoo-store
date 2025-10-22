@@ -1,0 +1,35 @@
+schemaVersion: 2.1.0
+metadata:
+  name: zoo-javafx
+attributes:
+  che-editor: eclipse/che-theia/latest
+components:
+  - name: maven
+    container:
+      image: quay.io/eclipse/che-java21-maven:latest
+      memoryLimit: 3Gi
+      mountSources: true
+      command:
+        - tail
+        - -f
+        - /dev/null
+      env:
+        - name: MAVEN_OPTS
+          value: "-Xmx2G"
+commands:
+  - id: build
+    exec:
+      component: maven
+      commandLine: "mvn clean install -DskipTests"
+      workingDir: ${PROJECT_SOURCE}
+      group:
+        kind: build
+        isDefault: true
+  - id: run-ui
+    exec:
+      component: maven
+      commandLine: "cd zoo/ui && mvn javafx:run"
+      workingDir: ${PROJECT_SOURCE}
+      group:
+        kind: run
+        isDefault: true
