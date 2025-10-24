@@ -32,7 +32,7 @@ const filterOptions = [
 ];
 
 function AnimalCard({ animal }) {
-    const imgUrl = `${backend}/pictures/${encodeURIComponent(animal.species)}.png`
+    const imgUrl = `${backend}/pictures/AnimalsITP/${encodeURIComponent(`${animal.species}ITP`)}.jpg`
   return (
     <div className="animal">
       <div className="animalTextDiv">
