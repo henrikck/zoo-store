@@ -1,0 +1,8 @@
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: rgb(0, 39, 55);
+    width: 100%;
+    margin-bottom: 50px;
+}
