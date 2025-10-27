@@ -12,10 +12,25 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import zoo.core.Cart;
 import zoo.core.ZooData;
-
+/**
+* Controller responsible for receiving cart data from the frontend
+* and storing it on disk as a JSON file.
+* <p>
+* The endpoint is exposed at {@code /api/cart} with CORS support for the
+* local development client running on {@code http://localhost:5173}.
+*/
 @RestController("/api/cart")
 @CrossOrigin("http://localhost:5173")
 public class CartController {
+
+    /**
+* Handles a PUT request to persist the current shopping cart state.
+* The cart is serialized to a pretty-printed JSON file named {@code animals.json}
+* in the application's working directory.
+*
+* @param cart the cart payload received from the client containing
+* item quantities and total price
+*/
 
     @PutMapping("/save")
 
