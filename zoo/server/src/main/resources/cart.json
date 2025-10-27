@@ -1,0 +1,11 @@
+{
+    "totalSum": 0,
+    "animals": [
+        { "species": "Lion", "amount": 0, "sum": 0 },
+        { "species": "Tiger", "amount": 0, "sum": 0 },
+        { "species": "Elephant", "amount": 0, "sum": 0 },
+        { "species": "Zebra", "amount": 0, "sum": 0 },
+        { "species": "Rhino", "amount": 0, "sum": 0 },
+        { "species": "Giraffe", "amount": 0, "sum": 0 }
+    ]
+}

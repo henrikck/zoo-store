@@ -7,17 +7,11 @@ import java.util.List;
 import zoo.core.Animal;
 import zoo.ui.*;
 
-@RestController
+@RestController("/api/animals")
 @CrossOrigin("http://localhost:5173")
-public class HelloController {
+public class AnimalController {
 
-    @CrossOrigin(origins = "http://localhost:5173")
-    @GetMapping("/api/hello")
-    public String hello() {
-        return "Zoo REST API is working";
-    }
-
-    @GetMapping("/api/animals")
+    @GetMapping
     public List<Animal> getAnimals() {
         return ZooHelper.generateAnimalsFromJSON();
     }
