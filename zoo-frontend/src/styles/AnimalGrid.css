@@ -1,41 +1,209 @@
 .animalGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 4em;
-  width: 67%;
-  place-items: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    padding: 1rem;
+}
+
+.animalCardWrapper {
+    position: relative;
 }
 
 .animal {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 2em;
-  background-color: rgb(75, 75, 75);
-  padding: 1em;
-  border-radius: 12px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, rgba(95, 95, 95, 0.95) 0%, rgba(55, 55, 55, 0.95) 100%);
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.animal:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.animalTextDiv {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
 .animal p {
-  font-size: 25px;
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.animal p:last-child {
+    color: #28a745;
+    font-size: 1.4rem;
+    font-weight: 700;
 }
 
 .animalImg {
-  width: 150px;
-  height: 150px;
-  border-radius: 12px;
+    width: 140px;
+    height: 140px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .filterBar {
-  display: flex;
-  justify-content: space-evenly;
-  margin-bottom: 2em;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    padding: 1.5rem 2rem;
+    background: linear-gradient(135deg, rgba(40, 40, 40, 0.8) 0%, rgba(30, 30, 30, 0.8) 100%);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    justify-content: space-between;
 }
+
+.searchContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    max-width: 50%;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 1rem;
+    color: #888;
+    pointer-events: none;
+}
+
 .search {
-  padding: 0.5em;
-  font-size: 16px;
-  width: 200px;
-  border: none;
-  border-radius: 8px;
+    width: 100%;
+    padding: 0.9rem 1rem 0.9rem 3rem;
+    font-size: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.search::placeholder {
+    color: #999;
+}
+
+.search:focus {
+    outline: none;
+    border-color: rgba(40, 167, 69, 0.6);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+}
+
+.cartButton {
+    position: relative;
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+}
+
+.cartButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+    background: linear-gradient(135deg, #20c997 0%, #28a745 100%);
+}
+
+.cartButton:active {
+    transform: translateY(0);
+}
+
+.cartBadge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4);
+    border: 2px solid rgba(40, 40, 40, 0.8);
+}
+
+.addAnimalButton {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+    z-index: 10;
+}
+
+.addAnimalButton:hover {
+    transform: scale(1.15) rotate(90deg);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
+}
+
+.addAnimalButton:active {
+    transform: scale(1.05) rotate(90deg);
+}
+
+.addAnimalButton svg {
+    width: 1.8rem;
+    height: 1.8rem;
+    display: block;
+}
+
+.noResults {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 1.5rem;
+    color: #999;
+    padding: 3rem;
+}
+
+@media (max-width: 768px) {
+    .filterBar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .searchContainer {
+        max-width: 100%;
+    }
+
+    .animalGrid {
+        grid-template-columns: 1fr;
+    }
 }
