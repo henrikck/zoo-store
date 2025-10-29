@@ -1,16 +1,26 @@
 import React from "react";
 import "../styles/Header.css"
 import zooLogo from "../assets/zoo-logo.png"
-import {
-    ShoppingCart,
-} from "lucide-react";
+import { useNavigate } from 'react-router';
 
 function Header() {
+
+    const navigate = useNavigate();
+
+    const handleLogout = (e) => {
+        e.preventDefault();
+        localStorage.removeItem("user") // Delete user from localstorage
+        navigate("/");
+    };
+
     return (
         <header>
             <img width={100} src={zooLogo} alt="zoo logo" />
             <h1>ZOO SHOPPING CENTRE</h1>
-            <p>Logged in as:<br/>{localStorage.getItem("user")}</p>
+            <div className="profile-section">
+                <p>Logged in as:<br/>{localStorage.getItem("user")}</p>
+                <button onClick={handleLogout}>Logout</button>
+            </div>
         </header>
     )
 }
