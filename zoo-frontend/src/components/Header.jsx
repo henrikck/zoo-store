@@ -9,6 +9,7 @@ function Header() {
     return (
         <header>
             <img width={100} src={zooLogo} alt="zoo logo" />
+            <p>Logged in as: {localStorage.getItem("user")}</p>
             <h1>ZOO SHOPPING CENTRE</h1>
             <button><ShoppingCart/></button>
         </header>

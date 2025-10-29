@@ -2,7 +2,7 @@ import "../styles/App.css";
 import AnimalGrid from "./AnimalGrid.jsx";
 import Header from "./Header.jsx";
 
-function App() {
+function Shop() {
   return (
     <>
       <Header />
@@ -13,4 +13,4 @@ function App() {
   );
 }
 
-export default App;
+export default Shop;
