@@ -1,9 +1,8 @@
-
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import Shop from "./components/Shop.jsx";
-import Login from "./components/Login"
-import "./index.css"
+import Login from "./components/Login";
+import "./index.css";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 function ProtectedRoute({ children }) {
@@ -27,5 +26,5 @@ createRoot(document.getElementById("root")).render(
         />
       </Routes>
     </BrowserRouter>
-  </StrictMode>
+  </StrictMode>,
 );

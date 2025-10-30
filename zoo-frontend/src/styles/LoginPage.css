@@ -1,13 +1,13 @@
 #loginElements {
-    display: flex;
-    flex-direction: column;
-    margin: auto;
-    max-width: fit-content;
-    margin-top: 30vh;
-    align-items: center;
-    gap: 10px;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  max-width: fit-content;
+  margin-top: 30vh;
+  align-items: center;
+  gap: 10px;
 }
 
 #loginInput {
-    width: 200px;
+  width: 200px;
 }
