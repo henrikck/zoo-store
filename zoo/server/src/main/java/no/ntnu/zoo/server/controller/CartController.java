@@ -4,6 +4,7 @@ import java.io.File;
 import java.nio.file.Path;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -12,6 +13,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import zoo.core.Cart;
 import zoo.core.ZooData;
+import zoo.persistance.*;
+
 /**
 * Controller responsible for receiving cart data from the frontend
 * and storing it on disk as a JSON file.
@@ -51,6 +54,16 @@ public class CartController {
         catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    @GetMapping("/api/mycart")
+    public Cart getCart(@RequestBody String username) {
+        return FileHandler.loadCartFromFile(username);
+    }
+
+    @PutMapping("/api/addcart")
+    public void getCart(@RequestBody String username, @RequestBody Cart cart) {
+        FileHandler.saveCartToFile(cart, username);
     }
 
 }
