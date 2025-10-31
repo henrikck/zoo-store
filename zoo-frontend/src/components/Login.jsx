@@ -7,17 +7,30 @@ export default function login() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const username = e.target.elements.username.value;
+
+    const username = e.target.elements.username.value.trim();
+    if (!username) return; // kan ikke være tom
+
     localStorage.setItem("user", username); // mark logged in
     navigate("/shop");
   };
 
   return (
-    <div>
+
+    
+    <div id="loginElements">
       <h1>Login</h1>
-      <form onSubmit={handleSubmit}>
-        <input name="username" type="text" placeholder="username" />
-        <button type="submit">Submit</button>
+      <form id="loginForm" onSubmit={handleSubmit}>
+        <input
+          id="loginInput"
+          name="username"
+          type="text"
+          placeholder="username"
+        />
+        <button id="loginButton" type="submit">
+          Submit
+        </button>
+
       </form>
     </div>
   );

@@ -1,13 +1,43 @@
 #loginElements {
   display: flex;
   flex-direction: column;
-  margin: auto;
-  max-width: fit-content;
-  margin-top: 30vh;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  height: 30vh;
+  gap: 15px;
+  color: white;
+  font-family: "Poppins", sans-serif;
 }
 
 #loginInput {
-  width: 200px;
+  width: 220px;
+  padding: 10px 14px;
+  border-radius: 8px 0 0 8px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+}
+
+#loginInput:focus {
+  box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+}
+
+#loginButton {
+  background-color: #22c55e;
+  border: none;
+  color: white;
+  padding: 10px 18px;
+  font-size: 1rem;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#loginButton:hover {
+  box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+}
+
+#loginForm {
+  display: flex;
+  align-items: stretch;
 }
