@@ -6,8 +6,9 @@ import Dropdown from "../components/UiBlocks/Dropdown";
 import {
   ArrowDown01,
   ArrowUpAZ,
-  ArrowUp01,
+  ArrowDown10,
   ArrowDownAZ,
+  ArrowDownZA,
   Search,
   LogIn,
   ShoppingCart,
@@ -33,10 +34,10 @@ const exampleAnimals = [
   { id: "ex-8", image: placeholderImage, species: "Panda", price: "8000,-" },
 ];
 const filterOptions = [
-  { label: "Pris lav-høy", value: "price-asc", symbol: <ArrowDown01 /> },
-  { label: "Pris høy-lav", value: "price-desc", symbol: <ArrowUp01 /> },
-  { label: "Navn: A-Å", value: "name-asc", symbol: <ArrowDownAZ /> },
-  { label: "Navn: Å-A", value: "name-desc", symbol: <ArrowUpAZ /> },
+  { label: "Price low-high", value: "price-asc", symbol: <ArrowDown01 /> },
+  { label: "Price high-low", value: "price-desc", symbol: <ArrowDown10 /> },
+  { label: "Species: A-Z", value: "name-asc", symbol: <ArrowDownAZ /> },
+  { label: "Species: Z-A", value: "name-desc", symbol: <ArrowDownZA /> },
 ];
 
 function AnimalCard({ animal }) {
@@ -45,7 +46,7 @@ function AnimalCard({ animal }) {
     <div className="animal">
       <div className="animalTextDiv">
         <p>{animal.species}</p>
-        <p>{animal.price}</p>
+        <p>{animal.price} kr</p>
       </div>
       <img
         className="animalImg"
@@ -178,7 +179,7 @@ function AnimalGrid() {
             className="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Søk etter dyr..."
+            placeholder="Search..."
           />
         </div>
 
