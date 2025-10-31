@@ -18,13 +18,18 @@ import Cart from "./Cart.jsx";
 const backend = "http://localhost:8080";
 
 const exampleAnimals = [
-  { id: "ex-1", image: placeholderImage, species: "Løve", price: "5000,-" },
+  { id: "ex-1", image: placeholderImage, species: "Lion", price: "5000,-" },
   { id: "ex-2", image: placeholderImage, species: "Tiger", price: "6000,-" },
-  { id: "ex-3", image: placeholderImage, species: "Bjørn", price: "4000,-" },
-  { id: "ex-4", image: placeholderImage, species: "Elefant", price: "10000,-" },
-  { id: "ex-5", image: placeholderImage, species: "Giraff", price: "7000,-" },
+  { id: "ex-3", image: placeholderImage, species: "Bear", price: "4000,-" },
+  {
+    id: "ex-4",
+    image: placeholderImage,
+    species: "Elephant",
+    price: "10000,-",
+  },
+  { id: "ex-5", image: placeholderImage, species: "Giraffe", price: "7000,-" },
   { id: "ex-6", image: placeholderImage, species: "Zebra", price: "3000,-" },
-  { id: "ex-7", image: placeholderImage, species: "Kenguru", price: "3500,-" },
+  { id: "ex-7", image: placeholderImage, species: "Kangaroo", price: "3500,-" },
   { id: "ex-8", image: placeholderImage, species: "Panda", price: "8000,-" },
 ];
 const filterOptions = [

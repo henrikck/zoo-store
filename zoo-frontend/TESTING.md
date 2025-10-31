@@ -52,6 +52,7 @@ function Header() {
 ```
 
 **The v8 coverage tool cannot instrument pure JSX** because there are no JavaScript statements to track. However:
+
 - Both components ARE fully tested
 - Coverage JSON confirms functions are called
 - All rendered content is verified in tests
@@ -64,6 +65,7 @@ function Header() {
 - localStorage is automatically cleared between tests
 
 ## About the use of AI to write tests
+
 - Many of the tests were written with the help of Claude code.
 - Before writing any tests, research was conducted to ensure best practices were followed and that the best libraries were used.
 - After writing tests, they were reviewed and refined to ensure clarity and maintainability.

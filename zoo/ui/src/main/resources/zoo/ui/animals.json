@@ -15,7 +15,7 @@
         "species": "Elephant",
         "price": "5000",
         "diet": "HERBIVORE",
-        "imagePath": "/zoo/ui/pictures/Elefant.png"
+        "imagePath": "/zoo/ui/pictures/Elephant.png"
     },
     {
         "species": "Zebra",
@@ -27,12 +27,48 @@
         "species": "Rhino",
         "price": "8000",
         "diet": "HERBIVORE",
-        "imagePath": "/zoo/ui/pictures/Nesehorn.png"
+        "imagePath": "/zoo/ui/pictures/Rhino.png"
     },
     {
         "species": "Giraffe",
         "price": "7000",
         "diet": "HERBIVORE",
-        "imagePath": "/zoo/ui/pictures/Sjiraff.png"
+        "imagePath": "/zoo/ui/pictures/Giraffe.png"
+    },
+    {
+        "species": "Bear",
+        "price": "4000",
+        "diet": "OMNIVORE",
+        "imagePath": "/zoo/ui/pictures/Bear.jpg"
+    },
+    {
+        "species": "Kangaroo",
+        "price": "3500",
+        "diet": "HERBIVORE",
+        "imagePath": "/zoo/ui/pictures/Kangaroo.jpg"
+    },
+    {
+        "species": "Panda",
+        "price": "8000",
+        "diet": "HERBIVORE",
+        "imagePath": "/zoo/ui/pictures/Panda.jpg"
+    },
+    {
+        "species": "Lama",
+        "price": "2000",
+        "diet": "HERBIVORE",
+        "imagePath": "/zoo/ui/pictures/Lama.jpg"
+    },
+    {
+        "species": "Ostrich",
+        "price": "4250",
+        "diet": "HERBIVORE",
+        "imagePath": "/zoo/ui/pictures/Ostrich.jpg"
+    },
+    {
+        "species": "Hippo",
+        "price": "9000",
+        "diet": "HERBIVORE",
+        "imagePath": "/zoo/ui/pictures/Hippo.jpg"
     }
 ]

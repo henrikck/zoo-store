@@ -106,15 +106,23 @@ describe("Dropdown Component", () => {
 
     fireEvent.click(screen.getByRole("button"));
 
-    mockOptions.forEach(option => {
+    mockOptions.forEach((option) => {
       expect(screen.getByText(option.label)).toBeInTheDocument();
     });
   });
 
   it("renders symbols for each option", () => {
     const optionsWithText = [
-      { label: "Sort A-Z", value: "asc", symbol: <span data-testid="icon-asc">↑</span> },
-      { label: "Sort Z-A", value: "desc", symbol: <span data-testid="icon-desc">↓</span> },
+      {
+        label: "Sort A-Z",
+        value: "asc",
+        symbol: <span data-testid="icon-asc">↑</span>,
+      },
+      {
+        label: "Sort Z-A",
+        value: "desc",
+        symbol: <span data-testid="icon-desc">↓</span>,
+      },
     ];
 
     render(<Dropdown options={optionsWithText} onSelect={mockOnSelect} />);
@@ -131,7 +139,9 @@ describe("Dropdown Component", () => {
     fireEvent.click(screen.getByRole("button"));
 
     // Should not crash, menu should be empty
-    expect(screen.queryByRole("button", { name: /Option/ })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /Option/ }),
+    ).not.toBeInTheDocument();
   });
 
   it("works without onSelect callback", () => {
@@ -145,7 +155,11 @@ describe("Dropdown Component", () => {
 
   it("displays selected option symbol", () => {
     const optionsWithTestId = [
-      { label: "Test Option", value: "test", symbol: <span data-testid="test-symbol">★</span> },
+      {
+        label: "Test Option",
+        value: "test",
+        symbol: <span data-testid="test-symbol">★</span>,
+      },
     ];
 
     render(<Dropdown options={optionsWithTestId} onSelect={mockOnSelect} />);
@@ -192,7 +206,7 @@ describe("Dropdown Component", () => {
       expect.objectContaining({
         label: "Option 3",
         value: "opt3",
-      })
+      }),
     );
   });
 });
