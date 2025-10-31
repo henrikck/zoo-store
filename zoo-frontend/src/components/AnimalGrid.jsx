@@ -12,7 +12,7 @@ import {
   LogIn,
 } from "lucide-react";
 
-const backend = "http://localhost:8080"
+const backend = "http://localhost:8080";
 
 const exampleAnimals = [
   { id: "ex-1", image: placeholderImage, name: "Løve", price: "5000,-" },
@@ -32,7 +32,7 @@ const filterOptions = [
 ];
 
 function AnimalCard({ animal }) {
-    const imgUrl = `${backend}/pictures/AnimalsITP/${encodeURIComponent(`${animal.species}ITP`)}.jpg`
+  const imgUrl = `${backend}/pictures/AnimalsITP/${encodeURIComponent(`${animal.species}ITP`)}.jpg`;
   return (
     <div className="animal">
       <div className="animalTextDiv">
@@ -43,9 +43,11 @@ function AnimalCard({ animal }) {
         className="animalImg"
         src={imgUrl}
         onError={(e) => {
-            e.target.onerror = null 
-            e.target.src = placeholderImage}}
-        alt="animal" />
+          e.target.onerror = null;
+          e.target.src = placeholderImage;
+        }}
+        alt="animal"
+      />
     </div>
   );
 }
@@ -65,7 +67,6 @@ function AnimalGrid() {
         setAnimals([]);
       });
   }, []);
-  
 
   const parsePrice = (p) => {
     if (p == null) return 0;
@@ -83,9 +84,13 @@ function AnimalGrid() {
     } else if (option.value === "price-desc") {
       dataToShow.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
     } else if (option.value === "name-asc") {
-      dataToShow.sort((a, b) => (a.species || "").localeCompare(b.species || ""));
+      dataToShow.sort((a, b) =>
+        (a.species || "").localeCompare(b.species || ""),
+      );
     } else if (option.value === "name-desc") {
-      dataToShow.sort((a, b) => (b.species || "").localeCompare(a.species || ""));
+      dataToShow.sort((a, b) =>
+        (b.species || "").localeCompare(a.species || ""),
+      );
     }
     setAnimals([...dataToShow]);
   };
@@ -99,9 +104,7 @@ function AnimalGrid() {
 
   const rows =
     filtered.length > 0 ? (
-      filtered.map((animal, index) => (
-        <AnimalCard animal={animal}/>
-      ))
+      filtered.map((animal, index) => <AnimalCard animal={animal} />)
     ) : (
       <p key="no-results" className="noResults">
         Ingen resultater
