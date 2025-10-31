@@ -2,4 +2,6 @@ Vi benytter KI-verktøyet ChatGPT som støtte i enkelte deler av prosjektarbeide
 
 Vi har også benyttet ChatGPTs DALL·E-funksjon til å generere en del av symbolene.
 
+I denne releasen har vi også brukt Claude code til å få hjelp til ås krive tester på React frontenden. 
+
 ChatGPT fungerer som et hjelpemiddel, ikke en erstatning for vårt eget arbeid. Alle forslag vurderes nøye før de eventuelt implementeres i prosjektet.
