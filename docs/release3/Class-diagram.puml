@@ -1,0 +1,75 @@
+@startuml classdiagram
+
+package zoo_core {
+  class Animal
+  class Cart
+  class Filter
+  enum Diet {
+    CARNIVORE
+    HERBIVORE
+    OMNIVORE
+  }
+}
+
+' ==== BACKEND (Spring Boot) ====
+package backend {
+  class ServerApplication
+  package controller {
+    class AnimalController
+    class CartController
+  }
+}
+
+' ==== PERSISTENCE (used by CartController) ====
+package persistence {
+  class ZooData
+  class FileHandler
+}
+
+' ==== FRONTEND (React Web App) ====
+package frontend_react {
+  package components {
+    class Header
+    class Shop
+    class AnimalGrid
+    class AnimalCard
+    class Cart
+    package UiBlocks {
+      class Dropdown
+    }
+  }
+}
+
+' ==== FRONTEND (JavaFX Desktop App) ====
+package frontend_javafx {
+  class App
+  class Controller
+  class ZooHelper
+}
+
+' ---- RELATIONSHIPS ----
+Cart ..> Animal
+Filter ..> Animal
+Animal ..> Diet
+
+ServerApplication --> AnimalController
+ServerApplication --> CartController
+CartController --> ZooData
+CartController --> FileHandler
+
+' React flow
+Shop --> Header
+Shop --> AnimalGrid
+Shop --> Cart
+AnimalGrid --> AnimalCard
+AnimalGrid --> Dropdown
+AnimalGrid ..> AnimalController : GET /api/animals
+Cart ..> CartController : PUT /api/cart/save
+
+' JavaFX flow
+App --> Controller
+Controller --> ZooHelper
+ZooHelper ..> AnimalController : HTTP
+ZooHelper ..> CartController : HTTP
+
+@enduml
