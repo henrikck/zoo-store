@@ -3,6 +3,7 @@ package no.ntnu.zoo.server.controller;
 import java.io.File;
 import java.nio.file.Path;
 
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -22,7 +23,8 @@ import zoo.persistance.*;
 * The endpoint is exposed at {@code /api/cart} with CORS support for the
 * local development client running on {@code http://localhost:5173}.
 */
-@RestController("/api/cart")
+@RestController
+@RequestMapping("/api/cart")
 @CrossOrigin("http://localhost:5173")
 public class CartController {
 

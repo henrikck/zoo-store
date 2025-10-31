@@ -5,6 +5,7 @@
 
 package no.ntnu.zoo.server.controller;
 
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,7 +20,8 @@ import zoo.ui.*;
 * The endpoint is exposed at {@code /api/animals} and supports CORS for
 * the development frontend at {@code http://localhost:5173}.
 */
-@RestController("/api/animals")
+@RestController
+@RequestMapping("/api/animals")
 @CrossOrigin("http://localhost:5173")
 public class AnimalController {
 
