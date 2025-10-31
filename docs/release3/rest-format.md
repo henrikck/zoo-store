@@ -6,26 +6,46 @@ Denne dokumentasjonen beskriver formatet for forespørslene som støttes av REST
 
 ## Eksempel: Animals API
 
-| Metode     | URL                 | Beskrivelse                                           | Request-body             | Response-body                                | Statuskoder   |
-| :--------- | :------------------ | :---------------------------------------------------- | :----------------------- | :------------------------------------------- | :------------ |
-| **GET**    | `/api/animals`      | Hent alle dyr                                         | –                        | `[{ species , price, diet, imagePath}, ...]` | 200           |
-| **PUT**    | `/api/cart/save`    | Legg til json fil med ny informasjon fra @requestbody | `{ name, species, age }` | `{ id, name, species }`                      | 201, 400      |
-| **PUT**    | `/api/animals/{id}` | Oppdater eksisterende dyr                             | `{ name, species, age }` | `{ id, name, species }`                      | 200, 400, 404 |
-| **DELETE** | `/api/animals/{id}` | Slett dyr med gitt ID                                 | –                        | –                                            | 204, 404      |
+| Metode  | URL              | Beskrivelse                                           | Request-body                                    | Response-body                                | Statuskoder   |
+| :------ | :--------------- | :---------------------------------------------------- | :---------------------------------------------- | :------------------------------------------- | :------------ |
+| **GET** | `/api/animals`   | Hent alle dyr                                         | –                                               | `[{ species , price, diet, imagePath}, ...]` | 200           |
+| **GET** | `/api/cart`      | Hent bruker sin personlige cart                       | -                                               | `{ id, name, species }`                      | 200, 400, 404 |
+| **PUT** | `/api/cart/save` | Legg til json fil med ny informasjon fra @requestbody | `{ species, price, diet, imagePath, quantity }` | -                                            | 201, 400      |
+| **PUT** | `/api/cart`      | Legg til dyr i brukeren sin cart                      | –                                               | –                                            | 204, 404      |
 
 ---
 
 ## Eksempel på forespørsel
 
-```http
-PUT /api/cart/api/addcart
-Content-Type: application/json
+### PUT `/api/cart/save`
 
+Lagrer handlekurven til fil på serveren.
+
+- **Content-Type:** `application/json`
+- **Krever body:** ✅ Ja
+- **Svar:** Tom body
+- **Status (typisk):** `200 OK` (eller `204 No Content`)
+
+### Request-body (eksempel)
+
+```json
 {
-    "species": "Lion",
-    "price": "10000",
-    "diet": "CARNIVORE",
-    "imagePath": "/zoo/ui/pictures/Lion.png"
+  "cartItems": [
+    {
+      "species": "Lion",
+      "price": 10000,
+      "diet": "CARNIVORE",
+      "imagePath": "/zoo/ui/pictures/Lion.png",
+      "quantity": 2
+    },
+    {
+      "species": "Elephant",
+      "price": 20000,
+      "diet": "HERBIVORE",
+      "imagePath": "/zoo/ui/pictures/Elephant.png",
+      "quantity": 1
+    }
+  ]
 }
 ```
 
