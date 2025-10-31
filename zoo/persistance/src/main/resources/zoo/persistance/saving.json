@@ -1,1 +1,4 @@
-{"cartItems":{"elephant (5000 kr, Planteeter)":3,"Giraffe (7000 kr, Planteeter)":2,"Elephant (5000 kr, Planteeter)":2},"empty":false,"formattedTotal":"39000 kr","totalItems":7,"totalAmount":7,"totalPrice":39000,"summary":"Handlekurv (7 dyr):\n- 3x elephant (5000 kr hver)\n- 2x Giraffe (7000 kr hver)\n- 2x Elephant (5000 kr hver)\nTotal: 39000 kr"}
+{
+ "vegard": {"cartItems":{"elephant (5000 kr, Planteeter)":3,"Giraffe (7000 kr, Planteeter)":2,"Elephant (5000 kr, Planteeter)":2},"empty":false,"formattedTotal":"39000 kr","totalItems":7,"totalAmount":7,"totalPrice":39000,"summary":"Handlekurv (7 dyr):\n- 3x elephant (5000 kr hver)\n- 2x Giraffe (7000 kr hver)\n- 2x Elephant (5000 kr hver)\nTotal: 39000 kr"},
+ "viljen": {"cartItems":{"elephant (5000 kr, Planteeter)":3,"Giraffe (7000 kr, Planteeter)":2,"Elephant (5000 kr, Planteeter)":2},"empty":false,"formattedTotal":"39000 kr","totalItems":7,"totalAmount":7,"totalPrice":39000,"summary":"Handlekurv (7 dyr):\n- 3x elephant (5000 kr hver)\n- 2x Giraffe (7000 kr hver)\n- 2x Elephant (5000 kr hver)\nTotal: 39000 kr"}
+}
