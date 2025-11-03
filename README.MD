@@ -1,28 +1,49 @@
 # GR2502 – Zoo Project
 
 ### Link to Eclipse Che
-[![Open in Eclipse Che](https://img.shields.io/badge/Open%20in-Eclipse%20Che-blue?logo=eclipseche)](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2502.git?new)
 
+[![Open in Eclipse Che](https://img.shields.io/badge/Open%20in-Eclipse%20Che-blue?logo=eclipseche)](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2502.git?new)
 
 ---
 
-###  The project is in  
-`src/zoo/ui`
+### The fontend is in
 
-This is the **main JavaFX module**, which runs the application.  
+`zoo-frontend`
+
+This is the **main react module**, which runs the frontend for the application.  
+You must open a terminal inside this folder to start the program.
+
+---
+
+### The backend is in
+
+`zoo/server`
+
+This is the **main java module**, which runs the backend with Spring Boot.
 You must open a terminal inside this folder to start the program.
 
 ---
 
 ### How to run
+
 ```bash
-cd src/zoo/ui
-mvn javafx:run
+cd src/zoo
+mvn clean install
+cd server
+mvn spring-boot:run
 ```
+
+```bash
+cd src/zoo-frontend
+npm install
+npm run dev
+```
+
 ---
 
 ### Dependencies
-- Java version 21  
+
+- Java version 21
 - OpenJFX version 21
 - Jacoco version 0.8.11
 - Maven compiler plugin version 3.11.0
@@ -30,7 +51,7 @@ mvn javafx:run
 
 ---
 
-## Structure  
+## Structure
 
 docs/ # Project documentation and reports\
 ├─ release1/ # First delivery (AI tools, initial workflow)\
@@ -68,16 +89,16 @@ pom.xml # Parent POM managing the three submodules\
 checkstyle.xml # Configuration for code quality and formatting\
 README.md # Project documentation (this file)\
 
-
 ### Git standards
+
 - Every commit message should start with one of the following:
-  - `add:`  
-  - `fix:`  
-  - `doc:`  
-- Followed by a space and a short description, all in lowercase.  
-- The commit message should not end with punctuation.  
-- New features and fixes should be done on a separate branch and merged through a pull request, requiring at least one code review before merging.  
-- Small documentation changes can be committed directly to `main`, but use common sense and caution.  
+  - `add:`
+  - `fix:`
+  - `doc:`
+- Followed by a space and a short description, all in lowercase.
+- The commit message should not end with punctuation.
+- New features and fixes should be done on a separate branch and merged through a pull request, requiring at least one code review before merging.
+- Small documentation changes can be committed directly to `main`, but use common sense and caution.
 
 ---
 
@@ -112,3 +133,4 @@ classDiagram
 
 
 
+```
