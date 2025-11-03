@@ -1,35 +1,78 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./Cart.module.css";
 import { Plus, Minus, X } from "lucide-react";
-import axios from "axios";
+import { AddCart } from "./API/APIfunctions.jsx";
 
-const Cart = ({ cartItems = [], onUpdateQuantity, onRemoveItem }) => {
+const Cart = ({
+  cartItems = [],
+  onUpdateQuantity,
+  onRemoveItem,
+  username = "",
+}) => {
   const backend = "http://localhost:8080";
   const [showReciept, setShowReciept] = useState(false);
-  const [reciept, setReciept] = useState([]);
+  const [reciept, setReciept] = useState(null);
+
+  //debounce
+  useEffect(() => {
+    if (!username) return;
+
+    const timeoutId = setTimeout(async () => {
+      const cart = {
+        cartItems: cartItems.map((item) => ({
+          species: item.species,
+          price: item.price,
+          diet: item.diet || "OMNIVORE",
+          imagePath: item.imagePath,
+          quantity: item.quantity,
+        })),
+      };
+
+      const path = `${backend}/api/cart/addcart?username=${username}`;
+      try {
+        await AddCart(path, cart);
+      } catch (e) {
+        console.error("Failed to save cart:", e);
+      }
+    }, 500);
+
+    return () => clearTimeout(timeoutId);
+  }, [cartItems, username]);
 
   if (!Array.isArray(cartItems) || cartItems.length === 0) {
     return <div className={styles.container}>Cart is empty</div>;
   }
 
+  const parsePrice = (p) => {
+    if (p == null) return 0;
+    const digits = String(p).replace(/\D/g, "");
+    return digits ? parseInt(digits, 10) : 0;
+  };
+
+  const calculateTotal = () => {
+    return cartItems.reduce((total, item) => {
+      return total + parsePrice(item.price) * item.quantity;
+    }, 0);
+  };
+
   const Reciept = () => {
     const handleDownload = () => {
       const receiptText = `
-  RECEIPT
-  ==========================================
-  Thank you for your purchase!
-  
-  Your order:
-  ${cartItems
-    .map(
-      (item) =>
-        `${item.species}: ${item.quantity} x ${item.price} = ${item.quantity * parsePrice(item.price)},-`,
-    )
-    .join("\n")}
-  
-  ==========================================
-  Total: ${calculateTotal()},-
-  ==========================================
+RECEIPT
+==========================================
+Thank you for your purchase!
+
+Your order:
+${cartItems
+  .map(
+    (item) =>
+      `${item.species}: ${item.quantity} x ${item.price} = ${item.quantity * parsePrice(item.price)},-`,
+  )
+  .join("\n")}
+
+==========================================
+Total: ${calculateTotal()},-
+==========================================
       `.trim();
 
       const blob = new Blob([receiptText], { type: "text/plain" });
@@ -64,31 +107,26 @@ const Cart = ({ cartItems = [], onUpdateQuantity, onRemoveItem }) => {
       </div>
     );
   };
-  const parsePrice = (p) => {
-    if (p == null) return 0;
-    const digits = String(p).replace(/\D/g, "");
-    return digits ? parseInt(digits, 10) : 0;
-  };
 
-  const calculateTotal = () => {
-    return cartItems.reduce((total, item) => {
-      return total + parsePrice(item.price) * item.quantity;
-    }, 0);
-  };
   const handleCheckout = async () => {
+    setShowReciept(true);
+    setReciept(<Reciept />);
     const cart = {
       cartItems: cartItems.map((item) => ({
         species: item.species,
         price: item.price,
         diet: item.diet || "OMNIVORE",
         imagePath: item.imagePath,
-        quantity: item.quantity,
+        quantity: 0,
       })),
     };
-    setShowReciept(true);
-    setReciept(Reciept);
-
-    await axios.put(`${backend}/api/cart/save`, cart);
+    if (!username) return;
+    const path = `${backend}/api/cart/addcart?username=${username}`;
+    try {
+      await AddCart(path, cart);
+    } catch (e) {
+      console.error("Checkout save failed:", e);
+    }
   };
 
   return (
@@ -109,11 +147,21 @@ const Cart = ({ cartItems = [], onUpdateQuantity, onRemoveItem }) => {
               </button>
               <div className={styles.itemInfo}>
                 <span className={styles.itemName}>{item.species}</span>
-                <span className={styles.itemPrice}>{item.price}</span>
+                <span className={styles.itemPrice}>
+                  {item.quantity > 1 ? (
+                    <span>
+                      {item.quantity} x {item.price} ={" "}
+                      {parsePrice(item.price) * item.quantity}
+                    </span>
+                  ) : (
+                    <span>{item.price}</span>
+                  )}
+                  ,-
+                </span>
               </div>
               <div className={styles.quantityControls}>
                 <button
-                  className={styles.quantityButton}
+                  className={styles.minus}
                   onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
                   disabled={item.quantity <= 1}
                 >
@@ -121,7 +169,7 @@ const Cart = ({ cartItems = [], onUpdateQuantity, onRemoveItem }) => {
                 </button>
                 <span className={styles.quantity}>{item.quantity}</span>
                 <button
-                  className={styles.quantityButton}
+                  className={styles.plus}
                   onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
                 >
                   <Plus size={16} />
@@ -131,10 +179,10 @@ const Cart = ({ cartItems = [], onUpdateQuantity, onRemoveItem }) => {
           ))}
           <div className={styles.total}>
             <strong>Total:</strong> {calculateTotal()},-
+            <button onClick={handleCheckout} className={styles.checkout}>
+              Checkout
+            </button>
           </div>
-          <button onClick={handleCheckout} className={styles.checkout}>
-            Checkout
-          </button>
         </div>
       )}
     </div>

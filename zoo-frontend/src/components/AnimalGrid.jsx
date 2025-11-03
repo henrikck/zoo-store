@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import React, { useState, useEffect, useRef } from "react";
 import "../styles/AnimalGrid.css";
 import placeholderImage from "../assets/placeholder.png";
 import Dropdown from "../components/UiBlocks/Dropdown";
@@ -15,6 +14,7 @@ import {
   CirclePlus,
 } from "lucide-react";
 import Cart from "./Cart.jsx";
+import { GetAnimals, MyCart } from "./API/APIfunctions.jsx";
 
 const backend = "http://localhost:8080";
 
@@ -42,6 +42,7 @@ const filterOptions = [
 
 function AnimalCard({ animal }) {
   const imgUrl = `${backend}/pictures/AnimalsITP/${encodeURIComponent(`${animal.species}ITP`)}.jpg`;
+
   return (
     <div className="animal">
       <div className="animalTextDiv">
@@ -66,18 +67,61 @@ function AnimalGrid() {
   const [search, setSearch] = useState("");
   const [openCart, setOpenCart] = useState(false);
   const [cart, setCart] = useState([]);
+  const dropdownRef = useRef(null);
+  const [username, setUsername] = useState(localStorage.getItem("user") || "");
 
   useEffect(() => {
-    axios
-      .get(`${backend}/api/animals`)
-      .then((response) => {
-        setAnimals(response.data || []);
-      })
-      .catch((error) => {
-        console.error(error);
-        setAnimals([]);
-      });
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setOpenCart(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    const path = `${backend}/api/animals`;
+    GetAnimals(path).then((data) => {
+      setAnimals(data);
+    });
+
+    if (username) {
+      const pathCart = `${backend}/api/cart/mycart`;
+      MyCart(pathCart, username)
+        .then((r) => {
+          if (r.data && r.data.length > 0) {
+            setCart(r.data);
+          }
+        })
+        .catch((error) => {
+          console.error("Error fetching cart:", error);
+        });
+    }
+  }, [username]);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("cart");
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setCart(parsed);
+        }
+      } catch (e) {
+        console.error("Failed to parse stored cart:", e);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    } catch (e) {
+      console.error("Failed to persist cart:", e);
+    }
+  }, [cart]);
 
   const parsePrice = (p) => {
     if (p == null) return 0;
@@ -193,6 +237,7 @@ function AnimalGrid() {
         {openCart && (
           <Cart
             cartItems={cart}
+            username={username}
             onUpdateQuantity={handleUpdateQuantity}
             onRemoveItem={handleRemoveItem}
           />

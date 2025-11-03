@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.module.SimpleModule;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -16,8 +17,6 @@ import zoo.core.Animal;
 import zoo.core.Cart;
 
 public class FileHandler {
-
-
     private static final String SAVING_PATH = "../persistance/src/main/resources/zoo/persistance/saving.json";
 
     private static ObjectMapper createMapper() {
@@ -37,12 +36,12 @@ public class FileHandler {
      * the exception stack trace is printed.
      *
      * @param cart     the cart to serialize and save
-     * @param filename the name (or path) of the file where the cart will be stored
+     * @param username the name user saving to the db
+     * 
      */
     public static void saveCartToFile(Cart cart, String username) {
         ObjectMapper mapper = createMapper();
-        File file = new File(SAVING_PATH);
-
+        File file = Path.of(System.getProperty("user.dir"), SAVING_PATH).toFile();
         Map<String, Cart> hashMap = new HashMap<>();
 
         if (file.exists()) {
@@ -53,13 +52,14 @@ public class FileHandler {
 
                 System.out.println(" Cart not loaded from: " + file.getAbsolutePath());
             }
+        } else {
+            System.out.println(" Failed to load cart!: " + file.getAbsolutePath());
         }
 
         hashMap.put(username, cart);
 
         try {
             mapper.writerWithDefaultPrettyPrinter().writeValue(file, hashMap);
-            System.out.println(" Cart successfully saved to: " + file.getAbsolutePath());
         } catch (IOException e) {
             System.err.println(" Failed to save cart to file: " + file.getAbsolutePath());
             e.printStackTrace();
@@ -75,23 +75,18 @@ public class FileHandler {
      * <p>
      * If reading or parsing fails, an empty {@link Cart} is returned.
      *
-     * @param filename the name or path of the file to read from
+     * @param username the name of the user accessing the db.
      * @return the deserialized {@link Cart}, or an empty one if loading fails
      */
     public static Cart loadCartFromFile(String username) {
-        /*ObjectMapper mapper = new ObjectMapper();
-        SimpleModule module = new SimpleModule();
-        module.addKeyDeserializer(Animal.class, new AnimalKeyDeserializer());
-        mapper.registerModule(module);
-        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);*/
         ObjectMapper mapper = createMapper();
-
-        File file = new File(SAVING_PATH);
+        File file = Path.of(System.getProperty("user.dir"), SAVING_PATH).toFile();
 
         try {
             Map<String, Cart> loadedCart = mapper.readValue(file, new TypeReference<Map<String, Cart>>(){});
             System.out.println(" Cart successfully loaded from: " + file.getAbsolutePath());
             Cart cart = loadedCart.get(username);
+            
             return cart;
         } catch (IOException e) {
             System.err.println("Failed to load cart from file: " + file.getAbsolutePath());
