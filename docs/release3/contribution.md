@@ -1,0 +1,4 @@
+Henrik C. Kran:
+Gjennom prosjektet har jeg bidratt på flere områder, inkludert dokumentasjon, frontend og backend. Jeg har skrevet flere deler av dokumentasjonen, blant annet Javadocs, beskrivelser av AI-verktøy, brukerhistorier, “Challenge 1” og dokumentet som forklarer hvorfor vi valgte å bytte til React. I tillegg har jeg oppdatert README-filer for de ulike releasene. På frontend har jeg jobbet med design og styling, blant annet ved å oppdatere innloggingssiden og headeren. I de første releasene jobbet jeg mye med brukergrensesnittet og det visuelle uttrykket i JavaFX, før vi gikk over til React. På backend bidro jeg til å sette opp serveren og REST API-et, samt implementerte funksjonalitet for å lagre handlekurven til fil. Jeg har også arbeidet med prosjektstrukturen, inkludert moduloppdeling og filorganisering. I tillegg har jeg tatt initiativ til å minne gruppen på møter og sikre at alle holdt seg oppdatert på fremdriften.
+
+
