@@ -20,7 +20,7 @@ function Header() {
         <p>
           Logged in as:
           <br />
-          {localStorage.getItem("user")}
+          <span>{localStorage.getItem("user")}</span>
         </p>
         <button onClick={handleLogout}>Logout</button>
       </div>
