@@ -18,5 +18,8 @@ Under utviklingen av REST api-et hadde vi en del spørsmål om hvordan vi skulle
 
 Tiltak forsøkt:
 Vi valgte å implementere en egen save knapp for handlevognen slik at vi kunne begrense antall api kall som blir gjort. Filtrering holder vi til frontend, slik at det ikke blir gjort for mange api kall, også har vi heller utvidet backend til å støtte et enkelt brukersystem (noe a la ntnu.1024.no). Selvom vi ikke trengte å utvide appen med noe ny funksjonalitet side vi skriver i React, så valgte vi å gjøre det for å veie opp for mindre logikk i backend Dette førte til en balanseutfordring der vi måtte veie Selvom vi ikke trengte å utvide appen med noe ny funksjonalitet side vi skriver i React, så valgte vi å gjøre det for å veie opp for mindre logikk i backend
+
+Vi vurderte også å bare ha masse REST api kall uten hensyn til at dette er dårlig standard fordi dette er et lite prosjekt, og mest sannsynlig hadde det ikke påvirket ytelsen til applikasjonen. Vi gikk bort fra dette derimot etter mer diskusjon og brainstorming fordi vi ønsket å følge god praksis OG vise mer kunnskap.
+
 Lærdom:
 Vi lærte viktigheten av å balanse responsivitet og brukervennlighet med effektivitet og effektiv bruk av ressurser. Vi fikk erfaring med å implementere egne løsninger for å balanse disse kravene, og vi lærte viktigheten av å ha en god forståelse av hvilke kall som skal gjøres og hvilke som kan overlattes til frontend. Vi lærte også viktigheten av å ha en god forståelse av hvordan vi kan utvide backend for å støtte flere funksjonaliteter og for å vise mer kunnskap.
