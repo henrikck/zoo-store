@@ -1,5 +1,8 @@
 package zoo.ui;
 
+import java.io.InputStream;
+import java.util.*;
+import java.util.stream.Collectors;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -15,13 +18,9 @@ import javafx.scene.shape.Circle;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import zoo.core.Animal;
-import zoo.persistance.FileHandler;
 import zoo.core.Cart;
 import zoo.core.Filter;
-
-import java.io.InputStream;
-import java.util.*;
-import java.util.stream.Collectors;
+import zoo.persistance.FileHandler;
 
 /*
 import com.fasterxml.jackson.core.exc.StreamWriteException;
@@ -34,11 +33,12 @@ import java.io.IOException;
 public class Controller {
 
     private static final int COLS = 2;
-    private List<Animal> animals = ZooHelper.generateAnimalsFromJSON();
+    private List<Animal> animals = new ArrayList<>();
     private final Map<Animal, List<Node>> nodesByAnimal = new HashMap<>();
     private Cart cart = new Cart();
 
-    private static final String SAVING_PATH = "../persistance/src/main/resources/zoo/persistance/saving.json";
+    private String username;
+    private ApiService apiService;
 
     @FXML
     private ComboBox<String> sortBox;
@@ -62,32 +62,110 @@ public class Controller {
     @FXML
     private Circle cartItemCountCircle;
 
+    /**
+     * Sets the username for this session.
+     * Called from LoginController after successful login.
+     *
+     * @param username the logged-in username
+     */
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    /**
+     * Sets the API service for REST communication.
+     * Called from LoginController after initialization.
+     *
+     * @param apiService the API service instance
+     */
+    public void setApiService(ApiService apiService) {
+        this.apiService = apiService;
+    }
+
     @FXML
     public void initialize() {
         System.out.println("working dir: " + System.getProperty("user.dir"));
 
-        InputStream is = Controller.class.getResourceAsStream("/zoo/ui/pictures/Lion.png");
+        InputStream is = Controller.class.getResourceAsStream(
+            "/zoo/ui/pictures/Lion.png"
+        );
         System.out.println(is != null ? "Found!" : "Not found!");
 
-        GridPane grid = ZooHelper.generateGridPaneFromAnimals(animals, Controller.class);
+        sortBox.getItems().setAll("A-Z", "Z-A", "Low-High", "High-Low");
+        sortBox.setValue("A-Z");
+        sortBox.setOnAction(e -> onSortChanged());
+
+        // Load animals from API in background thread
+        loadAnimalsFromApi();
+    }
+
+    /**
+     * Loads animals from the REST API in a background thread.
+     * Once loaded, initializes the UI with the animal data.
+     */
+    private void loadAnimalsFromApi() {
+        new Thread(() -> {
+            try {
+                if (apiService != null) {
+                    animals = apiService.getAnimals();
+                } else {
+                    // Fallback to local JSON if API service not available
+                    animals = ZooHelper.generateAnimalsFromJSON();
+                }
+
+                javafx.application.Platform.runLater(() -> {
+                    initializeAnimalsUI();
+                    loadCartFromApi();
+                });
+            } catch (Exception e) {
+                System.err.println("Failed to load animals: " + e.getMessage());
+                e.printStackTrace();
+                javafx.application.Platform.runLater(() -> {
+                    // Fallback to local JSON on error
+                    animals = ZooHelper.generateAnimalsFromJSON();
+                    initializeAnimalsUI();
+                });
+            }
+        })
+            .start();
+    }
+
+    /**
+     * Initializes the UI after animals have been loaded.
+     */
+    private void initializeAnimalsUI() {
+        if (animals.isEmpty()) {
+            System.err.println("No animals loaded!");
+            return;
+        }
+
+        GridPane grid = ZooHelper.generateGridPaneFromAnimals(
+            animals,
+            Controller.class
+        );
+        stackPane.getChildren().clear();
         stackPane.getChildren().add(grid);
 
-        Map<Cell, List<Node>> byCell = grid.getChildren().stream()
-                .collect(Collectors.groupingBy(n -> new Cell(colOf(n), rowOf(n))));
+        Map<Cell, List<Node>> byCell = grid
+            .getChildren()
+            .stream()
+            .collect(Collectors.groupingBy(n -> new Cell(colOf(n), rowOf(n))));
 
         List<Cell> cellsInVisualOrder = new ArrayList<>(byCell.keySet());
-        cellsInVisualOrder.sort(Comparator
-                .comparingInt((Cell c) -> c.row)
-                .thenComparingInt(c -> c.col));
+        cellsInVisualOrder.sort(
+            Comparator.comparingInt((Cell c) -> c.row).thenComparingInt(c ->
+                c.col
+            )
+        );
 
         if (cellsInVisualOrder.size() != animals.size()) {
             throw new IllegalStateException(
-                    "Forventer " + animals.size() + " ruter i GridPane, fant " + cellsInVisualOrder.size());
+                "Forventer " +
+                    animals.size() +
+                    " ruter i GridPane, fant " +
+                    cellsInVisualOrder.size()
+            );
         }
-
-        Cart loadCart = FileHandler.loadCartFromFile(SAVING_PATH);
-        cart = loadCart; // loading cart from file.
-        updateCartCounter();
 
         for (int i = 0; i < animals.size(); i++) {
             Animal animal = animals.get(i);
@@ -102,18 +180,17 @@ public class Controller {
                         button.setOnAction(e -> {
                             cart.addItem(animal);
                             updateMainWindowDisplay();
-                            System.out.println("La til " + animal.getDisplayName() + " i handlekurven! Antall dyr: "
-                                    + cart.getTotalItems());
+                            System.out.println(
+                                "La til " +
+                                    animal.getDisplayName() +
+                                    " i handlekurven! Antall dyr: " +
+                                    cart.getTotalItems()
+                            );
                         });
                     }
                 }
             }
-
         }
-
-        sortBox.getItems().setAll("A-Z", "Z-A", "Low-High", "High-Low");
-        sortBox.setValue("A-Z");
-        sortBox.setOnAction(e -> onSortChanged());
 
         onSortChanged();
     }
@@ -190,8 +267,7 @@ public class Controller {
             int col = i % COLS;
             int row = i / COLS;
             List<Node> group = nodesByAnimal.get(order.get(i));
-            if (group == null)
-                continue;
+            if (group == null) continue;
             for (Node tilePart : group) {
                 GridPane.setColumnIndex(tilePart, col);
                 GridPane.setRowIndex(tilePart, row);
@@ -226,14 +302,20 @@ public class Controller {
     @FXML
     private void openCartView() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/zoo/ui/Cart.fxml"));
+            FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/zoo/ui/Cart.fxml")
+            );
             Parent root = loader.load();
             CartController cartController = loader.getController();
             if (cartController != null) {
                 cartController.setCart(cart, this::updateMainWindowDisplay);
+                cartController.setUsername(username);
+                cartController.setApiService(apiService);
 
                 Stage cartStage = new Stage();
-                cartStage.setTitle("Handlekurv - " + cart.getTotalItems() + " dyr");
+                cartStage.setTitle(
+                    "Handlekurv - " + cart.getTotalItems() + " dyr"
+                );
                 cartStage.setScene(new Scene(root, 800, 600.0));
                 cartStage.initModality(Modality.APPLICATION_MODAL);
                 Stage mainStage = findMainStage();
@@ -245,9 +327,10 @@ public class Controller {
             } else {
                 System.err.println("Failed to load cart controller from FXML");
             }
-
         } catch (Exception e) {
-            System.err.println("feil ved å opne handlekurven: " + e.getMessage());
+            System.err.println(
+                "feil ved å opne handlekurven: " + e.getMessage()
+            );
             e.printStackTrace();
         }
     }
@@ -285,16 +368,115 @@ public class Controller {
             for (Map.Entry<Animal, Integer> entry : items.entrySet()) {
                 Animal animal = entry.getKey();
                 Integer quantity = entry.getValue();
-                System.out.println("- " + quantity + "x " + animal.getDisplayName() +
-                        " (" + animal.getPrice() + " kr pr) - " + animal.getDiet().getDisplayName());
+                System.out.println(
+                    "- " +
+                        quantity +
+                        "x " +
+                        animal.getDisplayName() +
+                        " (" +
+                        animal.getPrice() +
+                        " kr pr) - " +
+                        animal.getDiet().getDisplayName()
+                );
             }
-            System.out.println("Totalt: " + cart.getFormattedTotal() + " (" + cart.getTotalItems() + " dyr)");
+            System.out.println(
+                "Totalt: " +
+                    cart.getFormattedTotal() +
+                    " (" +
+                    cart.getTotalItems() +
+                    " dyr)"
+            );
         }
         updateCartCounter();
 
-        FileHandler.saveCartToFile(cart, SAVING_PATH);
+        // Save cart to API
+        saveCartToApi();
 
         System.out.println("==================");
+    }
+
+    /**
+     * Loads the user's cart from the API in a background thread.
+     */
+    private void loadCartFromApi() {
+        if (apiService == null || username == null) {
+            return;
+        }
+
+        new Thread(() -> {
+            try {
+                List<Map<String, Object>> cartItems = apiService.getCartItems(
+                    username
+                );
+                javafx.application.Platform.runLater(() -> {
+                    // Convert API response to Cart object
+                    cart.clear();
+                    for (Map<String, Object> item : cartItems) {
+                        String species = (String) item.get("species");
+                        Integer price = (Integer) item.get("price");
+                        String dietStr = (String) item.get("diet");
+                        Integer quantity = (Integer) item.get("quantity");
+
+                        // Find matching animal
+                        for (Animal animal : animals) {
+                            if (
+                                animal.getSpecies().equals(species) &&
+                                animal.getPrice() == price
+                            ) {
+                                for (int i = 0; i < quantity; i++) {
+                                    cart.addItem(animal);
+                                }
+                                break;
+                            }
+                        }
+                    }
+                    updateCartCounter();
+                });
+            } catch (Exception e) {
+                System.err.println(
+                    "Failed to load cart from API: " + e.getMessage()
+                );
+            }
+        })
+            .start();
+    }
+
+    /**
+     * Saves the current cart to the API in a background thread.
+     */
+    private void saveCartToApi() {
+        if (apiService == null || username == null) {
+            return;
+        }
+
+        new Thread(() -> {
+            try {
+                // Convert Cart to API format
+                List<Map<String, Object>> cartItems = new ArrayList<>();
+                for (Map.Entry<Animal, Integer> entry : cart
+                    .getCartItems()
+                    .entrySet()) {
+                    Animal animal = entry.getKey();
+                    Integer quantity = entry.getValue();
+
+                    Map<String, Object> item = new HashMap<>();
+                    item.put("species", animal.getSpecies());
+                    item.put("price", animal.getPrice());
+                    item.put("diet", animal.getDiet().toString());
+                    item.put("imagePath", animal.getImagePath());
+                    item.put("quantity", quantity);
+
+                    cartItems.add(item);
+                }
+
+                apiService.addToCart(username, cartItems);
+            } catch (Exception e) {
+                System.err.println(
+                    "Failed to save cart to API: " + e.getMessage()
+                );
+            }
+        })
+            .start();
     }
 
     /**
@@ -316,6 +498,7 @@ public class Controller {
     }
 
     private static final class Cell {
+
         final int col;
         final int row;
 
@@ -326,10 +509,8 @@ public class Controller {
 
         @Override
         public boolean equals(Object o) {
-            if (this == o)
-                return true;
-            if (!(o instanceof Cell))
-                return false;
+            if (this == o) return true;
+            if (!(o instanceof Cell)) return false;
             Cell c = (Cell) o;
             return col == c.col && row == c.row;
         }

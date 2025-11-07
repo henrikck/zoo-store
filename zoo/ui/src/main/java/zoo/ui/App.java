@@ -12,15 +12,16 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("ZooMainView.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(
+            getClass().getResource("Login.fxml")
+        );
         Scene scene = new Scene(fxmlLoader.load());
         stage.setScene(scene);
-        stage.setTitle("JavaFX + Scene Builder");
+        stage.setTitle("ZOO STORE - Login");
         stage.show();
     }
 
     public static void main(String[] args) {
         launch();
     }
-
 }

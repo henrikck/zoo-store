@@ -1,7 +1,6 @@
 package zoo.ui;
 
 import java.util.Map;
-
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -13,12 +12,15 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import zoo.core.Animal;
 import zoo.core.Cart;
+
 // --- END ---
 
 public class CartController {
 
     private Cart cart;
     private Runnable onCartUpdated;
+    private String username;
+    private ApiService apiService;
 
     @FXML
     private VBox cartItemsContainer;
@@ -50,13 +52,30 @@ public class CartController {
     }
 
     /**
+     * Sets the username for API communication.
+     *
+     * @param username the logged-in username
+     */
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    /**
+     * Sets the API service for REST communication.
+     *
+     * @param apiService the API service instance
+     */
+    public void setApiService(ApiService apiService) {
+        this.apiService = apiService;
+    }
+
+    /**
      * Refreshes the cart display in the UI.
      * Clears old items, shows either an empty message or the cart items,
      * and updates the total price.
      */
 
     private void updateCartDisplay() {
-
         if (cartItemsContainer != null) {
             cartItemsContainer.getChildren().clear();
         }
@@ -155,7 +174,13 @@ public class CartController {
         Label descLabel = new Label(animal.getDescription());
 
         Label priceInfo = new Label(
-                animal.getPrice() + " kr × " + quantity + " = " + (animal.getPrice() * quantity) + " kr");
+            animal.getPrice() +
+                " kr × " +
+                quantity +
+                " = " +
+                (animal.getPrice() * quantity) +
+                " kr"
+        );
 
         animalInfo.getChildren().addAll(nameLabel, descLabel, priceInfo);
         return animalInfo;
@@ -196,7 +221,9 @@ public class CartController {
             notifyCartUpdated();
         });
 
-        controls.getChildren().addAll(minusButton, quantityLabel, plusButton, removeAllButton);
+        controls
+            .getChildren()
+            .addAll(minusButton, quantityLabel, plusButton, removeAllButton);
         return controls;
     }
 

@@ -67,6 +67,12 @@
         <version>RELEASE</version>
         <scope>test</scope>
     </dependency>
+    <!-- HTTP Client for REST API -->
+    <dependency>
+      <groupId>com.squareup.okhttp3</groupId>
+      <artifactId>okhttp</artifactId>
+      <version>4.12.0</version>
+    </dependency>
 </dependencies>
 
   <build>

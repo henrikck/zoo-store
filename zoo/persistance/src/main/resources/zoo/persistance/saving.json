@@ -1,54 +1,11 @@
 {
-  "vegard" : {
-    "cartItems" : {
-      "Elephant (5000 kr, Kjøtteter)" : 3,
-      "Zebra (1000 kr, Kjøtteter)" : 1,
-      "Lion (10000 kr, Kjøtteter)" : 1
-    },
-    "empty" : false,
-    "totalPrice" : 26000,
-    "totalItems" : 5,
-    "formattedTotal" : "26000 kr",
-    "summary" : "Handlekurv (5 dyr):\n- 3x Elephant (5000 kr hver)\n- 1x Zebra (1000 kr hver)\n- 1x Lion (10000 kr hver)\nTotal: 26000 kr",
-    "totalAmount" : 5
-  },
-  "viljen" : {
-    "cartItems" : {
-      "Zebra (1000 kr, Kjøtteter)" : 1,
-      "Tiger (12000 kr, Kjøtteter)" : 1
-    },
-    "empty" : false,
-    "totalPrice" : 13000,
-    "totalItems" : 2,
-    "formattedTotal" : "13000 kr",
-    "summary" : "Handlekurv (2 dyr):\n- 1x Zebra (1000 kr hver)\n- 1x Tiger (12000 kr hver)\nTotal: 13000 kr",
-    "totalAmount" : 2
-  },
-  "/tmp/junit9016792518619243/test_cart.json" : {
+  "sondrejk" : {
     "cartItems" : { },
-    "empty" : true,
-    "totalPrice" : 0,
     "totalItems" : 0,
     "formattedTotal" : "0 kr",
     "summary" : "Tom handlekurv",
-    "totalAmount" : 0
-  },
-  "/tmp/junit8583797062665170623/test_cart.json" : {
-    "cartItems" : { },
-    "empty" : true,
+    "totalAmount" : 0,
     "totalPrice" : 0,
-    "totalItems" : 0,
-    "formattedTotal" : "0 kr",
-    "summary" : "Tom handlekurv",
-    "totalAmount" : 0
-  },
-  "testUser" : {
-    "cartItems" : { },
-    "empty" : true,
-    "totalPrice" : 0,
-    "totalItems" : 0,
-    "formattedTotal" : "0 kr",
-    "summary" : "Tom handlekurv",
-    "totalAmount" : 0
+    "empty" : true
   }
 }
