@@ -142,6 +142,7 @@ public class CartController {
             Integer price = (Integer) item.get("price");
             Integer quantity = (Integer) item.get("quantity");
             String imagepath = (String) item.get("imagePath");
+            String id = (String) item.get("species");
             Animal a = new Animal(species, price, Diet.CARNIVORE, imagepath);
             for (int i = 0; i < quantity; i++) {
                 cart.addItem(a);

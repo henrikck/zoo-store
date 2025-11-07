@@ -11,12 +11,10 @@ const Cart = ({
 }) => {
   const backend = "http://localhost:8080";
   const [showReciept, setShowReciept] = useState(false);
-  const [reciept, setReciept] = useState(null);
+  const [receiptItems, setReceiptItems] = useState([]);
 
-  //debounce
   useEffect(() => {
     if (!username) return;
-
     const timeoutId = setTimeout(async () => {
       const cart = {
         cartItems: cartItems.map((item) => ({
@@ -39,7 +37,7 @@ const Cart = ({
     return () => clearTimeout(timeoutId);
   }, [cartItems, username]);
 
-  if (!Array.isArray(cartItems) || cartItems.length === 0) {
+  if (!showReciept && (!Array.isArray(cartItems) || cartItems.length === 0)) {
     return <div className={styles.container}>Cart is empty</div>;
   }
 
@@ -55,15 +53,20 @@ const Cart = ({
     }, 0);
   };
 
-  const Reciept = () => {
-    const handleDownload = () => {
-      const receiptText = `
+  const calculateReceiptTotal = () => {
+    return receiptItems.reduce((total, item) => {
+      return total + parsePrice(item.price) * item.quantity;
+    }, 0);
+  };
+
+  const handleDownload = () => {
+    const receiptText = `
 RECEIPT
 ==========================================
 Thank you for your purchase!
 
 Your order:
-${cartItems
+${receiptItems
   .map(
     (item) =>
       `${item.species}: ${item.quantity} x ${item.price} = ${item.quantity * parsePrice(item.price)},-`,
@@ -71,48 +74,24 @@ ${cartItems
   .join("\n")}
 
 ==========================================
-Total: ${calculateTotal()},-
+Total: ${calculateReceiptTotal()},-
 ==========================================
-      `.trim();
+    `.trim();
 
-      const blob = new Blob([receiptText], { type: "text/plain" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `receipt-${new Date().toISOString().slice(0, 10)}.txt`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    };
-
-    return (
-      <div className={styles.receiptContainer}>
-        <h3 className={styles.receiptTitle}>Thank you for your purchase!</h3>
-        <h4 className={styles.receiptSubtitle}>Your order:</h4>
-        <ul className={styles.receiptList}>
-          {cartItems.map((item) => (
-            <li key={item.id} className={styles.receiptItem}>
-              {item.species}: {item.quantity} x {item.price} ={" "}
-              {item.quantity * parsePrice(item.price)},-
-            </li>
-          ))}
-        </ul>
-        <div className={styles.receiptTotal}>Total: {calculateTotal()},-</div>
-        <div>
-          <button onClick={handleDownload} className={styles.checkout}>
-            Download reciept
-          </button>
-        </div>
-      </div>
-    );
+    const blob = new Blob([receiptText], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `receipt-${new Date().toISOString().slice(0, 10)}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
-  const handleCheckout = async () => {
-    setShowReciept(true);
-    setReciept(<Reciept />);
+  const handleCloseReceipt = async () => {
     const cart = {
-      cartItems: cartItems.map((item) => ({
+      cartItems: receiptItems.map((item) => ({
         species: item.species,
         price: item.price,
         diet: item.diet || "OMNIVORE",
@@ -120,19 +99,49 @@ Total: ${calculateTotal()},-
         quantity: 0,
       })),
     };
-    if (!username) return;
-    const path = `${backend}/api/cart/addcart?username=${username}`;
-    try {
-      await AddCart(path, cart);
-    } catch (e) {
-      console.error("Checkout save failed:", e);
+    if (username) {
+      const path = `${backend}/api/cart/addcart?username=${username}`;
+      try {
+        await AddCart(path, cart);
+      } catch (e) {
+        console.error("Clear cart failed:", e);
+      }
     }
+    receiptItems.forEach((item) => onRemoveItem(item.id));
+    setShowReciept(false);
+  };
+
+  const handleCheckout = () => {
+    setReceiptItems([...cartItems]);
+    setShowReciept(true);
   };
 
   return (
     <div className={styles.container}>
       {showReciept ? (
-        <div>{reciept}</div>
+        <div className={styles.receiptContainer}>
+          <h3 className={styles.receiptTitle}>Thank you for your purchase!</h3>
+          <h4 className={styles.receiptSubtitle}>Your order:</h4>
+          <ul className={styles.receiptList}>
+            {receiptItems.map((item) => (
+              <li key={item.id} className={styles.receiptItem}>
+                {item.species}: {item.quantity} x {item.price} ={" "}
+                {item.quantity * parsePrice(item.price)},-
+              </li>
+            ))}
+          </ul>
+          <div className={styles.receiptTotal}>
+            Total: {calculateReceiptTotal()},-
+          </div>
+          <div className={styles.receiptButtons}>
+            <button onClick={handleDownload} className={styles.checkout}>
+              Download reciept
+            </button>
+            <button onClick={handleCloseReceipt} className={styles.checkout}>
+              Close
+            </button>
+          </div>
+        </div>
       ) : (
         <div>
           <h3 className={styles.title}>Cart</h3>

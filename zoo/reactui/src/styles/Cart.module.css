@@ -195,8 +195,7 @@
   align-items: center;
   justify-content: center;
   min-width: 60px;
-
-  width: 100%;
+  flex: 1;
 }
 
 .receiptContainer {
@@ -298,6 +297,12 @@
 
 .minus:disabled {
   color: gray;
+}
+
+.receiptButtons {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem;
 }
 
 /*.checkoutButtons {*/
