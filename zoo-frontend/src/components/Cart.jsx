@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import styles from "./Cart.module.css";
+import styles from "../styles/Cart.module.css";
 import { Plus, Minus, X } from "lucide-react";
 import { AddCart } from "./API/APIfunctions.jsx";
 
