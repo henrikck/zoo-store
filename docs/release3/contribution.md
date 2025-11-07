@@ -53,3 +53,10 @@ I tillegg var jeg med på å lage **innloggingssiden** i *JavaFX*.
 I tidligere releaser bidro jeg også til **dokumentasjonen**, blant annet **Javadocs** og **work-practices.md**, samt arbeid på **Java-backenden**.  
 Jeg hadde begrenset erfaring med *React*, og valgte derfor å fokusere på områdene der jeg hadde mer kompetanse.
 
+## Vegard Hansen Stenberg
+Jeg har bidrat mye på **persistance** delen av prosjektet. I starten var det mye jobb med **JavaFX-klienten** som handlet om å få konvertert fra og til JSON til våre egne selvdefinerte klasse Cart. Denne bruker blant annet et hashmap med en selvdefinert klasse Animal som key, så man trenger en del deserializers og slikt for å få det til å fungere.
+
+Når vi gikk over til **React** fikset jeg to REST-api endepunkter slik at du kan lagre og hente "Carts" gjennom kallene fra backend. Jeg satt opp logikken rundt **users** og det var nokk en gang flere utfordringer rundt hvordan "Carts" kan sendes og lages siden Java og React bruker forskjellig logikk.
+
+Jeg har også skrevet noen **brukerhistorier**, blant annet til den siste releasen, og bistått en del når det kommer til andre utfordringer rundt **Frontend** og axios. Jeg har også oppdatert **sequence diagrammer** i **dokumentasjon**.
+
