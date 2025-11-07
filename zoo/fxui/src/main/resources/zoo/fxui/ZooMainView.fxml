@@ -16,7 +16,7 @@
 <?import javafx.scene.text.Text?>
 <?import javafx.scene.control.ScrollPane?>
 
-<AnchorPane prefHeight="570.0" prefWidth="718.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="zoo.ui.Controller">
+<AnchorPane prefHeight="570.0" prefWidth="718.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="zoo.fxui.Controller">
     <children>
         <Text layoutX="216.0" layoutY="70.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ZOO STORE" wrappingWidth="330.9375">
             <font>

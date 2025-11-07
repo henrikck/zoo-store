@@ -1,4 +1,4 @@
-package zoo.ui;
+package zoo.fxui;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -84,7 +84,7 @@ public class LoginController {
      */
     private void openMainView(String username) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/zoo/ui/ZooMainView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/zoo/fxui/ZooMainView.fxml"));
             Parent root = loader.load();
 
             Controller controller = loader.getController();

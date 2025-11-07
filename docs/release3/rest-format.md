@@ -35,14 +35,14 @@ Lagrer handlekurven til fil på serveren.
       "species": "Lion",
       "price": 10000,
       "diet": "CARNIVORE",
-      "imagePath": "/zoo/ui/pictures/Lion.png",
+      "imagePath": "/zoo/fxui/pictures/Lion.png",
       "quantity": 2
     },
     {
       "species": "Elephant",
       "price": 20000,
       "diet": "HERBIVORE",
-      "imagePath": "/zoo/ui/pictures/Elephant.png",
+      "imagePath": "/zoo/fxui/pictures/Elephant.png",
       "quantity": 1
     }
   ]

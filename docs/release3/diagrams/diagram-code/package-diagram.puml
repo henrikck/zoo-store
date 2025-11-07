@@ -6,11 +6,11 @@ skinparam stereotypeFontColor #555
 skinparam ArrowColor #888
 
 ' Pakker (moduler)
-package "zoo-frontend\n(React SPA)" <<frontend>> as FE
-package "zoo-server\n(Spring Boot REST)" <<service>> as SRV
-package "zoo-core\n(Domene/modell)" <<core>> as CORE
-package "zoo-persistance\n(I/O, lagring)" <<io>> as PERS
-package "zoo-ui\n(JavaFX)" <<desktop>> as JFX
+package "zoo/reactui\n(React SPA)" <<frontend>> as FE
+package "zoo/server\n(Spring Boot REST)" <<service>> as SRV
+package "zoo/core\n(Domene/modell)" <<core>> as CORE
+package "zoo/persistance\n(I/O, lagring)" <<io>> as PERS
+package "zoo/fxui\n(JavaFX)" <<desktop>> as JFX
 
 ' Eksternt
 package "Browser\n(HTTP)" <<ext>> as BROWSER

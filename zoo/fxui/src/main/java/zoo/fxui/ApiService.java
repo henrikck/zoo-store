@@ -1,4 +1,4 @@
-package zoo.ui;
+package zoo.fxui;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;

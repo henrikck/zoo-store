@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Text?>
 <VBox xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12"
-      fx:controller="zoo.ui.CartController">
+      fx:controller="zoo.fxui.CartController">
     <children>
         <!-- Header -->
         <Label text="Handlekurv">

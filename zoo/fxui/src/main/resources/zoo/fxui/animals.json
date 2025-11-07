@@ -3,72 +3,72 @@
         "species": "Lion",
         "price": "10000",
         "diet": "CARNIVORE",
-        "imagePath": "/zoo/ui/pictures/Lion.png"
+        "imagePath": "/zoo/fxui/pictures/Lion.png"
     },
     {
         "species": "Tiger",
         "price": "12000",
         "diet": "CARNIVORE",
-        "imagePath": "/zoo/ui/pictures/Tiger.png"
+        "imagePath": "/zoo/fxui/pictures/Tiger.png"
     },
     {
         "species": "Elephant",
         "price": "5000",
         "diet": "HERBIVORE",
-        "imagePath": "/zoo/ui/pictures/Elephant.png"
+        "imagePath": "/zoo/fxui/pictures/Elephant.png"
     },
     {
         "species": "Zebra",
         "price": "1000",
         "diet": "HERBIVORE",
-        "imagePath": "/zoo/ui/pictures/Zebra.png"
+        "imagePath": "/zoo/fxui/pictures/Zebra.png"
     },
     {
         "species": "Rhino",
         "price": "8000",
         "diet": "HERBIVORE",
-        "imagePath": "/zoo/ui/pictures/Rhino.png"
+        "imagePath": "/zoo/fxui/pictures/Rhino.png"
     },
     {
         "species": "Giraffe",
         "price": "7000",
         "diet": "HERBIVORE",
-        "imagePath": "/zoo/ui/pictures/Giraffe.png"
+        "imagePath": "/zoo/fxui/pictures/Giraffe.png"
     },
     {
         "species": "Bear",
         "price": "4000",
         "diet": "OMNIVORE",
-        "imagePath": "/zoo/ui/pictures/Bear.jpg"
+        "imagePath": "/zoo/fxui/pictures/Bear.jpg"
     },
     {
         "species": "Kangaroo",
         "price": "3500",
         "diet": "HERBIVORE",
-        "imagePath": "/zoo/ui/pictures/Kangaroo.jpg"
+        "imagePath": "/zoo/fxui/pictures/Kangaroo.jpg"
     },
     {
         "species": "Panda",
         "price": "8000",
         "diet": "HERBIVORE",
-        "imagePath": "/zoo/ui/pictures/Panda.jpg"
+        "imagePath": "/zoo/fxui/pictures/Panda.jpg"
     },
     {
         "species": "Lama",
         "price": "2000",
         "diet": "HERBIVORE",
-        "imagePath": "/zoo/ui/pictures/Lama.jpg"
+        "imagePath": "/zoo/fxui/pictures/Lama.jpg"
     },
     {
         "species": "Ostrich",
         "price": "4250",
         "diet": "HERBIVORE",
-        "imagePath": "/zoo/ui/pictures/Ostrich.jpg"
+        "imagePath": "/zoo/fxui/pictures/Ostrich.jpg"
     },
     {
         "species": "Hippo",
         "price": "9000",
         "diet": "HERBIVORE",
-        "imagePath": "/zoo/ui/pictures/Hippo.jpg"
+        "imagePath": "/zoo/fxui/pictures/Hippo.jpg"
     }
 ]

@@ -1,4 +1,4 @@
-package zoo.ui;
+package zoo.fxui;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

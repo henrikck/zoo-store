@@ -11,7 +11,7 @@ public class UITest {
     @Test
     public void testCartAddItem() {
         Cart cart = new Cart();
-        Animal testAnimal = new Animal("Lion", 10000, Animal.Diet.CARNIVORE, "/zoo/ui/pictures/Lion.png");
+        Animal testAnimal = new Animal("Lion", 10000, Animal.Diet.CARNIVORE, "/zoo/fxui/pictures/Lion.png");
 
         assertTrue(cart.isEmpty());
         assertEquals(0, cart.getTotalItems());
@@ -24,7 +24,7 @@ public class UITest {
     @Test
     public void testCartRemoveItem() {
         Cart cart = new Cart();
-        Animal testAnimal = new Animal("Tiger", 12000, Animal.Diet.CARNIVORE, "/zoo/ui/pictures/Tiger.png");
+        Animal testAnimal = new Animal("Tiger", 12000, Animal.Diet.CARNIVORE, "/zoo/fxui/pictures/Tiger.png");
 
         cart.addItem(testAnimal);
         cart.addItem(testAnimal);
@@ -40,8 +40,8 @@ public class UITest {
     @Test
     public void testCartClear() {
         Cart cart = new Cart();
-        Animal animal1 = new Animal("Elephant", 5000, Animal.Diet.HERBIVORE, "/zoo/ui/pictures/Elefant.png");
-        Animal animal2 = new Animal("Giraffe", 7000, Animal.Diet.HERBIVORE, "/zoo/ui/pictures/Sjiraff.png");
+        Animal animal1 = new Animal("Elephant", 5000, Animal.Diet.HERBIVORE, "/zoo/fxui/pictures/Elefant.png");
+        Animal animal2 = new Animal("Giraffe", 7000, Animal.Diet.HERBIVORE, "/zoo/fxui/pictures/Sjiraff.png");
 
         cart.addItem(animal1);
         cart.addItem(animal2);
@@ -55,7 +55,7 @@ public class UITest {
     @Test
     public void testCartMultipleSameItems() {
         Cart cart = new Cart();
-        Animal testAnimal = new Animal("Zebra", 1000, Animal.Diet.HERBIVORE, "/zoo/ui/pictures/Zebra.png");
+        Animal testAnimal = new Animal("Zebra", 1000, Animal.Diet.HERBIVORE, "/zoo/fxui/pictures/Zebra.png");
 
         cart.addItem(testAnimal);
         cart.addItem(testAnimal);
@@ -68,8 +68,8 @@ public class UITest {
     @Test
     public void testCartDifferentItems() {
         Cart cart = new Cart();
-        Animal animal1 = new Animal("Zebra", 1000, Animal.Diet.HERBIVORE, "/zoo/ui/pictures/Zebra.png");
-        Animal animal2 = new Animal("Rhino", 8000, Animal.Diet.HERBIVORE, "/zoo/ui/pictures/Nesehorn.png");
+        Animal animal1 = new Animal("Zebra", 1000, Animal.Diet.HERBIVORE, "/zoo/fxui/pictures/Zebra.png");
+        Animal animal2 = new Animal("Rhino", 8000, Animal.Diet.HERBIVORE, "/zoo/fxui/pictures/Nesehorn.png");
 
         cart.addItem(animal1);
         cart.addItem(animal2);
@@ -83,8 +83,8 @@ public class UITest {
     @Test
     public void testCartTotalCalculation() {
         Cart cart = new Cart();
-        Animal Rhino = new Animal("Rhino", 8000, Animal.Diet.HERBIVORE, "/zoo/ui/pictures/Nesehorn.png");
-        Animal Elephant = new Animal("Elephant", 5000, Animal.Diet.HERBIVORE, "/zoo/ui/pictures/Elefant.png");
+        Animal Rhino = new Animal("Rhino", 8000, Animal.Diet.HERBIVORE, "/zoo/fxui/pictures/Nesehorn.png");
+        Animal Elephant = new Animal("Elephant", 5000, Animal.Diet.HERBIVORE, "/zoo/fxui/pictures/Elefant.png");
 
         cart.addItem(Rhino);
         cart.addItem(Elephant);
@@ -108,7 +108,7 @@ public class UITest {
         String name = "Lion";
         int price = 10000;
         Animal.Diet diet = Animal.Diet.CARNIVORE;
-        String imagePath = "/zoo/ui/pictures/Lion.png";
+        String imagePath = "/zoo/fxui/pictures/Lion.png";
 
         Animal animal = new Animal(name, price, diet, imagePath);
 
@@ -120,7 +120,7 @@ public class UITest {
 
     @Test
     public void testAnimalFormattedPrice() {
-        Animal animal = new Animal("Elephant", 5000, Animal.Diet.HERBIVORE, "/zoo/ui/pictures/Elefant.png");
+        Animal animal = new Animal("Elephant", 5000, Animal.Diet.HERBIVORE, "/zoo/fxui/pictures/Elefant.png");
 
         String formattedPrice = animal.getFormattedPrice();
         assertNotNull(formattedPrice);
@@ -130,8 +130,8 @@ public class UITest {
     @Test
     public void testCartRemoveAllOfItem() {
         Cart cart = new Cart();
-        Animal animal1 = new Animal("Lion", 10000, Animal.Diet.CARNIVORE, "/zoo/ui/pictures/Lion.png");
-        Animal animal2 = new Animal("Tiger", 12000, Animal.Diet.CARNIVORE, "/zoo/ui/pictures/Tiger.png");
+        Animal animal1 = new Animal("Lion", 10000, Animal.Diet.CARNIVORE, "/zoo/fxui/pictures/Lion.png");
+        Animal animal2 = new Animal("Tiger", 12000, Animal.Diet.CARNIVORE, "/zoo/fxui/pictures/Tiger.png");
 
         cart.addItem(animal1);
         cart.addItem(animal1);
@@ -159,7 +159,7 @@ public class UITest {
     @Test
     public void testCartGetSummary() {
         Cart cart = new Cart();
-        Animal animal = new Animal("Giraffe", 7000, Animal.Diet.HERBIVORE, "/zoo/ui/pictures/Sjiraff.png");
+        Animal animal = new Animal("Giraffe", 7000, Animal.Diet.HERBIVORE, "/zoo/fxui/pictures/Sjiraff.png");
 
         cart.addItem(animal);
 
@@ -170,8 +170,8 @@ public class UITest {
 
     @Test
     public void testAnimalDiet() {
-        Animal carnivore = new Animal("Lion", 10000, Animal.Diet.CARNIVORE, "/zoo/ui/pictures/Lion.png");
-        Animal herbivore = new Animal("Elephant", 5000, Animal.Diet.HERBIVORE, "/zoo/ui/pictures/Elefant.png");
+        Animal carnivore = new Animal("Lion", 10000, Animal.Diet.CARNIVORE, "/zoo/fxui/pictures/Lion.png");
+        Animal herbivore = new Animal("Elephant", 5000, Animal.Diet.HERBIVORE, "/zoo/fxui/pictures/Elefant.png");
 
         assertEquals(Animal.Diet.CARNIVORE, carnivore.getDiet());
         assertEquals(Animal.Diet.HERBIVORE, herbivore.getDiet());

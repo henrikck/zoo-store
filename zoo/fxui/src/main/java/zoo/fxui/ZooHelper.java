@@ -1,13 +1,11 @@
-package zoo.ui;
+package zoo.fxui;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.InputStream;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
-
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -22,17 +20,26 @@ import javafx.scene.text.Text;
 import zoo.core.Animal;
 
 public class ZooHelper {
+
     // PARTIAL HELP FROM TUTORIAL https://www.tutorialspoint.com/jackson/index.htm
     public static List<Animal> generateAnimalsFromJSON() {
         List<Animal> animalsFromJSON = new ArrayList<>();
         try {
-            try (InputStream is = ZooHelper.class.getResourceAsStream("/zoo/ui/animals.json")) {
+            try (
+                InputStream is = ZooHelper.class.getResourceAsStream(
+                    "/zoo/fxui/animals.json"
+                )
+            ) {
                 if (is == null) {
-                    throw new IllegalArgumentException("Resource not found: /zoo/ui/animals.json");
+                    throw new IllegalArgumentException(
+                        "Resource not found: /zoo/fxui/animals.json"
+                    );
                 }
                 ObjectMapper mapper = new ObjectMapper();
-                animalsFromJSON = mapper.readValue(is, new TypeReference<List<Animal>>() {
-                });
+                animalsFromJSON = mapper.readValue(
+                    is,
+                    new TypeReference<List<Animal>>() {}
+                );
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -62,7 +69,10 @@ public class ZooHelper {
 
     // END OF CHATGPT GENERATION
 
-    public static GridPane generateGridPaneFromAnimals(List<Animal> animals, Class<?> resourceClass) {
+    public static GridPane generateGridPaneFromAnimals(
+        List<Animal> animals,
+        Class<?> resourceClass
+    ) {
         GridPane gridPane = new GridPane();
 
         final int COLUMNS = 2;
@@ -89,7 +99,9 @@ public class ZooHelper {
             image = getImageFromPath(imagePath);
             ImageView animalImage = new ImageView(image);
 
-            ImageView buttonImage = new ImageView(getImageFromPath("/zoo/ui/pictures/add-icon.png"));
+            ImageView buttonImage = new ImageView(
+                getImageFromPath("/zoo/fxui/pictures/add-icon.png")
+            );
 
             Button button = new Button();
             VBox vBox = new VBox();
@@ -108,14 +120,16 @@ public class ZooHelper {
             VBox.setMargin(button, new Insets(10, 0, 0, 0));
 
             speciesText.setStyle(
-                    "-fx-font-size: 20px;" +
-                            "-fx-font-weight: bold;" +
-                            "-fx-fill: #333;");
+                "-fx-font-size: 20px;" +
+                    "-fx-font-weight: bold;" +
+                    "-fx-fill: #333;"
+            );
 
             priceText.setStyle(
-                    "-fx-font-size: 16px;" +
-                            "-fx-text-fill: #666;" +
-                            "-fx-font-style: italic;");
+                "-fx-font-size: 16px;" +
+                    "-fx-text-fill: #666;" +
+                    "-fx-font-style: italic;"
+            );
 
             gridPane.add(hBox, counter % COLUMNS, counter / 2);
             counter++;
@@ -131,11 +145,13 @@ public class ZooHelper {
         return nodes;
     }
 
-    private static void addAllDescendents(Parent parent, ArrayList<Node> nodes) {
+    private static void addAllDescendents(
+        Parent parent,
+        ArrayList<Node> nodes
+    ) {
         for (Node node : parent.getChildrenUnmodifiable()) {
             nodes.add(node);
-            if (node instanceof Parent)
-                addAllDescendents((Parent) node, nodes);
+            if (node instanceof Parent) addAllDescendents((Parent) node, nodes);
         }
     }
     // TUTORIAL END

@@ -1,22 +1,33 @@
 {
   "sondrejk" : {
     "cartItems" : {
-      "Elephant (5000 kr, Kjøtteter)" : 3
+      "Rhino (8000 kr, Kjøtteter)" : 1,
+      "Giraffe (7000 kr, Kjøtteter)" : 1,
+      "Tiger (12000 kr, Kjøtteter)" : 1
     },
-    "empty" : false,
-    "formattedTotal" : "15000 kr",
-    "summary" : "Handlekurv (3 dyr):\n- 3x Elephant (5000 kr hver)\nTotal: 15000 kr",
+    "totalPrice" : 27000,
+    "totalItems" : 3,
+    "formattedTotal" : "27000 kr",
+    "summary" : "Handlekurv (3 dyr):\n- 1x Giraffe (7000 kr hver)\n- 1x Rhino (8000 kr hver)\n- 1x Tiger (12000 kr hver)\nTotal: 27000 kr",
     "totalAmount" : 3,
-    "totalPrice" : 15000,
-    "totalItems" : 3
+    "empty" : false
   },
   "testUser" : {
     "cartItems" : { },
-    "empty" : true,
+    "totalPrice" : 0,
+    "totalItems" : 0,
     "formattedTotal" : "0 kr",
     "summary" : "Tom handlekurv",
     "totalAmount" : 0,
+    "empty" : true
+  },
+  "vegard" : {
+    "cartItems" : { },
     "totalPrice" : 0,
-    "totalItems" : 0
+    "totalItems" : 0,
+    "formattedTotal" : "0 kr",
+    "summary" : "Tom handlekurv",
+    "totalAmount" : 0,
+    "empty" : true
   }
 }

@@ -1,4 +1,4 @@
-package zoo.ui;
+package zoo.fxui;
 
 import java.util.Map;
 import javafx.fxml.FXML;

@@ -1,4 +1,4 @@
-package zoo.ui;
+package zoo.fxui;
 
 import java.io.InputStream;
 import java.util.*;
@@ -87,7 +87,7 @@ public class Controller {
         System.out.println("working dir: " + System.getProperty("user.dir"));
 
         InputStream is = Controller.class.getResourceAsStream(
-            "/zoo/ui/pictures/Lion.png"
+            "/zoo/fxui/pictures/Lion.png"
         );
         System.out.println(is != null ? "Found!" : "Not found!");
 
@@ -303,7 +303,7 @@ public class Controller {
     private void openCartView() {
         try {
             FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/zoo/ui/Cart.fxml")
+                getClass().getResource("/zoo/fxui/Cart.fxml")
             );
             Parent root = loader.load();
             CartController cartController = loader.getController();

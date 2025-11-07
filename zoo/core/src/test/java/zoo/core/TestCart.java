@@ -1,19 +1,48 @@
 package zoo.core;
 
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.junit.jupiter.api.Test;
+
 public class TestCart {
 
-    Animal tiger = new Animal("Tiger", 12000, Animal.Diet.CARNIVORE, "src/main/resources/zoo/ui/pictures/Lion.png");
-    Animal lion = new Animal("Lion", 10000, Animal.Diet.CARNIVORE, "src/main/resources/zoo/ui/pictures/Lion.png");
-    Animal elephant = new Animal("Elephant", 5000, Animal.Diet.HERBIVORE, "src/main/resources/zoo/ui/pictures/Elephant.png");
-    Animal zebra = new Animal("Zebra", 1000, Animal.Diet.HERBIVORE, "src/main/resources/zoo/ui/pictures/Zebra.png");
-    Animal giraffe = new Animal("Giraffe", 7000, Animal.Diet.HERBIVORE, "src/main/resources/zoo/ui/pictures/Giraffe.png");
-    Animal rhino = new Animal("Rhino", 8000, Animal.Diet.HERBIVORE, "src/main/resources/zoo/ui/pictures/Rhino.png");
-
+    Animal tiger = new Animal(
+        "Tiger",
+        12000,
+        Animal.Diet.CARNIVORE,
+        "src/main/resources/zoo/fxui/pictures/Lion.png"
+    );
+    Animal lion = new Animal(
+        "Lion",
+        10000,
+        Animal.Diet.CARNIVORE,
+        "src/main/resources/zoo/fxui/pictures/Lion.png"
+    );
+    Animal elephant = new Animal(
+        "Elephant",
+        5000,
+        Animal.Diet.HERBIVORE,
+        "src/main/resources/zoo/fxui/pictures/Elephant.png"
+    );
+    Animal zebra = new Animal(
+        "Zebra",
+        1000,
+        Animal.Diet.HERBIVORE,
+        "src/main/resources/zoo/fxui/pictures/Zebra.png"
+    );
+    Animal giraffe = new Animal(
+        "Giraffe",
+        7000,
+        Animal.Diet.HERBIVORE,
+        "src/main/resources/zoo/fxui/pictures/Giraffe.png"
+    );
+    Animal rhino = new Animal(
+        "Rhino",
+        8000,
+        Animal.Diet.HERBIVORE,
+        "src/main/resources/zoo/fxui/pictures/Rhino.png"
+    );
 
     @Test
     public void JohannesUlvangFirst() {
@@ -33,7 +62,6 @@ public class TestCart {
 
     @Test
     public void MiriamJohansonFirst() {
-
         Cart cart = new Cart();
         cart.addItem(lion);
         cart.addItem(tiger);
@@ -47,7 +75,6 @@ public class TestCart {
 
     @Test
     public void JohannesUlvangSecond() {
-
         Cart cart = new Cart();
         for (int i = 0; i < 8; i++) {
             cart.addItem(zebra);
@@ -87,7 +114,6 @@ public class TestCart {
         cart.removeItem(zebra);
         assertEquals(total, cart.getTotalPrice());
         assertTrue(cart.getTotalPrice() <= 25000);
-
     }
 
     @Test

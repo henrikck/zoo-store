@@ -28,7 +28,7 @@ commands:
   - id: run-ui
     exec:
       component: maven
-      commandLine: "cd zoo/ui && mvn javafx:run"
+      commandLine: "cd zoo/fxui && mvn javafx:run"
       workingDir: ${PROJECT_SOURCE}
       group:
         kind: run

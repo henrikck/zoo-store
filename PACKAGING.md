@@ -9,7 +9,7 @@
   - **Windows**: WiX Toolset 3.x for creating MSI installers
   - **macOS**: Xcode command line tools for creating DMG/PKG installers
 
-### JavaFX UI (zoo/ui/pom.xml)
+### JavaFX UI (zoo/fxui/pom.xml)
 
 1. **maven-dependency-plugin** - Copies all runtime dependencies to `target/jpackage-input/libs/`
 2. **maven-dependency-plugin (copy execution)** - Copies the main JAR to `target/jpackage-input/`
@@ -17,7 +17,7 @@
 4. **jpackage-maven-plugin** - Packages as native application with embedded JRE
 
 **Result:**
-- Output: `zoo/ui/target/dist/ZooApp/` (373MB)
+- Output: `zoo/fxui/target/dist/ZooApp/` (373MB)
 - Launcher: `bin/ZooApp` (Linux/macOS) or `ZooApp.exe` (Windows)
 - Includes: Full JRE + JavaFX modules + all dependencies
 
@@ -50,7 +50,7 @@ This approach:
 ### Separate Input Directory
 
 Both configurations use a dedicated `jpackage-input` directory to avoid recursive directory issues:
-- **UI**: Contains `zoo-ui-1.0-SNAPSHOT.jar` + `libs/` with all dependencies
+- **UI**: Contains `zoo-fxui-1.0-SNAPSHOT.jar` + `libs/` with all dependencies
 - **Server**: Contains only `server-1.0-SNAPSHOT.jar` (which is already a fat JAR)
 
 This prevents jpackage from including the entire `target` directory and causing "File name too long" errors.
@@ -74,8 +74,8 @@ This allows the modular JavaFX dependencies to work alongside non-modular librar
 ### Build and Package JavaFX UI
 in project root:
 ```bash
-mvn clean package -pl zoo/ui -am
-cd zoo/ui
+mvn clean package -pl zoo/fxui -am
+cd zoo/fxui
 mvn jpackage:jpackage
 ./target/dist/ZooApp/bin/ZooApp
 ```

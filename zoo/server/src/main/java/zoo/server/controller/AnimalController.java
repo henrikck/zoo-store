@@ -1,17 +1,17 @@
 /**
-* REST controller responsible for exposing animal data from the Zoo application.
-* Provides a read-only endpoint that returns a list of available animals.
-*/
+ * REST controller responsible for exposing animal data from the Zoo application.
+ * Provides a read-only endpoint that returns a list of available animals.
+ */
 
 package zoo.server.controller;
 
-import org.springframework.web.bind.annotation.RequestMapping;
+import java.util.List;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import java.util.List;
 import zoo.core.Animal;
-import zoo.ui.*;
+import zoo.fxui.*;
 
 /**
  * Controller that handles incoming requests for animal data.
