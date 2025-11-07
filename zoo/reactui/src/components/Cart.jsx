@@ -13,6 +13,7 @@ const Cart = ({
   const [showReciept, setShowReciept] = useState(false);
   const [receiptItems, setReceiptItems] = useState([]);
 
+  // debounce
   useEffect(() => {
     if (!username) return;
     const timeoutId = setTimeout(async () => {

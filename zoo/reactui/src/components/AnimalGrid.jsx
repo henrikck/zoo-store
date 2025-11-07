@@ -124,7 +124,7 @@ function AnimalGrid() {
 
   const handleCart = () => {
     if (closedByOutsideRef.current) {
-      closedByOutsideRef.current = false;
+      closedByOutsideRef.current = false; // can close by pressing button
       return;
     }
     setOpenCart((prevState) => !prevState);
@@ -177,28 +177,6 @@ function AnimalGrid() {
       dataToShow.sort((a, b) =>
         (a.species || "").localeCompare(b.species || ""),
       );
-      useEffect(() => {
-        const handleClickOutside = (event) => {
-          if (
-            dropdownRef.current &&
-            !dropdownRef.current.contains(event.target)
-          ) {
-            setOpenCart(false);
-            closedByOutsideRef.current = true;
-          }
-        };
-
-        document.addEventListener("mousedown", handleClickOutside);
-        return () =>
-          document.removeEventListener("mousedown", handleClickOutside);
-      }, []);
-      const handleCart = () => {
-        if (closedByOutsideRef.current) {
-          closedByOutsideRef.current = false;
-          return;
-        }
-        setOpenCart((prevState) => !prevState);
-      };
     } else if (option.value === "name-desc") {
       dataToShow.sort((a, b) =>
         (b.species || "").localeCompare(a.species || ""),
