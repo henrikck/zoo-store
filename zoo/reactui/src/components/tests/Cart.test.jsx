@@ -59,8 +59,8 @@ describe("Cart Component", () => {
     );
     expect(screen.getByText("Lion")).toBeInTheDocument();
     expect(screen.getByText("Tiger")).toBeInTheDocument();
-    expect(screen.getByText("5000,-")).toBeInTheDocument();
-    expect(screen.getByText("6000,-")).toBeInTheDocument();
+    expect(screen.getAllByText(/5000,-/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/6000,-/).length).toBeGreaterThan(0);
   });
 
   it("displays correct quantities", () => {

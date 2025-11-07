@@ -38,7 +38,7 @@ const Dropdown = ({ options, onSelect }) => {
               <span>{selectedValue.label}</span>
             </>
           ) : (
-            "Sort"
+            "Velg sortering..."
           )}
         </span>
         <ChevronDown

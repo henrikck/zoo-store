@@ -23,7 +23,7 @@ const exampleAnimals = [
   {
     id: "ex-1",
     image: placeholderImage,
-    species: "Lion",
+    species: "Løve",
     price: "5000,-",
     diet: "CARNIVORE",
   },
@@ -37,35 +37,35 @@ const exampleAnimals = [
   {
     id: "ex-3",
     image: placeholderImage,
-    species: "Bear",
+    species: "Bjørn",
     price: "4000,-",
     diet: "OMNIVORE",
   },
   {
     id: "ex-4",
     image: placeholderImage,
-    species: "Elephant",
+    species: "Elefant",
     price: "10000,-",
     diet: "HERBIVORE",
   },
   {
     id: "ex-5",
     image: placeholderImage,
-    species: "Giraffe",
+    species: "Sjiraff",
     price: "7000,-",
     diet: "HERBIVORE",
   },
   {
     id: "ex-6",
     image: placeholderImage,
-    species: "Zebra",
+    species: "Sebra",
     price: "3000,-",
     diet: "HERBIVORE",
   },
   {
     id: "ex-7",
     image: placeholderImage,
-    species: "Kangaroo",
+    species: "Kenguru",
     price: "3500,-",
     diet: "HERBIVORE",
   },
@@ -93,7 +93,7 @@ function AnimalCard({ animal }) {
     <div className="animal">
       <div className="animalTextDiv">
         <p>{animal.species}</p>
-        <p>{animal.price} kr</p>
+        <p>{animal.price}</p>
       </div>
       <div>
         <img
@@ -286,7 +286,7 @@ function AnimalGrid() {
             className="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search..."
+            placeholder="Søk etter dyr"
           />
         </div>
 
