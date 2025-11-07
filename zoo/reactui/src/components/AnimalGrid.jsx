@@ -20,19 +20,63 @@ import Cart from "./Cart.jsx";
 const backend = "http://localhost:8080";
 
 const exampleAnimals = [
-  { id: "ex-1", image: placeholderImage, species: "Lion", price: "5000,-" },
-  { id: "ex-2", image: placeholderImage, species: "Tiger", price: "6000,-" },
-  { id: "ex-3", image: placeholderImage, species: "Bear", price: "4000,-" },
+
+  {
+    id: "ex-1",
+    image: placeholderImage,
+    species: "Løve",
+    price: "5000,-",
+    diet: "CARNIVORE",
+  },
+  {
+    id: "ex-2",
+    image: placeholderImage,
+    species: "Tiger",
+    price: "6000,-",
+    diet: "CARNIVORE",
+  },
+  {
+    id: "ex-3",
+    image: placeholderImage,
+    species: "Bjørn",
+    price: "4000,-",
+    diet: "OMNIVORE",
+  },
   {
     id: "ex-4",
     image: placeholderImage,
-    species: "Elephant",
+    species: "Elefant",
     price: "10000,-",
+    diet: "HERBIVORE",
   },
-  { id: "ex-5", image: placeholderImage, species: "Giraffe", price: "7000,-" },
-  { id: "ex-6", image: placeholderImage, species: "Zebra", price: "3000,-" },
-  { id: "ex-7", image: placeholderImage, species: "Kangaroo", price: "3500,-" },
-  { id: "ex-8", image: placeholderImage, species: "Panda", price: "8000,-" },
+  {
+    id: "ex-5",
+    image: placeholderImage,
+    species: "Sjiraff",
+    price: "7000,-",
+    diet: "HERBIVORE",
+  },
+  {
+    id: "ex-6",
+    image: placeholderImage,
+    species: "Sebra",
+    price: "3000,-",
+    diet: "HERBIVORE",
+  },
+  {
+    id: "ex-7",
+    image: placeholderImage,
+    species: "Kenguru",
+    price: "3500,-",
+    diet: "HERBIVORE",
+  },
+  {
+    id: "ex-8",
+    image: placeholderImage,
+    species: "Panda",
+    price: "8000,-",
+    diet: "HERBIVORE",
+  },
 ];
 const filterOptions = [
   { label: "Price low-high", value: "price-asc", symbol: <ArrowDown01 /> },
@@ -49,7 +93,7 @@ function AnimalCard({ animal }) {
     <div className="animal">
       <div className="animalTextDiv">
         <p>{animal.species}</p>
-        <p>{animal.price} kr</p>
+        <p>{animal.price}</p>
       </div>
       <div>
         <img
@@ -222,7 +266,7 @@ function AnimalGrid() {
             className="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search..."
+            placeholder="Søk etter dyr"
           />
         </div>
 

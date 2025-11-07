@@ -9,7 +9,6 @@ export default function login() {
     e.preventDefault();
 
     const username = e.target.elements.username.value.trim();
-    if (!username) return; // kan ikke være tom
 
     localStorage.setItem("user", username); // mark logged in
     navigate("/shop");

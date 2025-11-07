@@ -2,7 +2,12 @@
 
 import { describe, it, expect, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import Header from "../Header";
+
+const renderWithRouter = (component) => {
+  return render(<MemoryRouter>{component}</MemoryRouter>);
+};
 
 describe("Header Component", () => {
   beforeEach(() => {
@@ -10,27 +15,27 @@ describe("Header Component", () => {
   });
 
   it("renders the main heading", () => {
-    render(<Header />);
+    renderWithRouter(<Header />);
     expect(
       screen.getByRole("heading", { name: /zoo shopping centre/i }),
     ).toBeInTheDocument();
   });
 
   it("renders the zoo logo image", () => {
-    render(<Header />);
+    renderWithRouter(<Header />);
     const logo = screen.getByAltText(/zoo logo/i);
     expect(logo).toBeInTheDocument();
     expect(logo).toHaveAttribute("width", "100");
   });
 
   it("displays 'Logged in as:' text", () => {
-    render(<Header />);
+    renderWithRouter(<Header />);
     expect(screen.getByText(/logged in as:/i)).toBeInTheDocument();
   });
 
   it("displays username from localStorage when user is logged in", () => {
     localStorage.setItem("user", "testuser123");
-    render(<Header />);
+    renderWithRouter(<Header />);
     const paragraph = screen.getByText((content, element) => {
       return (
         (element?.tagName === "P" &&
@@ -42,7 +47,7 @@ describe("Header Component", () => {
   });
 
   it("displays nothing when no user is in localStorage", () => {
-    render(<Header />);
+    renderWithRouter(<Header />);
     const header = screen.getByRole("banner");
     // The paragraph should still exist but username should be empty/null
     expect(header).toBeInTheDocument();
@@ -50,7 +55,7 @@ describe("Header Component", () => {
 
   it("updates displayed username when localStorage changes", () => {
     localStorage.setItem("user", "user1");
-    const { rerender } = render(<Header />);
+    const { rerender } = renderWithRouter(<Header />);
     const paragraph1 = screen.getByText((content, element) => {
       return (
         (element?.tagName === "P" && element?.textContent?.includes("user1")) ||
@@ -61,7 +66,7 @@ describe("Header Component", () => {
 
     // Simulate localStorage change and re-render
     localStorage.setItem("user", "user2");
-    rerender(<Header />);
+    rerender(<MemoryRouter><Header /></MemoryRouter>);
     const paragraph2 = screen.getByText((content, element) => {
       return (
         (element?.tagName === "P" && element?.textContent?.includes("user2")) ||
@@ -74,7 +79,7 @@ describe("Header Component", () => {
   it("displays username with special characters", () => {
     const specialUsername = "user@123!#$%";
     localStorage.setItem("user", specialUsername);
-    render(<Header />);
+    renderWithRouter(<Header />);
     const paragraph = screen.getByText((content, element) => {
       return (
         (element?.tagName === "P" &&
@@ -88,7 +93,7 @@ describe("Header Component", () => {
   it("displays username with spaces", () => {
     const usernameWithSpaces = "test user 123";
     localStorage.setItem("user", usernameWithSpaces);
-    render(<Header />);
+    renderWithRouter(<Header />);
     const paragraph = screen.getByText((content, element) => {
       return (
         (element?.tagName === "P" &&
@@ -102,7 +107,7 @@ describe("Header Component", () => {
   it("displays very long username", () => {
     const longUsername = "a".repeat(100);
     localStorage.setItem("user", longUsername);
-    render(<Header />);
+    renderWithRouter(<Header />);
     const paragraph = screen.getByText((content, element) => {
       return (
         (element?.tagName === "P" &&
@@ -114,13 +119,13 @@ describe("Header Component", () => {
   });
 
   it("renders header element with correct semantic HTML", () => {
-    render(<Header />);
+    renderWithRouter(<Header />);
     const header = screen.getByRole("banner");
     expect(header).toBeInTheDocument();
   });
 
   it("renders image with correct src attribute", () => {
-    render(<Header />);
+    renderWithRouter(<Header />);
     const logo = screen.getByAltText(/zoo logo/i);
     expect(logo).toHaveAttribute("src");
     // Check that src ends with the expected filename
@@ -129,7 +134,7 @@ describe("Header Component", () => {
 
   it("handles empty string username", () => {
     localStorage.setItem("user", "");
-    render(<Header />);
+    renderWithRouter(<Header />);
     const header = screen.getByRole("banner");
     expect(header).toBeInTheDocument();
     expect(screen.getByText(/logged in as:/i)).toBeInTheDocument();
@@ -138,14 +143,14 @@ describe("Header Component", () => {
   it("handles null value from localStorage gracefully", () => {
     // When localStorage.getItem returns null
     localStorage.removeItem("user");
-    render(<Header />);
+    renderWithRouter(<Header />);
     const header = screen.getByRole("banner");
     expect(header).toBeInTheDocument();
   });
 
   it("contains all required elements in correct structure", () => {
     localStorage.setItem("user", "testuser");
-    render(<Header />);
+    renderWithRouter(<Header />);
 
     // Check all main elements are present
     const logo = screen.getByAltText(/zoo logo/i);

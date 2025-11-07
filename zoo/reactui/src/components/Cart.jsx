@@ -161,12 +161,11 @@ Total: ${calculateReceiptTotal()},-
                   {item.quantity > 1 ? (
                     <span>
                       {item.quantity} x {item.price} ={" "}
-                      {parsePrice(item.price) * item.quantity}
+                      {parsePrice(item.price) * item.quantity},-
                     </span>
                   ) : (
                     <span>{item.price}</span>
                   )}
-                  ,-
                 </span>
               </div>
               <div className={styles.quantityControls}>
