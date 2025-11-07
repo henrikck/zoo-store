@@ -2,14 +2,18 @@
 actor Bruker
 participant Frontend
 participant Backend
+participant Persistance
 
 Bruker -> Frontend: login(username)
 Frontend -> Bruker: /shop
-Frontend -> Backend : LoadCartFromFile(username)
-Backend -> Frontend : return cart
 Frontend --> Bruker : innlogging vellykket
-Backend -> Frontend : GET/api/mycart
-Backend -> Frontend : GET/api/animals
+Frontend -> Backend : GET/api/animals
+Backend -> Frontend : return animals[]
+
+Frontend -> Backend : GET/api/mycart{username}
+Backend -> Persistance : loadCartFromFile(username)
+Persistance -> Backend : return cart
+Backend -> Frontend : return cart
 
 Bruker -> Frontend : sort("chosen filter")
 Frontend -> Bruker : sortedAnimals()
@@ -17,6 +21,7 @@ Frontend -> Bruker : sortedAnimals()
 
 Bruker -> Frontend : addAnimal(animal)
 Bruker -> Frontend : addCart()
-Frontend -> Backend : PUT/api/cart/addcart/{username}
+Frontend -> Backend : PUT/api/cart/addcart/{username, cart}
+Backend -> Persistance : saveCartToFile(username, cart)
 
 @enduml
