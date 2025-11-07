@@ -13,7 +13,7 @@ I denne releasen brukte vi blant annet verktøyet til å få forslag til hvordan
 
 ### Bruk av andre KI-verktøy
 
-- Vi har også benyttet **ChatGPTs DALL·E-funksjon** til å generere enkelte **symboler** brukt i prosjektet.
+- Vi har også benyttet **ChatGPTs DALL·E-funksjon** til å generere enkelte **symboler** og **dyrebildene** i javaFX brukt i prosjektet.
 - I tillegg har vi brukt **Claude Code** for å få hjelp til å **skrive tester** i React-frontenden.
 
 ---

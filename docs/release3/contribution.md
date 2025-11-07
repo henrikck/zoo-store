@@ -1,11 +1,55 @@
-Henrik C. Kran:
-Gjennom prosjektet har jeg bidratt på flere områder, inkludert dokumentasjon, frontend og backend. Jeg har skrevet flere deler av dokumentasjonen, blant annet Javadocs, beskrivelser av AI-verktøy, brukerhistorier, “Challenge 1” og dokumentet som forklarer hvorfor vi valgte å bytte til React. I tillegg har jeg oppdatert README-filer for de ulike releasene. På frontend har jeg jobbet med design og styling, blant annet ved å oppdatere innloggingssiden og headeren. I de første releasene jobbet jeg mye med brukergrensesnittet og det visuelle uttrykket i JavaFX, før vi gikk over til React. På backend bidro jeg til å sette opp serveren og REST API-et, samt implementerte funksjonalitet for å lagre handlekurven til fil. Jeg har også arbeidet med prosjektstrukturen, inkludert moduloppdeling og filorganisering. I tillegg har jeg tatt initiativ til å minne gruppen på møter og sikre at alle holdt seg oppdatert på fremdriften.
+# Prosjektbidrag
 
-Sigurd Schønfelder:
-I løpet av prosjektet har jeg bidratt med flere ting. Jeg har hjulpet til å gjør sånn at frontend (først i javafx, så i react) laster inn et rutenett med Animal-objekter som hentes fra en json fil i backend. I javafx versonen gikk det ut på å lage en metode i kontrolleren som tok inn en liste med dyr, filtrerte listen etter spesifikasjon fra brukeren, å lage et nytt rutenett til denne listen. I den siste releasen med React gikk mye tid i å sette seg inn i SpringBoot-api kallene, og hvordan vi kunne bruke de gamle klassene fra javafx versonen til å populere react-frontenden med informasjonn fra backend, slik at vi slapp å ha dyrene hardkodet i frontend. Jeg har også skrevet mye dokumentasjon, som diverse readme filer, javadoc, teamwork.md, rest-format.md, code-quality.md og work-practises.md. Jeg lagde også et klassediagram med mermaid som lå i rot-nivå README.md i en tidligere release.
+## Henrik C. Kran
+Gjennom prosjektet har jeg bidratt på flere områder, inkludert **dokumentasjon**, **frontend** og **backend**.  
+Jeg har skrevet flere deler av dokumentasjonen, blant annet **Javadocs**, beskrivelser av **AI-verktøy**, **brukerhistorier**, *Challenge 1* og dokumentet som forklarer hvorfor vi valgte å bytte til **React**.  
+I tillegg har jeg oppdatert **README-filer** for de ulike releasene.  
 
-Sondre Johan Karlsen:
-Jeg har bidratt mye på frontend, både innlogging, header og deler av animal grid. Jeg har også skrevet tester for frontend komponentene og jeg har skrevet dokumentasjon for vår andre utfordring. På backend har jeg blandt annet laget generateAnimalsFromJson metoden i ZooHelper klassen som gjorde det mye enklere å legge til nye dyr i butikken. Jeg lagde første versjon av filhåndtering der vi lagra til en txt fil i første release. Jeg bidro også med å knytte frontend til backend ved å laste ned axios pakken og skrive et helloworld testkall som en slags mal for de andre kallene. Jeg brukte mye tid sammen med Henrik rett før release 2 med å separere ut pakkene core, ui og persistance i tre separate moduler med egne pom.xml filer og module-info.java filer. Til slutt i release 3 har jeg bidratt med å oppdatere javafx klienten til å være on par med react klienten.
+På **frontend** har jeg jobbet med design og styling, blant annet ved å oppdatere **innloggingssiden** og **headeren**.  
+I de første releasene jobbet jeg mye med **brukergrensesnittet** og det visuelle uttrykket i **JavaFX**, før vi gikk over til **React**.  
 
-Casper Nicolai Gronstad:
-I løpet av prosjektet har jeg gjort flere ting. Jeg har bidratt med å komme med ideer for å løse ulike problemer som vi har støttet på i prosjektet. Jeg har skrevet dokumentasjon og laget Sequence-diagram og klass-diagram. Jeg bidro også på å endre javafxen vår til å støtte Rest-kall sammen med Sondre. I tilleg bidro jeg på lage login-page på javafxen. Tidligerer releases har jeg også bidratt på dokumentasjonen, blandt annent javadocs og work-practices.md og java backenden. Jeg hadde ikke særlig mye erfaring med react så valgte å heller bidra der jeg hadde mer kunnskap. 
+På **backend** bidro jeg til å sette opp **serveren** og **REST API-et**, samt implementerte funksjonalitet for å lagre **handlekurven til fil**.  
+Jeg har også arbeidet med **prosjektstrukturen**, inkludert moduloppdeling og filorganisering.  
+I tillegg har jeg tatt initiativ til å minne gruppen på møter og sikre at alle holdt seg oppdatert på fremdriften.
+
+---
+
+## Sigurd Schønfelder
+I løpet av prosjektet har jeg bidratt på flere områder.  
+Jeg har vært med på å sørge for at **frontend** (først i *JavaFX*, deretter i *React*) laster inn et **rutenett med Animal-objekter** som hentes fra en **JSON-fil** i backend.  
+
+I *JavaFX*-versjonen innebar dette å lage en metode i kontrolleren som tok inn en liste med dyr, filtrerte den etter brukerens spesifikasjoner og opprettet et nytt rutenett basert på dette.  
+
+I den siste releasen med *React* brukte jeg mye tid på å sette meg inn i **Spring Boot API-kallene**, og hvordan vi kunne gjenbruke klassene fra *JavaFX*-versjonen for å populere React-frontenden med data fra backend.  
+Dette gjorde at vi slapp å ha dyrene hardkodet i frontend.  
+
+Jeg har også skrevet mye dokumentasjon, blant annet flere **README-filer**, **Javadocs**, samt **teamwork.md**, **rest-format.md**, **code-quality.md** og **work-practices.md**.  
+I tillegg laget jeg et **klassediagram** med *Mermaid*, som ble inkludert i **README.md** på rotnivå i en tidligere release.
+
+---
+
+## Sondre Johan Karlsen
+Jeg har bidratt mye på **frontend**, blant annet med **innlogging**, **header** og deler av **Animal Grid**.  
+Jeg har også skrevet **tester for frontend-komponentene**, samt dokumentasjon for vår **andre utfordring**.  
+
+På **backend** har jeg blant annet laget `generateAnimalsFromJson`-metoden i `ZooHelper`-klassen, som gjorde det enklere å legge til nye dyr i butikken.  
+Jeg utviklet den første versjonen av **filhåndtering**, der data ble lagret i en `.txt`-fil i den første releasen.  
+
+Jeg bidro også til å knytte **frontend** til **backend** ved å laste ned **Axios-pakken** og skrive et *Hello World*-testkall som fungerte som mal for andre API-kall.  
+
+Sammen med Henrik jobbet jeg mye rett før **release 2** med å **dele opp pakkene** `core`, `ui` og `persistence` i tre separate moduler med egne `pom.xml`- og `module-info.java`-filer.  
+Til slutt, i **release 3**, bidro jeg til å oppdatere **JavaFX-klienten** slik at den var på nivå med **React-klienten**.
+
+---
+
+## Casper Nicolai Gronstad
+I løpet av prosjektet har jeg bidratt på flere områder.  
+Jeg har kommet med **idéer** til hvordan vi kunne løse ulike utfordringer som oppsto underveis i prosjektet.  
+Jeg har skrevet **dokumentasjon**, samt laget **sekvensdiagrammer** og **klassediagrammer**.  
+
+Jeg bidro også til å endre **JavaFX-klienten** slik at den støttet **REST-kall**, sammen med Sondre.  
+I tillegg var jeg med på å lage **innloggingssiden** i *JavaFX*.  
+
+I tidligere releaser bidro jeg også til **dokumentasjonen**, blant annet **Javadocs** og **work-practices.md**, samt arbeid på **Java-backenden**.  
+Jeg hadde begrenset erfaring med *React*, og valgte derfor å fokusere på områdene der jeg hadde mer kompetanse.
+

@@ -167,7 +167,7 @@ function AnimalGrid() {
     setCart((prevCart) => prevCart.filter((item) => item.id !== animalId));
   };
 
-  const handleFilterSelect = (option) => {
+  const handleSort = (option) => {
     if (!option || !option.value) return;
 
     const dataToShow = animals.length > 0 ? animals : exampleAnimals;
@@ -227,7 +227,7 @@ function AnimalGrid() {
           />
         </div>
 
-        <Dropdown options={filterOptions} onSelect={handleFilterSelect} />
+        <Dropdown options={filterOptions} onSelect={handleSort} />
 
         <button onClick={handleCart} className="cartButton">
           <ShoppingCart size={24} />

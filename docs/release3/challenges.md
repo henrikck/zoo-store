@@ -52,8 +52,7 @@ Vi vurderte to tilnærminger:
 Dette førte til en balanseutfordring der vi måtte vurdere **god REST-praksis** opp mot ønsket om å **demonstrere mer backend-kunnskap**.
 
 ### Tiltak forsøkt
-
-- Vi implementerte en **egen "Lagre"-knapp** for handlekurven for å redusere antall API-kall.
+- Vi implementerte en **automatisk forsinkelse på 0.5 sekunder** i handlekurven for å redusere antall API-kall.
 - **Filtrering** ble lagt til frontend for å unngå unødvendige kall.
 - Vi **utvidet backend** med et enkelt brukersystem for å demonstrere mer kunnskap, selv om det ikke var et krav i oppgaven.
 
