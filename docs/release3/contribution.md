@@ -1,6 +1,6 @@
 # Prosjektbidrag
 
-## Henrik C. Kran
+## henrikck
 Gjennom prosjektet har jeg bidratt på flere områder, inkludert **dokumentasjon**, **frontend** og **backend**.  
 Jeg har skrevet flere deler av dokumentasjonen, blant annet **Javadocs**, beskrivelser av **AI-verktøy**, **brukerhistorier**, *Challenge 1* og dokumentet som forklarer hvorfor vi valgte å bytte til **React**.  
 I tillegg har jeg oppdatert **README-filer** for de ulike releasene.  
@@ -14,7 +14,7 @@ I tillegg har jeg tatt initiativ til å minne gruppen på møter og sikre at all
 
 ---
 
-## Sigurd Schønfelder
+## sigurdws
 I løpet av prosjektet har jeg bidratt på flere områder.  
 Jeg har vært med på å sørge for at **frontend** (først i *JavaFX*, deretter i *React*) laster inn et **rutenett med Animal-objekter** som hentes fra en **JSON-fil** i backend.  
 
@@ -28,7 +28,7 @@ I tillegg laget jeg et **klassediagram** med *Mermaid*, som ble inkludert i **RE
 
 ---
 
-## Sondre Johan Karlsen
+## sondrejk
 Jeg har bidratt mye på **frontend**, blant annet med **innlogging**, **header** og deler av **Animal Grid**.  
 Jeg har også skrevet **tester for frontend-komponentene**, samt dokumentasjon for vår **andre utfordring**.  
 
@@ -42,7 +42,7 @@ Til slutt, i **release 3**, bidro jeg til å oppdatere **JavaFX-klienten** slik 
 
 ---
 
-## Casper Nicolai Gronstad
+## caspernj
 I løpet av prosjektet har jeg bidratt på flere områder.  
 Jeg har kommet med **idéer** til hvordan vi kunne løse ulike utfordringer som oppsto underveis i prosjektet.  
 Jeg har skrevet **dokumentasjon**, samt laget **sekvensdiagrammer** og **klassediagrammer**.  
@@ -53,7 +53,7 @@ I tillegg var jeg med på å lage **innloggingssiden** i *JavaFX*.
 I tidligere releaser bidro jeg også til **dokumentasjonen**, blant annet **Javadocs** og **work-practices.md**, samt arbeid på **Java-backenden**.  
 Jeg hadde begrenset erfaring med *React*, og valgte derfor å fokusere på områdene der jeg hadde mer kompetanse.
 
-## Vegard Hansen Stenberg
+## vegste
 Jeg har bidrat mye på **persistance** delen av prosjektet. I starten var det mye jobb med **JavaFX-klienten** som handlet om å få konvertert fra og til JSON til våre egne selvdefinerte klasse Cart. Denne bruker blant annet et hashmap med en selvdefinert klasse Animal som key, så man trenger en del deserializers og slikt for å få det til å fungere.
 
 Når vi gikk over til **React** fikset jeg to REST-api endepunkter slik at du kan lagre og hente "Carts" gjennom kallene fra backend. Jeg satt opp logikken rundt **users** og det var nokk en gang flere utfordringer rundt hvordan "Carts" kan sendes og lages siden Java og React bruker forskjellig logikk.
