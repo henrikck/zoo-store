@@ -1,0 +1,24 @@
+@startuml
+actor Bruker
+participant Frontend
+participant Backend
+
+Bruker -> Frontend: login()
+Frontend -> Backend : sjekkBruker()
+Backend--> Frontend : retur OK
+Frontend --> Bruker : innlogging vellykket
+Backend -> Frontend : GET/api/cart
+Backend -> Frontend : GET/api/animals
+
+Bruker -> Frontend : handleFilterSelect()
+Frontend -> Bruker : SetAnimals()
+
+
+
+Bruker -> Frontend : AddtoCart()
+Bruker -> Frontend : SaveCart()
+Frontend -> Backend : PUT/api/cart/save
+
+
+
+@enduml
