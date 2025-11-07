@@ -1,0 +1,54 @@
+@startuml
+title Zoo – Package Diagram (med React-frontend)
+
+skinparam packageStyle rectangle
+skinparam stereotypeFontColor #555
+skinparam ArrowColor #888
+
+' Pakker (moduler)
+package "zoo-frontend\n(React SPA)" <<frontend>> as FE
+package "zoo-server\n(Spring Boot REST)" <<service>> as SRV
+package "zoo-core\n(Domene/modell)" <<core>> as CORE
+package "zoo-persistance\n(I/O, lagring)" <<io>> as PERS
+package "zoo-ui\n(JavaFX)" <<desktop>> as JFX
+
+' Eksternt
+package "Browser\n(HTTP)" <<ext>> as BROWSER
+
+' Avhengigheter / kommunikasjon
+BROWSER -[#gray,dashed]-> FE : UI-rendering\n(JS/CSS)
+FE -[#blue]-> SRV : HTTP/JSON (REST)
+JFX -[#blue]-> SRV : HTTP/JSON (REST)
+
+SRV -[#darkgreen]-> CORE : Domenelogikk\n(services, entities)
+SRV -[#brown]-> PERS : Lagring (FileHandler,\nJackson, etc.)
+CORE -[#brown]-> PERS : Direkte I/O (hvis brukt)
+
+' Notater
+note right of FE
+  Bygget med React + Axios.
+  Snakker kun REST med serveren.
+end note
+
+note bottom of SRV
+  Spring Boot controllers + mappere.
+  Avhengig av zoo-core for modeller,
+  og zoo-persistance for I/O.
+end note
+
+note bottom of CORE
+  Domeneklasser: Animal, Cart, Filter, …
+  Ingen rammeverksavhengigheter.
+end note
+
+note bottom of PERS
+  Filformat (JSON) via Jackson.
+  FileHandler, paths, osv.
+end note
+
+note right of JFX
+  Tidligere lokal UI (JavaFX).
+  Kan beholdes for demo/testing.
+end note
+
+@enduml
