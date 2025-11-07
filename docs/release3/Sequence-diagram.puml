@@ -3,21 +3,22 @@ actor Bruker
 participant Frontend
 participant Backend
 
-Bruker -> Frontend: login()
-Frontend -> Backend : sjekkBruker()
-Backend--> Frontend : retur OK
+Bruker -> Frontend: login(username)
+Frontend -> Bruker: /shop
+Frontend -> Backend : LoadCartFromFile(username)
+Backend -> Frontend : return cart
 Frontend --> Bruker : innlogging vellykket
-Backend -> Frontend : GET/api/cart
+Backend -> Frontend : GET/api/mycart
 Backend -> Frontend : GET/api/animals
 
-Bruker -> Frontend : handleFilterSelect()
-Frontend -> Bruker : SetAnimals()
+Bruker -> Frontend : sort("chosen filter")
+Frontend -> Bruker : sortedAnimals()
 
 
 
-Bruker -> Frontend : AddtoCart()
-Bruker -> Frontend : SaveCart()
-Frontend -> Backend : PUT/api/cart/save
+Bruker -> Frontend : addAnimal(animal)
+Bruker -> Frontend : addCart()
+Frontend -> Backend : PUT/api/cart/addcart/{username}
 
 
 
