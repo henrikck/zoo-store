@@ -74,7 +74,46 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>zoo.server.ServerApplication</mainClass>
+                    <layout>ZIP</layout>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
+
+            <!-- Copy the Spring Boot JAR to jpackage-input directory -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-jar-for-jpackage</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/jpackage-input</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${project.build.directory}</directory>
+                                    <includes>
+                                        <include>${project.build.finalName}.jar</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
             <!-- JUnit 5 test-runner -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -104,6 +143,29 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+
+            <!-- jpackage to create native installers for Spring Boot -->
+            <plugin>
+                <groupId>org.panteleyev</groupId>
+                <artifactId>jpackage-maven-plugin</artifactId>
+                <version>1.6.5</version>
+                <configuration>
+                    <name>ZooServer</name>
+                    <appVersion>1.0.0</appVersion>
+                    <vendor>Zoo Team</vendor>
+                    <destination>${project.build.directory}/dist</destination>
+                    <input>${project.build.directory}/jpackage-input</input>
+                    <mainJar>${project.build.finalName}.jar</mainJar>
+                    <!-- Use Spring Boot's PropertiesLauncher instead of direct main class -->
+                    <mainClass>org.springframework.boot.loader.launch.PropertiesLauncher</mainClass>
+                    <javaOptions>
+                        <option>-Dfile.encoding=UTF-8</option>
+                        <option>-Xmx512m</option>
+                        <option>-Dserver.port=8080</option>
+                    </javaOptions>
+                    <type>APP_IMAGE</type>
+                </configuration>
             </plugin>
 
         </plugins>

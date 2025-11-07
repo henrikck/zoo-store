@@ -1,11 +1,22 @@
 {
   "sondrejk" : {
+    "cartItems" : {
+      "Elephant (5000 kr, Kjøtteter)" : 3
+    },
+    "empty" : false,
+    "formattedTotal" : "15000 kr",
+    "summary" : "Handlekurv (3 dyr):\n- 3x Elephant (5000 kr hver)\nTotal: 15000 kr",
+    "totalAmount" : 3,
+    "totalPrice" : 15000,
+    "totalItems" : 3
+  },
+  "testUser" : {
     "cartItems" : { },
-    "totalItems" : 0,
+    "empty" : true,
     "formattedTotal" : "0 kr",
     "summary" : "Tom handlekurv",
     "totalAmount" : 0,
     "totalPrice" : 0,
-    "empty" : true
+    "totalItems" : 0
   }
 }
