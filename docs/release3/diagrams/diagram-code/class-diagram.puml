@@ -1,0 +1,89 @@
+@startuml Zoo Store Class Diagram
+package "zoo.core" {
+    class Animal {
+        - species: String
+        - price: int
+        + getDisplayName(): String
+        + getFormattedPrice(): String
+    }
+
+    class Cart {
+        - cartItems: Map<Animal, Integer>
+        + addItem(Animal): void
+        + removeItem(Animal): void
+        + getTotalPrice(): int
+        + clear(): void
+    }
+
+    Cart o-- Animal
+}
+
+package "zoo.persistance" {
+    class FileHandler <<utility>> {
+        + {static} saveCartToFile(Cart, String): void
+        + {static} loadCartFromFile(String): Cart
+    }
+
+    FileHandler ..> Cart
+}
+
+package "zoo.server" {
+    class AnimalController <<RestController>> {
+        + getAnimals(): List<Animal>
+    }
+
+    class CartController <<RestController>> {
+        + saveCartToFile(Map): void
+        + getCart(String): List<Map>
+        + setCart(String, Object): void
+    }
+
+    AnimalController ..> Animal
+    CartController ..> Cart
+    CartController ..> FileHandler
+}
+
+package "zoo.ui" {
+    class App {
+        + start(Stage): void
+        + main(String[]): void
+    }
+
+    class LoginController {
+        + handleLogin(): void
+    }
+
+    class Controller {
+        - cart: Cart
+        - animals: List<Animal>
+        - apiService: ApiService
+        + loadAnimalsFromApi(): void
+        + openCartView(): void
+        + saveCartToApi(): void
+    }
+
+    class CartController {
+        - cart: Cart
+        + updateCartDisplay(): void
+        + handleCheckout(): void
+    }
+
+    class ApiService {
+        + getAnimals(): List<Animal>
+        + getCartItems(String): List<Map>
+        + saveCart(Map): boolean
+    }
+
+    App ..> LoginController
+    LoginController ..> Controller
+    Controller --> Cart
+    Controller --> ApiService
+    Controller ..> CartController
+    CartController --> Cart
+    CartController --> ApiService
+}
+
+ApiService ..> AnimalController: REST
+ApiService ..> "zoo.server.CartController": REST
+
+@enduml

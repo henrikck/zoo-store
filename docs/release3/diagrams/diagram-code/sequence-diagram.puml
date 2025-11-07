@@ -15,11 +15,8 @@ Bruker -> Frontend : sort("chosen filter")
 Frontend -> Bruker : sortedAnimals()
 
 
-
 Bruker -> Frontend : addAnimal(animal)
 Bruker -> Frontend : addCart()
 Frontend -> Backend : PUT/api/cart/addcart/{username}
-
-
 
 @enduml
