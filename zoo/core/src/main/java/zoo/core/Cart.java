@@ -3,9 +3,8 @@ package zoo.core;
 import java.util.HashMap;
 import java.util.Map;
 
-
 public class Cart {
-    private final Map<Animal, Integer> cartItems = new HashMap<>();
+    private Map<Animal, Integer> cartItems = new HashMap<>();
 
     public void addItem(Animal animal) {
 
@@ -16,7 +15,6 @@ public class Cart {
             cartItems.put(animal, 1);
         }
     }
-
 
     public void removeItem(Animal animal) {
         Animal existingAnimal = findExistingAnimal(animal);
@@ -30,7 +28,6 @@ public class Cart {
         }
     }
 
-
     public void removeAllOfItem(Animal animal) {
         Animal existingAnimal = findExistingAnimal(animal);
         if (existingAnimal != null) {
@@ -38,7 +35,7 @@ public class Cart {
         }
     }
 
-        /**
+    /**
      * Finds an existing animal in the cart that is equal to the given one.
      * <p>
      * This ensures that animals considered equal (by {@link Animal#equals(Object)})
@@ -49,19 +46,17 @@ public class Cart {
      */
 
     private Animal findExistingAnimal(Animal animal) {
-        return cartItems.keySet().stream().filter(existingAnimal -> existingAnimal.equals(animal)).findFirst().orElse(null);
+        return cartItems.keySet().stream().filter(existingAnimal -> existingAnimal.equals(animal)).findFirst()
+                .orElse(null);
     }
-
 
     public Map<Animal, Integer> getCartItems() {
         return new HashMap<>(cartItems);
     }
 
-
     public int getTotalItems() {
         return cartItems.values().stream().mapToInt(Integer::intValue).sum();
     }
-
 
     public int getTotalPrice() {
         return cartItems.entrySet().stream().mapToInt(entry -> entry.getKey().getPrice() * entry.getValue()).sum();
@@ -75,11 +70,9 @@ public class Cart {
         return getTotalPrice() + " kr";
     }
 
-
     public void clear() {
         cartItems.clear();
     }
-
 
     public boolean isEmpty() {
         return cartItems.isEmpty();
@@ -104,7 +97,8 @@ public class Cart {
         for (Map.Entry<Animal, Integer> entry : cartItems.entrySet()) {
             Animal animal = entry.getKey();
             Integer quantity = entry.getValue();
-            summary.append("- ").append(quantity).append("x ").append(animal.getDisplayName()).append(" (").append(animal.getPrice()).append(" kr hver)\n");
+            summary.append("- ").append(quantity).append("x ").append(animal.getDisplayName()).append(" (")
+                    .append(animal.getPrice()).append(" kr hver)\n");
         }
 
         summary.append("Total: ").append(getFormattedTotal());

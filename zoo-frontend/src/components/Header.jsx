@@ -1,6 +1,6 @@
 import React from "react";
 import "../styles/Header.css";
-import zooLogo from "../assets/zoo-logo.png";
+import zooLogo from "../assets/zoo-logo-no-bg.png";
 import { useNavigate } from "react-router";
 
 function Header() {
@@ -20,7 +20,7 @@ function Header() {
         <p>
           Logged in as:
           <br />
-          {localStorage.getItem("user")}
+          <span>{localStorage.getItem("user")}</span>
         </p>
         <button onClick={handleLogout}>Logout</button>
       </div>

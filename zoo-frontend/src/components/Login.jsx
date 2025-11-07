@@ -16,8 +16,6 @@ export default function login() {
   };
 
   return (
-
-    
     <div id="loginElements">
       <h1>Login</h1>
       <form id="loginForm" onSubmit={handleSubmit}>
@@ -30,7 +28,6 @@ export default function login() {
         <button id="loginButton" type="submit">
           Submit
         </button>
-
       </form>
     </div>
   );

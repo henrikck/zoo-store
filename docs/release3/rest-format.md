@@ -6,12 +6,12 @@ Denne dokumentasjonen beskriver formatet for forespørslene som støttes av REST
 
 ## Eksempel: Animals API
 
-| Metode  | URL              | Beskrivelse                                           | Request-body                                    | Response-body                                | Statuskoder   |
-| :------ | :--------------- | :---------------------------------------------------- | :---------------------------------------------- | :------------------------------------------- | :------------ |
-| **GET** | `/api/animals`   | Hent alle dyr                                         | –                                               | `[{ species , price, diet, imagePath}, ...]` | 200           |
-| **GET** | `/api/cart`      | Hent bruker sin personlige cart                       | -                                               | `{ id, name, species }`                      | 200, 400, 404 |
-| **PUT** | `/api/cart/save` | Legg til json fil med ny informasjon fra @requestbody | `{ species, price, diet, imagePath, quantity }` | -                                            | 201, 400      |
-| **PUT** | `/api/cart`      | Legg til dyr i brukeren sin cart                      | –                                               | –                                            | 204, 404      |
+| Metode  | URL                 | Beskrivelse                                           | Request-body                                                                                                                                             | Response-body                                                                     | Statuskoder   |
+| :------ | :------------------ | :---------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- | :------------ |
+| **GET** | `/api/animals`      | Hent alle dyr                                         | –                                                                                                                                                        | `[{ species , price, diet, imagePath}, ...]` <br>_Type_: `List<Animal>`           | 200           |
+| **GET** | `/api/cart/mycart`  | Hent bruker sin personlige cart                       | `{ username }` <br>_Type_: `String`                                                                                                                      | `{ "species1": amount1, "species2": amount2 }` <br>_Type_: `Map<String, Integer>` | 200, 400, 404 |
+| **PUT** | `/api/cart/save`    | Legg til json fil med ny informasjon fra @requestbody | `{ species, price, diet, imagePath, quantity }` <br>_Type:_ `Map<String, Object>`                                                                        | -                                                                                 | 201, 400      |
+| **PUT** | `/api/cart/addcart` | Legg til dyr i brukerens handlekurv                   | `{ "cartItems": [{ "species": "Lion", "price": 1000, "quantity": 2, "imagePath": "lion.png", "diet": "CARNIVORE" }] }` <br>_Type_: `Map<String, Object>` | –                                                                                 | 200, 400      |
 
 ---
 
