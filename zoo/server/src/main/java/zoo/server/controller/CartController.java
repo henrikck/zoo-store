@@ -1,4 +1,4 @@
-package no.ntnu.zoo.server.controller;
+package zoo.server.controller;
 
 import java.io.File;
 import java.nio.file.Path;
