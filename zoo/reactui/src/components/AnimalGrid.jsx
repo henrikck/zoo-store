@@ -21,56 +21,56 @@ const exampleAnimals = [
     id: "ex-1",
     image: placeholderImage,
     species: "Lion",
-    price: "5000,-",
+    price: "5000",
     diet: "CARNIVORE",
   },
   {
     id: "ex-2",
     image: placeholderImage,
     species: "Tiger",
-    price: "6000,-",
+    price: "6000",
     diet: "CARNIVORE",
   },
   {
     id: "ex-3",
     image: placeholderImage,
     species: "Bear",
-    price: "4000,-",
+    price: "4000",
     diet: "OMNIVORE",
   },
   {
     id: "ex-4",
     image: placeholderImage,
     species: "Elephant",
-    price: "10000,-",
+    price: "10000",
     diet: "HERBIVORE",
   },
   {
     id: "ex-5",
     image: placeholderImage,
     species: "Giraffe",
-    price: "7000,-",
+    price: "7000",
     diet: "HERBIVORE",
   },
   {
     id: "ex-6",
     image: placeholderImage,
     species: "Zebra",
-    price: "3000,-",
+    price: "3000",
     diet: "HERBIVORE",
   },
   {
     id: "ex-7",
     image: placeholderImage,
     species: "Kangaroo",
-    price: "3500,-",
+    price: "3500",
     diet: "HERBIVORE",
   },
   {
     id: "ex-8",
     image: placeholderImage,
     species: "Panda",
-    price: "8000,-",
+    price: "8000",
     diet: "HERBIVORE",
   },
 ];
@@ -91,7 +91,7 @@ function AnimalCard({ animal }) {
     <div className="animal">
       <div className="animalTextDiv">
         <p>{animal.species}</p>
-        <p>{animal.price}</p>
+        <p>{animal.price},-</p>
       </div>
       <div>
         <img
