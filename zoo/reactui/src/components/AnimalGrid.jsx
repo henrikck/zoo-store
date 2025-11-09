@@ -17,10 +17,9 @@ import {
 } from "lucide-react";
 import Cart from "./Cart.jsx";
 
-const backend = "http://localhost:8080";
+const backend = "";
 
 const exampleAnimals = [
-
   {
     id: "ex-1",
     image: placeholderImage,
