@@ -1,63 +1,63 @@
-# Packaging documentation
+# Pakkingsdokumentasjon
 
-## Prerequisites
+## Forutsetninger
 
-- JDK 21 or later (with jlink and jpackage tools included)
-- Maven 3.6 or later
-- Platform-specific packaging tools:
-  - **Linux**: `rpm-build` and `fakeroot` for creating DEB/RPM packages
-  - **Windows**: WiX Toolset 3.x for creating MSI installers
-  - **macOS**: Xcode command line tools for creating DMG/PKG installers
+- JDK 17 eller nyere (med jlink og jpackage-verktøy inkludert)
+- Maven 3.6 eller nyere
+- Plattformspesifikke pakkeverktøy:
+  - **Linux**: `rpm-build` og `fakeroot` for å lage DEB/RPM-pakker
+  - **Windows**: WiX Toolset 3.x for å lage MSI-installere
+  - **macOS**: Xcode kommandolinjeverktøy for å lage DMG/PKG-installere
 
 ### JavaFX UI (zoo/fxui/pom.xml)
 
-1. **maven-dependency-plugin** - Copies all runtime dependencies to `target/jpackage-input/libs/`
-2. **maven-dependency-plugin (copy execution)** - Copies the main JAR to `target/jpackage-input/`
-3. **maven-jar-plugin** - Creates JAR with proper manifest and classpath entries
-4. **jpackage-maven-plugin** - Packages as native application with embedded JRE
+1. **maven-dependency-plugin** - Kopierer alle runtime-avhengigheter til `target/jpackage-input/libs/`
+2. **maven-dependency-plugin (copy execution)** - Kopierer hoved-JAR til `target/jpackage-input/`
+3. **maven-jar-plugin** - Lager JAR med korrekt manifest og classpath-oppføringer
+4. **jpackage-maven-plugin** - Pakker som native applikasjon med innebygd JRE
 
-**Result:**
+**Resultat:**
 - Output: `zoo/fxui/target/dist/ZooApp/` (373MB)
-- Launcher: `bin/ZooApp` (Linux/macOS) or `ZooApp.exe` (Windows)
-- Includes: Full JRE + JavaFX modules + all dependencies
+- Launcher: `bin/ZooApp` (Linux/macOS) eller `ZooApp.exe` (Windows)
+- Inkluderer: Full JRE + JavaFX-moduler + alle avhengigheter
 
 ### Spring Boot Server (zoo/server/pom.xml)
 
-1. **maven-resources-plugin** - Copies the Spring Boot fat JAR to `target/jpackage-input/`
-2. **jpackage-maven-plugin** - Packages as native application with embedded JRE
-   - Uses `org.springframework.boot.loader.launch.PropertiesLauncher` as main class
-   - Spring Boot JARs have a special structure and require their own launcher
+1. **maven-resources-plugin** - Kopierer Spring Boot fat JAR til `target/jpackage-input/`
+2. **jpackage-maven-plugin** - Pakker som native applikasjon med innebygd JRE
+   - Bruker `org.springframework.boot.loader.launch.PropertiesLauncher` som hovedklasse
+   - Spring Boot JAR-er har en spesiell struktur og krever sin egen launcher
 
-**Result:**
-- Output: `zoo/server/target/dist/ZooServer/` (416MB)
-- Launcher: `bin/ZooServer` (Linux/macOS) or `ZooServer.exe` (Windows)
-- Includes: Full JRE + Spring Boot fat JAR with all dependencies
-- JVM Options: 512MB max heap, port 8080
+**Resultat:**
+- Output: `zoo/server/target/dist/ZooServer/`
+- Launcher: `bin/ZooServer` (Linux/macOS) eller `ZooServer.exe` (Windows)
+- Inkluderer: Full JRE + Spring Boot fat JAR med alle avhengigheter
 
-## Why Not jlink?
+## Hvorfor ikke jlink?
 
-Initially attempted to use jlink to create a minimal custom JRE, but encountered issues:
-- **Problem**: Non-modular dependencies (OkHttp, Kotlin, etc.) cannot be used with jlink
-- **Solution**: Use jpackage directly with APP_IMAGE type, which bundles the full JRE
+Forsøkte opprinnelig å bruke jlink for å lage en minimal tilpasset JRE, men støtte på problemer:
+- **Problem**: Ikke-modulære avhengigheter (OkHttp, Kotlin, osv.) kan ikke brukes med jlink
+- **Løsning**: Bruk jpackage direkte med APP_IMAGE-type, som pakker hele JRE
 
-This approach:
-- Works with both modular and non-modular dependencies
-- Creates larger bundles but is more compatible
-- Handles classpath dependencies automatically
+Denne tilnærmingen:
+- Fungerer med både modulære og ikke-modulære avhengigheter
+- Lager større pakker, men er mer kompatibel
+- Håndterer classpath-avhengigheter automatisk
 
-## Key Configuration Details
+## Sentrale konfigurasjonsdetaljer
 
-### Separate Input Directory
+### Separat input-katalog
 
-Both configurations use a dedicated `jpackage-input` directory to avoid recursive directory issues:
-- **UI**: Contains `zoo-fxui-1.0-SNAPSHOT.jar` + `libs/` with all dependencies
-- **Server**: Contains only `server-1.0-SNAPSHOT.jar` (which is already a fat JAR)
+Begge konfigurasjonene bruker en dedikert `jpackage-input`-katalog for å unngå rekursive katalogproblemer:
+- **UI**: Inneholder `zoo-fxui-1.0-SNAPSHOT.jar` + `libs/` med alle avhengigheter
+- **Server**: Inneholder kun `server-1.0-SNAPSHOT.jar` (som allerede er en fat JAR)
 
-This prevents jpackage from including the entire `target` directory and causing "File name too long" errors.
+Dette forhindrer jpackage fra å inkludere hele `target`-katalogen og forårsake "File name too long"-feil.
 
-### Module Path Configuration
+### Modulsti-konfigurasjon
 
-For the JavaFX UI, JavaFX modules are loaded via JVM options:
+For JavaFX UI lastes JavaFX-moduler via JVM-alternativer:
+
 ```xml
 <javaOptions>
     <option>--module-path</option>
@@ -67,12 +67,12 @@ For the JavaFX UI, JavaFX modules are loaded via JVM options:
 </javaOptions>
 ```
 
-This allows the modular JavaFX dependencies to work alongside non-modular libraries on the classpath.
+Dette lar de modulære JavaFX-avhengighetene fungere sammen med ikke-modulære biblioteker på classpath.
 
-## Quick Start
+## Quickstart
 
-### Build and Package JavaFX UI
-in project root:
+### Bygg og pakk JavaFX UI
+Fra prosjektrot:
 ```bash
 mvn clean package -pl zoo/fxui -am
 cd zoo/fxui
@@ -80,8 +80,8 @@ mvn jpackage:jpackage
 ./target/dist/ZooApp/bin/ZooApp
 ```
 
-### Build and Package Server
-in project root:
+### Bygg og pakk Server
+Fra prosjektrot:
 ```bash
 mvn clean package -pl zoo/server -am
 cd zoo/server
@@ -89,8 +89,6 @@ mvn jpackage:jpackage
 ./target/dist/ZooServer/bin/ZooServer
 ```
 
-## Creating Installers
+## Lage en installer
 
-To create platform-specific installers (deb/rpm/exe/msi/dmg), change `<type>APP_IMAGE</type>` to the desired format in the respective pom.xml files and re-run jpackage.
-
-Note: Installer-specific options (shortcuts, menu groups) should be added back for actual installers.
+For å lage plattformspesifikke installere (deb/rpm/exe/msi/dmg), endre `<type>APP_IMAGE</type>` til ønsket format i de respektive pom.xml-filene og kjør jpackage på nytt.
