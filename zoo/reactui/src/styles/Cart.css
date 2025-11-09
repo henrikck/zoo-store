@@ -1,4 +1,4 @@
-.container {
+.cart-container {
   position: absolute;
   top: 5rem;
   right: 0;
@@ -23,7 +23,7 @@
   overflow-y: scroll;
 }
 
-.title {
+.cart-title {
   margin: 0 0 1.25rem 0;
   font-size: 1.4rem;
   text-align: center;
@@ -35,7 +35,7 @@
   border-bottom: 2px solid rgba(40, 167, 69, 0.3);
 }
 
-.item {
+.cart-item {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -51,7 +51,7 @@
   transition: all 0.2s ease;
 }
 
-.item:hover {
+.cart-item:hover {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.12) 0%,
@@ -60,70 +60,72 @@
   transform: translateX(-2px);
 }
 
-.itemInfo {
+.cart-item-info {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.itemName {
+.cart-item-name {
   font-size: 1.15rem;
   font-weight: 700;
   color: #ffffff;
 }
 
-.itemPrice {
+.cart-item-price {
   font-size: 1.1rem;
   color: #28a745;
   font-weight: 700;
 }
 
-.controls {
+.cart-quantity-controls {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  justify-content: space-between;
+  justify-content: space-around;
 }
 
-.controlButton {
-  background: linear-gradient(
-    135deg,
-    rgba(40, 167, 69, 0.8) 0%,
-    rgba(32, 201, 151, 0.8) 100%
-  );
+.cart-minus,
+.cart-plus {
+  background: none;
   border: none;
-  border-radius: 8px;
-  padding: 0.4rem 0.7rem;
   cursor: pointer;
+  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
-  color: white;
-  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
 }
 
-.controlButton:hover:not(:disabled) {
-  background: linear-gradient(
-    135deg,
-    rgba(40, 167, 69, 1) 0%,
-    rgba(32, 201, 151, 1) 100%
-  );
-  transform: scale(1.1);
-  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+.cart-plus {
+  color: green;
 }
 
-.controlButton:active:not(:disabled) {
-  transform: scale(0.95);
+.cart-minus {
+  color: red;
 }
 
-.controlButton:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  background: rgba(100, 100, 100, 0.5);
+.cart-plus:hover {
+  border: 2px green solid;
+  outline: none;
 }
 
-.quantity {
+.cart-minus:hover {
+  border: 2px red solid;
+  outline: none;
+}
+
+.cart-plus:active,
+.cart-minus:active {
+  outline: none;
+  border: currentColor;
+}
+
+.cart-plus:focus,
+.cart-minus:focus {
+  outline: none;
+}
+
+.cart-quantity {
   font-size: 1.1rem;
   font-weight: 700;
   min-width: 2.5rem;
@@ -133,7 +135,7 @@
   border-radius: 6px;
 }
 
-.removeButton {
+.cart-remove-button {
   background: linear-gradient(
     135deg,
     rgba(220, 53, 69, 0.8) 0%,
@@ -152,7 +154,7 @@
   box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
 }
 
-.removeButton:hover {
+.cart-remove-button:hover {
   background: linear-gradient(
     135deg,
     rgba(220, 53, 69, 1) 0%,
@@ -162,11 +164,11 @@
   box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
 }
 
-.removeButton:active {
+.cart-remove-button:active {
   transform: scale(0.95);
 }
 
-.total {
+.cart-total {
   padding-top: 1rem;
   display: flex;
   border-top: 2px solid rgba(40, 167, 69, 0.3);
@@ -175,15 +177,16 @@
   color: #ffffff;
   align-content: space-between;
   margin: 1rem 0;
+  gap: 1rem;
+  align-items: center;
 }
 
-.total strong {
+.cart-total strong {
   color: #28a745;
   text-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
 }
 
-.checkout {
-  position: relative;
+.cart-checkout {
   background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
   border: none;
   border-radius: 12px;
@@ -194,17 +197,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
   min-width: 60px;
   flex: 1;
 }
 
-.receiptContainer {
+.cart-checkout:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+}
+
+.cart-checkout:active {
+  transform: scale(0.95);
+}
+
+.cart-receipt-container {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.receiptTitle {
+.cart-receipt-title {
   margin: 0 0 1rem 0;
   font-size: 1.4rem;
   text-align: center;
@@ -214,7 +228,7 @@
   letter-spacing: 1px;
 }
 
-.receiptSubtitle {
+.cart-receipt-subtitle {
   margin: 1rem 0 0.5rem 0;
   font-size: 1.1rem;
   color: #ffffff;
@@ -223,7 +237,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.receiptList {
+.cart-receipt-list {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -232,7 +246,7 @@
   gap: 0.75rem;
 }
 
-.receiptItem {
+.cart-receipt-item {
   padding: 1rem;
   background: linear-gradient(
     135deg,
@@ -245,7 +259,7 @@
   font-size: 1rem;
 }
 
-.receiptTotal {
+.cart-receipt-total {
   margin-top: 1rem;
   padding: 1rem;
   background: rgba(40, 167, 69, 0.15);
@@ -257,50 +271,28 @@
   border: 1px solid rgba(40, 167, 69, 0.3);
 }
 
-.receiptMessage {
-  margin-top: 1rem;
-  padding: 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
-  color: #999;
-  font-size: 0.9rem;
-  text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.total {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.quantityControls > button {
-  background-color: transparent;
-}
-
-.quantityControls > button:hover {
-  border: 2px solid currentColor;
-  outline: none;
-}
-
-.quantityControls > button:focus {
-  outline: none;
-}
-
-.plus {
-  color: green;
-}
-
-.minus {
-  color: red;
-}
-
-.minus:disabled {
-  color: gray;
-}
-
-.receiptButtons {
+.cart-receipt-buttons {
   display: flex;
   gap: 1rem;
   margin: 1rem;
+}
+
+.cart-save-cart {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.cart-save-cart:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
 }

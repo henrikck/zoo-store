@@ -1,23 +1,20 @@
 import React, { useState, useEffect, useRef } from "react";
-import axios from "axios";
 import "../styles/AnimalGrid.css";
 import placeholderImage from "../assets/placeholder.png";
 import Dropdown from "../components/UiBlocks/Dropdown";
 import {
   ArrowDown01,
-  ArrowUpAZ,
   ArrowDown10,
   ArrowDownAZ,
   ArrowDownZA,
   Search,
-  LogIn,
   ShoppingCart,
   CirclePlus,
   Apple,
 } from "lucide-react";
 import Cart from "./Cart.jsx";
 
-const backend = "";
+import { getAnimals, getMyCart } from "./API/APIfunctions.jsx";
 
 const exampleAnimals = [
   {
@@ -77,6 +74,7 @@ const exampleAnimals = [
     diet: "HERBIVORE",
   },
 ];
+
 const filterOptions = [
   { label: "Price low-high", value: "price-asc", symbol: <ArrowDown01 /> },
   { label: "Price high-low", value: "price-desc", symbol: <ArrowDown10 /> },
@@ -86,7 +84,8 @@ const filterOptions = [
 ];
 
 function AnimalCard({ animal }) {
-  const imgUrl = `${backend}/pictures/AnimalsITP/${encodeURIComponent(`${animal.species}ITP`)}.jpg`;
+  // Fetch pic via Vite-proxy -> backend:8080 wihtout  CORS
+  const imgUrl = `/pictures/AnimalsITP/${encodeURIComponent(`${animal.species}ITP`)}.jpg`;
 
   return (
     <div className="animal">
@@ -99,10 +98,10 @@ function AnimalCard({ animal }) {
           className="animalImg"
           src={imgUrl}
           onError={(e) => {
-            e.target.onerror = null;
-            e.target.src = placeholderImage;
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = placeholderImage;
           }}
-          alt="animal"
+          alt={animal.species ?? "animal"}
         />
         <p className="animalDiet">{animal.diet}</p>
       </div>
@@ -115,10 +114,11 @@ function AnimalGrid() {
   const [search, setSearch] = useState("");
   const [openCart, setOpenCart] = useState(false);
   const [cart, setCart] = useState([]);
-  const dropdownRef = useRef(null);
   const [username, setUsername] = useState("");
+  const dropdownRef = useRef(null);
   const closedByOutsideRef = useRef(null);
 
+  // Close cart view when clicking out of it
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -126,37 +126,32 @@ function AnimalGrid() {
         closedByOutsideRef.current = true;
       }
     };
-
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Fetch cart and animals from backend.
   useEffect(() => {
-    const user = localStorage.getItem("user");
+    const user = localStorage.getItem("user") || "";
     setUsername(user);
 
-    const fetchData = async () => {
+    (async () => {
       try {
-        const animalsResponse = await axios.get(`${backend}/api/animals`);
-        setAnimals(animalsResponse.data || []);
+        const animalsResponse = await getAnimals(); // GET /api/animals
+        setAnimals(animalsResponse || []);
 
         if (user) {
-          const cartResponse = await axios.get(`${backend}/api/cart/mycart`, {
-            params: { username: user },
-          });
-
-          if (cartResponse.data && cartResponse.data.length > 0) {
-            setCart(cartResponse.data);
-            console.log(cartResponse.data);
+          const cartResponse = await getMyCart(user); // GET /api/cart/mycart?username=...
+          const data = cartResponse?.data;
+          if (Array.isArray(data) && data.length > 0) {
+            setCart(data);
           }
         }
-      } catch (error) {
-        console.error("Error fetching data:", error);
+      } catch (err) {
+        console.error("Error fetching data:", err);
         setAnimals([]);
       }
-    };
-
-    fetchData();
+    })();
   }, []);
 
   const parsePrice = (p) => {
@@ -167,75 +162,76 @@ function AnimalGrid() {
 
   const handleCart = () => {
     if (closedByOutsideRef.current) {
-      closedByOutsideRef.current = false; // can close by pressing button
+      closedByOutsideRef.current = false;
       return;
     }
-    setOpenCart((prevState) => !prevState);
+    setOpenCart((prev) => !prev);
   };
 
   const handleAddAnimal = (animal) => {
     const uniqueId = animal.id || animal.species;
-    const animalWithId = {
-      ...animal,
-      id: uniqueId,
-    };
+    const animalWithId = { ...animal, id: uniqueId };
 
     setCart((prevCart) => {
-      const existingItem = prevCart.find((item) => item.id === uniqueId);
-      if (existingItem) {
-        return prevCart.map((item) =>
-          item.id === uniqueId
-            ? { ...item, quantity: item.quantity + 1 }
-            : item,
-        );
-      } else {
-        return [...prevCart, { ...animalWithId, quantity: 1 }];
-      }
+      const existing = prevCart.find((i) => i.id === uniqueId);
+      return existing
+        ? prevCart.map((i) =>
+            i.id === uniqueId ? { ...i, quantity: i.quantity + 1 } : i,
+          )
+        : [...prevCart, { ...animalWithId, quantity: 1 }];
     });
   };
 
   const handleUpdateQuantity = (animalId, newQuantity) => {
     if (newQuantity < 1) return;
     setCart((prevCart) =>
-      prevCart.map((item) =>
-        item.id === animalId ? { ...item, quantity: newQuantity } : item,
+      prevCart.map((i) =>
+        i.id === animalId ? { ...i, quantity: newQuantity } : i,
       ),
     );
   };
 
   const handleRemoveItem = (animalId) => {
-    setCart((prevCart) => prevCart.filter((item) => item.id !== animalId));
+    setCart((prevCart) => prevCart.filter((i) => i.id !== animalId));
   };
 
   const handleFilterSelect = (option) => {
-    if (!option || !option.value) return;
+    if (!option?.value) return;
+    const dataToShow = animals.length > 0 ? [...animals] : [...exampleAnimals];
 
-    const dataToShow = animals.length > 0 ? animals : exampleAnimals;
-
-    if (option.value === "price-asc") {
-      dataToShow.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
-    } else if (option.value === "price-desc") {
-      dataToShow.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
-    } else if (option.value === "name-asc") {
-      dataToShow.sort((a, b) =>
-        (a.species || "").localeCompare(b.species || ""),
-      );
-    } else if (option.value === "name-desc") {
-      dataToShow.sort((a, b) =>
-        (b.species || "").localeCompare(a.species || ""),
-      );
-    } else if (option.value === "diet") {
-      dataToShow.sort((a, b) => (a.diet || "").localeCompare(b.diet || ""));
+    switch (option.value) {
+      case "price-asc":
+        dataToShow.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+        break;
+      case "price-desc":
+        dataToShow.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
+        break;
+      case "name-asc":
+        dataToShow.sort((a, b) =>
+          (a.species || "").localeCompare(b.species || ""),
+        );
+        break;
+      case "name-desc":
+        dataToShow.sort((a, b) =>
+          (b.species || "").localeCompare(a.species || ""),
+        );
+        break;
+      case "diet":
+        dataToShow.sort((a, b) => (a.diet || "").localeCompare(b.diet || ""));
+        break;
+      default:
+        break;
     }
-    setAnimals([...dataToShow]);
+    setAnimals(dataToShow);
   };
 
   const dataToShow = animals.length > 0 ? animals : exampleAnimals;
 
-  const filtered = dataToShow.filter((a) => {
-    if (!search) return true;
-    return a.species && a.species.toLowerCase().includes(search.toLowerCase());
-  });
+  const filtered = dataToShow.filter((a) =>
+    !search
+      ? true
+      : (a.species || "").toLowerCase().includes(search.toLowerCase()),
+  );
 
   const rows =
     filtered.length > 0 ? (
@@ -275,9 +271,10 @@ function AnimalGrid() {
           <ShoppingCart size={24} />
           {cart.length > 0 && <span className="cartBadge">{cart.length}</span>}
         </button>
+
         {openCart && (
           <div
-            style={{ position: "absolute", right: "0", top: "0" }}
+            style={{ position: "absolute", right: 0, top: 0 }}
             ref={dropdownRef}
           >
             <Cart
@@ -289,6 +286,7 @@ function AnimalGrid() {
           </div>
         )}
       </div>
+
       <div className="animalGrid">{rows}</div>
     </div>
   );

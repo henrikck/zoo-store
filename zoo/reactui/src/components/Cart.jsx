@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import styles from "../styles/Cart.module.css";
 import { Plus, Minus, X } from "lucide-react";
-import { AddCart } from "./API/APIfunctions.jsx";
+import { addCart } from "./API/APIfunctions.jsx";
+import "../styles/Cart.css";
 
 const Cart = ({
   cartItems = [],
@@ -9,37 +9,37 @@ const Cart = ({
   onRemoveItem,
   username = "",
 }) => {
-  const backend = "http://localhost:8080";
-  const [showReciept, setShowReciept] = useState(false);
+  const [showReceipt, setShowReceipt] = useState(false);
   const [receiptItems, setReceiptItems] = useState([]);
 
-  // debounce
+  // Debounce (500ms) after inactivity
   useEffect(() => {
     if (!username) return;
     const timeoutId = setTimeout(async () => {
-      const cart = {
-        cartItems: cartItems.map((item) => ({
-          species: item.species,
-          price: item.price,
-          diet: item.diet || "OMNIVORE",
-          imagePath: item.imagePath,
-          quantity: item.quantity,
-        })),
-      };
-
-      const path = `${backend}/api/cart/addcart?username=${username}`;
-      try {
-        await AddCart(path, cart);
-      } catch (e) {
-        console.error("Failed to save cart:", e);
-      }
+      handleSave();
     }, 500);
-
     return () => clearTimeout(timeoutId);
   }, [cartItems, username]);
 
-  if (!showReciept && (!Array.isArray(cartItems) || cartItems.length === 0)) {
-    return <div className={styles.container}>Cart is empty</div>;
+  const handleSave = async () => {
+    const cart = {
+      cartItems: cartItems.map((item) => ({
+        species: item.species,
+        price: item.price,
+        diet: item.diet || "OMNIVORE",
+        imagePath: item.imagePath,
+        quantity: item.quantity,
+      })),
+    };
+    try {
+      await addCart(username, cart);
+    } catch (e) {
+      console.error("Failed to save cart:", e);
+    }
+  };
+
+  if (!showReceipt && (!Array.isArray(cartItems) || cartItems.length === 0)) {
+    return <div className="cart-container">Cart is empty</div>;
   }
 
   const parsePrice = (p) => {
@@ -48,17 +48,17 @@ const Cart = ({
     return digits ? parseInt(digits, 10) : 0;
   };
 
-  const calculateTotal = () => {
-    return cartItems.reduce((total, item) => {
-      return total + parsePrice(item.price) * item.quantity;
-    }, 0);
-  };
+  const calculateTotal = () =>
+    cartItems.reduce(
+      (total, item) => total + parsePrice(item.price) * item.quantity,
+      0,
+    );
 
-  const calculateReceiptTotal = () => {
-    return receiptItems.reduce((total, item) => {
-      return total + parsePrice(item.price) * item.quantity;
-    }, 0);
-  };
+  const calculateReceiptTotal = () =>
+    receiptItems.reduce(
+      (total, item) => total + parsePrice(item.price) * item.quantity,
+      0,
+    );
 
   const handleDownload = () => {
     const receiptText = `
@@ -101,63 +101,67 @@ Total: ${calculateReceiptTotal()},-
       })),
     };
     if (username) {
-      const path = `${backend}/api/cart/addcart?username=${username}`;
       try {
-        await AddCart(path, cart);
+        await addCart(username, cart);
       } catch (e) {
         console.error("Clear cart failed:", e);
       }
     }
     receiptItems.forEach((item) => onRemoveItem(item.id));
-    setShowReciept(false);
+    setShowReceipt(false);
   };
 
   const handleCheckout = () => {
     setReceiptItems([...cartItems]);
-    setShowReciept(true);
+    setShowReceipt(true);
   };
 
   return (
-    <div className={styles.container}>
-      {showReciept ? (
-        <div className={styles.receiptContainer}>
-          <h3 className={styles.receiptTitle}>Thank you for your purchase!</h3>
-          <h4 className={styles.receiptSubtitle}>Your order:</h4>
-          <ul className={styles.receiptList}>
+    <div className="cart-container">
+      {showReceipt ? (
+        <div className="cart-receipt-container">
+          <h3 className="cart-receipt-title">Thank you for your purchase!</h3>
+          <h4 className="cart-receipt-subtitle">Your order:</h4>
+          <ul className="cart-receipt-list">
             {receiptItems.map((item) => (
-              <li key={item.id} className={styles.receiptItem}>
+              <li key={item.id} className="cart-receipt-item">
                 {item.species}: {item.quantity} x {item.price} ={" "}
                 {item.quantity * parsePrice(item.price)},-
               </li>
             ))}
           </ul>
-          <div className={styles.receiptTotal}>
+          <div className="cart-receipt-total">
             Total: {calculateReceiptTotal()},-
           </div>
-          <div className={styles.receiptButtons}>
-            <button onClick={handleDownload} className={styles.checkout}>
-              Download reciept
+          <div className="cart-receipt-buttons">
+            <button onClick={handleDownload} className="cart-checkout">
+              Download receipt
             </button>
-            <button onClick={handleCloseReceipt} className={styles.checkout}>
+            <button onClick={handleCloseReceipt} className="cart-checkout">
               Close
             </button>
           </div>
         </div>
       ) : (
         <div>
-          <h3 className={styles.title}>Cart</h3>
+          <div>
+            <h3 className="cart-title">Cart</h3>
+            <button onClick={handleSave} className="cart-save-cart">
+              Save Cart
+            </button>
+          </div>
           {cartItems.map((item) => (
-            <div key={item.id} className={styles.item}>
+            <div key={item.id} className="cart-item">
               <button
-                className={styles.removeButton}
+                className="cart-remove-button"
                 onClick={() => onRemoveItem(item.id)}
                 title="Remove item"
               >
                 <X size={16} />
               </button>
-              <div className={styles.itemInfo}>
-                <span className={styles.itemName}>{item.species}</span>
-                <span className={styles.itemPrice}>
+              <div className="cart-item-info">
+                <span className="cart-item-name">{item.species}</span>
+                <span className="cart-item-price">
                   {item.quantity > 1 ? (
                     <span>
                       {item.quantity} x {item.price} ={" "}
@@ -168,17 +172,17 @@ Total: ${calculateReceiptTotal()},-
                   )}
                 </span>
               </div>
-              <div className={styles.quantityControls}>
+              <div className="cart-quantity-controls">
                 <button
-                  className={styles.minus}
+                  className="cart-minus"
                   onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
                   disabled={item.quantity <= 1}
                 >
                   <Minus size={16} />
                 </button>
-                <span className={styles.quantity}>{item.quantity}</span>
+                <span className="cart-quantity">{item.quantity}</span>
                 <button
-                  className={styles.plus}
+                  className="cart-plus"
                   onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
                 >
                   <Plus size={16} />
@@ -186,9 +190,9 @@ Total: ${calculateReceiptTotal()},-
               </div>
             </div>
           ))}
-          <div className={styles.total}>
+          <div className="cart-total">
             <strong>Total:</strong> {calculateTotal()},-
-            <button onClick={handleCheckout} className={styles.checkout}>
+            <button onClick={handleCheckout} className="cart-checkout">
               Checkout
             </button>
           </div>

@@ -1,28 +1,22 @@
-import axios from "axios";
+import { api } from "./client";
 
-// Update current cart
-export const AddCart = async (path, cart) => {
-  await axios.put(path, cart);
-};
+// Get animals for grid
+export async function getAnimals() {
+  try {
+    const res = await api.get("/animals");
+    return res.data ?? [];
+  } catch (e) {
+    console.error("getAnimals failed:", e);
+    return [];
+  }
+}
 
-//Fetch Animals for sale
-export const GetAnimals = async (path) => {
-  console.log("Path: ", path);
-  return axios
-    .get(path)
-    .then((response) => {
-      console.log("GetAnimals: ", response.data);
-      return response.data || [];
-    })
-    .catch((error) => {
-      console.error(error);
-      return [];
-    });
-};
+// Load Cart
+export function getMyCart(username) {
+  return api.get("/cart/mycart", { params: { username } });
+}
 
-//Load cart
-export const MyCart = async (path, username) => {
-  return axios.get(path, {
-    params: { username: username },
-  });
-};
+// Update/replace old cart
+export function addCart(username, cart) {
+  return api.put("/cart/addcart", cart, { params: { username } });
+}

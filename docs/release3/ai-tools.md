@@ -20,5 +20,5 @@ I denne releasen brukte vi blant annet verktøyet til å få forslag til hvordan
 
 ### Refleksjon
 
-**ChatGPT fungerer som et hjelpemiddel**, ikke som en erstatning for vårt eget arbeid.  
+**ChatGPT og Claude fungerer som hjelpemiddel**, ikke som en erstatning for vårt eget arbeid.  
 Alle forslag vurderes nøye og tilpasses før de eventuelt implementeres i prosjektet.

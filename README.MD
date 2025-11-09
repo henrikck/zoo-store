@@ -69,7 +69,7 @@ cd gr2502
 #### 2. Bygg hele prosjektet
 
 ```bash
-cd zoo-project
+(Fra roten)
 mvn clean install
 ```
 
@@ -178,7 +178,7 @@ PUT  /api/cart/save                      # Lagre handlekurv til fil
 
 ```bash
 # Kjør alle Java-tester
-cd zoo-project
+(Fra roten)
 mvn test
 
 # Generer coverage-rapport med JaCoCo i core/fxui/persistance/server
