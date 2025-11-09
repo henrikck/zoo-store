@@ -10,3 +10,4 @@ target/
 .settings/
 *.log
 *.txt
+zoo/persistance/src/main/resources/zoo/persistance/saving.json
