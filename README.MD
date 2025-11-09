@@ -68,8 +68,8 @@ cd gr2502
 
 #### 2. Bygg hele prosjektet
 
+Fra rotmappa:
 ```bash
-cd zoo
 mvn clean install
 ```
 
