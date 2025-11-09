@@ -20,7 +20,9 @@ const localStorageMock = (() => {
   };
 })();
 
-global.localStorage = localStorageMock;
+if (typeof global !== "undefined") {
+  global.localStorage = localStorageMock;
+}
 
 beforeEach(() => {
   localStorage.clear();

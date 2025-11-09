@@ -9,7 +9,7 @@ vi.mock("axios");
 
 // Mock the child components
 vi.mock("../Cart", () => ({
-  default: ({ cartItems, onUpdateQuantity, onRemoveItem }) => (
+  default: ({ cartItems }) => (
     <div data-testid="cart-mock">Cart Mock - Items: {cartItems.length}</div>
   ),
 }));

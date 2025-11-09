@@ -1,11 +1,10 @@
 // Written with some help from Claude code
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { BrowserRouter, MemoryRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 // Import the ProtectedRoute component logic
 function ProtectedRoute({ children }) {
-  const { Navigate } = require("react-router-dom");
   const user = localStorage.getItem("user");
   if (!user) return <Navigate to="/" replace />;
   return children;
