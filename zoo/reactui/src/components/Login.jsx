@@ -1,8 +1,7 @@
 import "../styles/LoginPage.css";
-import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 
-export default function login() {
+export default function Login() {
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {

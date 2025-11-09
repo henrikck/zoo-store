@@ -29,6 +29,15 @@ components:
       cpuLimit: 2000m
       cpuRequest: 1000m
       mountSources: true
+      endpoints:
+        - name: backend
+          targetPort: 8080
+          exposure: public
+          protocol: http
+        - name: frontend
+          targetPort: 5173
+          exposure: public
+          protocol: http
       env:
         - name: MAVEN_OPTS
           value: "-Xmx2G"
