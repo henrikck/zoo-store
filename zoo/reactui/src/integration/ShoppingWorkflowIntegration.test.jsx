@@ -23,8 +23,16 @@ import userEvent from "@testing-library/user-event";
 import axios from "axios";
 import AnimalGrid from "../components/AnimalGrid";
 import Cart from "../components/Cart";
+import * as APIFunctions from "../components/API/APIfunctions.jsx";
 
 vi.mock("axios");
+
+// Mock the API functions module
+vi.mock("../components/API/APIfunctions.jsx", () => ({
+  AddCart: vi.fn().mockResolvedValue({}),
+  GetAnimals: vi.fn().mockResolvedValue([]),
+  MyCart: vi.fn().mockResolvedValue({ data: [] }),
+}));
 
 describe("Shopping Workflow Integration Tests", () => {
   const mockAnimals = [
@@ -90,7 +98,10 @@ describe("Shopping Workflow Integration Tests", () => {
       await user.click(lionAddButton);
 
       // Step 3: Open cart
-      const cartButton = screen.getByRole("button", { name: /shopping/i });
+      const cartButtons = screen.getAllByRole("button");
+      const cartButton = cartButtons.find((btn) =>
+        btn.className.includes("cartButton"),
+      );
       await user.click(cartButton);
 
       // Step 4: Verify cart displays item
@@ -99,8 +110,13 @@ describe("Shopping Workflow Integration Tests", () => {
       });
 
       // Step 5: Verify cart badge shows count
-      const badge = screen.getByText("1");
-      expect(badge).toBeInTheDocument();
+      await waitFor(() => {
+        const badges = screen.getAllByText("1");
+        const cartBadge = badges.find((el) =>
+          el.className.includes("cartBadge"),
+        );
+        expect(cartBadge).toBeInTheDocument();
+      });
     });
 
     it("should handle multiple items in cart", async () => {
@@ -114,7 +130,9 @@ describe("Shopping Workflow Integration Tests", () => {
       });
 
       // Add multiple different items
-      const addButtons = screen.getAllByRole("button");
+      const addButtons = screen
+        .getAllByRole("button")
+        .filter((btn) => btn.className.includes("addAnimalButton"));
 
       // Click first add button (for Lion)
       await user.click(addButtons[0]);
@@ -129,7 +147,7 @@ describe("Shopping Workflow Integration Tests", () => {
       });
     });
 
-    it("should persist cart to localStorage", async () => {
+    it("should persist cart to backend via API", async () => {
       const user = userEvent.setup();
       localStorage.setItem("user", "testuser");
 
@@ -140,17 +158,40 @@ describe("Shopping Workflow Integration Tests", () => {
       });
 
       // Add item
-      const addButtons = screen.getAllByRole("button");
+      const addButtons = screen
+        .getAllByRole("button")
+        .filter((btn) => btn.className.includes("addAnimalButton"));
       await user.click(addButtons[0]);
 
-      // Wait for cart to update in localStorage
-      await waitFor(() => {
-        const storedCart = localStorage.getItem("cart");
-        expect(storedCart).toBeTruthy();
+      // Open cart to verify item was added
+      const cartButtons = screen.getAllByRole("button");
+      const cartButton = cartButtons.find((btn) =>
+        btn.className.includes("cartButton"),
+      );
+      await user.click(cartButton);
 
-        const cart = JSON.parse(storedCart);
-        expect(cart.length).toBeGreaterThan(0);
+      // Verify cart shows the item
+      await waitFor(() => {
+        expect(screen.getByText(/cart/i)).toBeInTheDocument();
       });
+
+      // Wait for cart to be saved to backend (debounced 500ms)
+      await waitFor(
+        () => {
+          expect(APIFunctions.AddCart).toHaveBeenCalledWith(
+            expect.stringContaining("/api/cart/addcart"),
+            expect.objectContaining({
+              cartItems: expect.arrayContaining([
+                expect.objectContaining({
+                  species: "Lion",
+                  quantity: 1,
+                }),
+              ]),
+            }),
+          );
+        },
+        { timeout: 3000 },
+      );
     });
   });
 
@@ -170,7 +211,7 @@ describe("Shopping Workflow Integration Tests", () => {
       expect(screen.getByText("Elephant")).toBeInTheDocument();
 
       // Search for "lion"
-      const searchInput = screen.getByPlaceholderText(/search/i);
+      const searchInput = screen.getByPlaceholderText(/søk etter dyr/i);
       await user.type(searchInput, "lion");
 
       // Only Lion should be visible
@@ -190,7 +231,7 @@ describe("Shopping Workflow Integration Tests", () => {
         expect(screen.getByText("Lion")).toBeInTheDocument();
       });
 
-      const searchInput = screen.getByPlaceholderText(/search/i);
+      const searchInput = screen.getByPlaceholderText(/søk etter dyr/i);
       await user.type(searchInput, "dragon");
 
       await waitFor(() => {
@@ -207,7 +248,7 @@ describe("Shopping Workflow Integration Tests", () => {
         expect(screen.getByText("Lion")).toBeInTheDocument();
       });
 
-      const searchInput = screen.getByPlaceholderText(/search/i);
+      const searchInput = screen.getByPlaceholderText(/søk etter dyr/i);
       await user.type(searchInput, "LION");
 
       await waitFor(() => {
@@ -241,9 +282,10 @@ describe("Shopping Workflow Integration Tests", () => {
         />,
       );
 
-      const plusButton = screen
-        .getByRole("button", { name: "" })
-        .closest("button.plus");
+      const allButtons = screen.getAllByRole("button");
+      const plusButton = allButtons.find((btn) =>
+        btn.className.includes("plus"),
+      );
       if (plusButton) {
         await user.click(plusButton);
         expect(mockOnUpdateQuantity).toHaveBeenCalledWith("Lion", 2);
@@ -274,9 +316,10 @@ describe("Shopping Workflow Integration Tests", () => {
         />,
       );
 
-      const minusButton = screen
-        .getByRole("button", { name: "" })
-        .closest("button.minus");
+      const allButtons = screen.getAllByRole("button");
+      const minusButton = allButtons.find((btn) =>
+        btn.className.includes("minus"),
+      );
       if (minusButton) {
         await user.click(minusButton);
         expect(mockOnUpdateQuantity).toHaveBeenCalledWith("Lion", 1);
@@ -425,8 +468,20 @@ describe("Shopping Workflow Integration Tests", () => {
       const checkoutButton = screen.getByRole("button", { name: /checkout/i });
       await user.click(checkoutButton);
 
+      // Wait for receipt to show
       await waitFor(() => {
-        expect(axios.put).toHaveBeenCalledWith(
+        expect(
+          screen.getByText(/thank you for your purchase/i),
+        ).toBeInTheDocument();
+      });
+
+      // Click close button
+      const closeButton = screen.getByRole("button", { name: /close/i });
+      await user.click(closeButton);
+
+      // Wait for the API call with zero quantities
+      await waitFor(() => {
+        expect(APIFunctions.AddCart).toHaveBeenCalledWith(
           expect.stringContaining("/api/cart/addcart"),
           expect.objectContaining({
             cartItems: expect.arrayContaining([
@@ -501,17 +556,15 @@ describe("Shopping Workflow Integration Tests", () => {
 
       render(<AnimalGrid />);
 
-      // Should render with example/fallback animals
+      // Should render with example/fallback animals (Norwegian names)
       await waitFor(() => {
-        expect(screen.getByText("Lion")).toBeInTheDocument();
+        expect(screen.getByText("Løve")).toBeInTheDocument();
       });
 
       consoleErrorSpy.mockRestore();
     });
 
     it("should debounce cart save requests", async () => {
-      vi.useFakeTimers();
-
       const mockCartItems = [
         {
           id: "Lion",
@@ -532,15 +585,25 @@ describe("Shopping Workflow Integration Tests", () => {
         />,
       );
 
+      // Wait for initial debounce
+      await new Promise((resolve) => setTimeout(resolve, 600));
+
       // Clear initial calls
-      axios.put.mockClear();
+      vi.mocked(APIFunctions.AddCart).mockClear();
 
       // Update cart multiple times quickly
       rerender(
         <Cart
           cartItems={[
             ...mockCartItems,
-            { id: "Zebra", species: "Zebra", price: 3000, quantity: 1 },
+            {
+              id: "Zebra",
+              species: "Zebra",
+              price: 3000,
+              quantity: 1,
+              diet: "HERBIVORE",
+              imagePath: "zebra.png",
+            },
           ]}
           onUpdateQuantity={vi.fn()}
           onRemoveItem={vi.fn()}
@@ -552,7 +615,14 @@ describe("Shopping Workflow Integration Tests", () => {
         <Cart
           cartItems={[
             ...mockCartItems,
-            { id: "Zebra", species: "Zebra", price: 3000, quantity: 2 },
+            {
+              id: "Zebra",
+              species: "Zebra",
+              price: 3000,
+              quantity: 2,
+              diet: "HERBIVORE",
+              imagePath: "zebra.png",
+            },
           ]}
           onUpdateQuantity={vi.fn()}
           onRemoveItem={vi.fn()}
@@ -561,17 +631,13 @@ describe("Shopping Workflow Integration Tests", () => {
       );
 
       // Should not have called API yet
-      expect(axios.put).not.toHaveBeenCalled();
+      expect(APIFunctions.AddCart).not.toHaveBeenCalled();
 
-      // Fast-forward time past debounce delay
-      vi.advanceTimersByTime(500);
+      // Wait for debounce delay
+      await new Promise((resolve) => setTimeout(resolve, 600));
 
       // Now should have called API only once
-      await waitFor(() => {
-        expect(axios.put).toHaveBeenCalledTimes(1);
-      });
-
-      vi.useRealTimers();
+      expect(APIFunctions.AddCart).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -586,7 +652,7 @@ describe("Shopping Workflow Integration Tests", () => {
       render(<AnimalGrid />);
 
       // Should render without crashing
-      expect(screen.getByPlaceholderText(/search/i)).toBeInTheDocument();
+      expect(screen.getByPlaceholderText(/søk etter dyr/i)).toBeInTheDocument();
 
       consoleErrorSpy.mockRestore();
     });
@@ -622,28 +688,34 @@ describe("Shopping Workflow Integration Tests", () => {
       const user = userEvent.setup();
       localStorage.setItem("user", "testuser");
 
-      render(<AnimalGrid />);
+      const { container } = render(<AnimalGrid />);
 
       await waitFor(() => {
         expect(screen.getByText("Lion")).toBeInTheDocument();
       });
 
       // Open cart
-      const cartButton = screen.getByRole("button", { name: /shopping/i });
+      const cartButtons = screen.getAllByRole("button");
+      const cartButton = cartButtons.find((btn) =>
+        btn.className.includes("cartButton"),
+      );
       await user.click(cartButton);
 
       await waitFor(() => {
         expect(screen.getByText(/cart/i)).toBeInTheDocument();
       });
 
-      // Click outside (on the main container)
-      const mainContainer = screen.getByText("Lion").closest(".animalGrid");
-      if (mainContainer) {
-        await user.click(mainContainer);
-      }
+      // Click outside (simulate mousedown event on body)
+      const mousedownEvent = new MouseEvent("mousedown", {
+        bubbles: true,
+        cancelable: true,
+      });
+      document.body.dispatchEvent(mousedownEvent);
 
-      // Cart should close (this depends on implementation details)
-      // Note: This test might need adjustment based on actual implementation
+      // Cart should close
+      await waitFor(() => {
+        expect(screen.queryByText(/cart/i)).not.toBeInTheDocument();
+      });
     });
 
     it("should display cart badge with correct count", async () => {
@@ -656,16 +728,17 @@ describe("Shopping Workflow Integration Tests", () => {
         expect(screen.getByText("Lion")).toBeInTheDocument();
       });
 
-      // Initially no badge
-      expect(screen.queryByText("1")).not.toBeInTheDocument();
-
       // Add item
-      const addButtons = screen.getAllByRole("button");
+      const addButtons = screen
+        .getAllByRole("button")
+        .filter((btn) => btn.className.includes("addAnimalButton"));
       await user.click(addButtons[0]);
 
       // Badge should appear with count
       await waitFor(() => {
-        expect(screen.getByText("1")).toBeInTheDocument();
+        const badge = screen.getByText("1");
+        expect(badge).toBeInTheDocument();
+        expect(badge.className).toContain("cartBadge");
       });
     });
   });

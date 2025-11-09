@@ -95,13 +95,16 @@ describe("Cart Component", () => {
         cartItems={sampleCartItems}
         onUpdateQuantity={mockUpdateQuantity}
         onRemoveItem={mockRemoveItem}
+        username="testuser"
       />,
     );
     const allButtons = screen.getAllByRole("button");
 
-    // Button order for first item: Remove (0), Minus (1), Plus (2)
-    const firstItemPlusButton = allButtons[2];
-    fireEvent.click(firstItemPlusButton);
+    // Find the plus button by class name to be more reliable
+    const plusButtons = allButtons.filter((btn) =>
+      btn.className.includes("plus"),
+    );
+    fireEvent.click(plusButtons[0]);
 
     expect(mockUpdateQuantity).toHaveBeenCalledWith("1", 3);
   });
@@ -112,13 +115,16 @@ describe("Cart Component", () => {
         cartItems={sampleCartItems}
         onUpdateQuantity={mockUpdateQuantity}
         onRemoveItem={mockRemoveItem}
+        username="testuser"
       />,
     );
-    const minusButtons = screen.getAllByRole("button");
+    const allButtons = screen.getAllByRole("button");
 
-    // Find first minus button (should be enabled since quantity is 2)
-    const firstItemMinusButton = minusButtons[1]; // After remove button
-    fireEvent.click(firstItemMinusButton);
+    // Find the minus button by class name to be more reliable
+    const minusButtons = allButtons.filter((btn) =>
+      btn.className.includes("minus"),
+    );
+    fireEvent.click(minusButtons[0]);
 
     expect(mockUpdateQuantity).toHaveBeenCalledWith("1", 1);
   });

@@ -45,9 +45,7 @@ describe("AnimalGrid Component", () => {
     render(<AnimalGrid />);
 
     await waitFor(() => {
-      expect(axios.get).toHaveBeenCalledWith(
-        "http://localhost:8080/api/animals",
-      );
+      expect(axios.get).toHaveBeenCalledWith("/api/animals");
     });
   });
 
