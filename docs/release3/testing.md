@@ -5,6 +5,7 @@
 ```bash
 # Run all tests
 npm run test
+mvn clean test
 
 # Run with coverage report
 npm run coverage
@@ -69,3 +70,48 @@ function Header() {
 - Many of the tests were written with the help of Claude code.
 - Before writing any tests, research was conducted to ensure best practices were followed and that the best libraries were used.
 - After writing tests, they were reviewed and refined to ensure clarity and maintainability.
+
+## How to Extend These Tests
+### Adding a New Backend Test
+```java
+@SpringBootTest
+@AutoConfigureMockMvc
+class MyNewIntegrationTest {
+    @Autowired private MockMvc mockMvc;
+    @Autowired private ObjectMapper mapper;
+
+    @Test
+    void myTest(@TempDir Path tempDir) throws Exception {
+        // Use TestFixtures for common data
+        Map<String, Object> cart = TestFixtures.createSingleItemCartRequest(
+            "Lion", 1000, 1, "lion.png", "CARNIVORE"
+        );
+
+        // Perform API call
+        mockMvc.perform(put("/api/cart/addcart")
+            .param("username", "testuser")
+            .content(toJson(cart)))
+            .andExpect(status().isOk());
+    }
+}
+```
+
+### Adding a New Frontend Test
+```javascript
+describe("My New Integration Test", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    localStorage.clear();
+    axios.get.mockResolvedValue({ data: mockData });
+  });
+
+  it("should test my workflow", async () => {
+    const user = userEvent.setup();
+    render(<MyComponent />);
+
+    await waitFor(() => {
+      expect(screen.getByText("expected")).toBeInTheDocument();
+    });
+  });
+});
+```
