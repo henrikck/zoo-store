@@ -1,35 +1,103 @@
-schemaVersion: 2.1.0
+schemaVersion: 2.2.0
 metadata:
   name: zoo-javafx
-attributes:
-  che-editor: eclipse/che-theia/latest
+  version: 1.0.0
+  displayName: Zoo Project
+  description: Zoo management application with JavaFX UI and Spring Boot backend
+  tags:
+    - Java
+    - Maven
+    - JavaFX
+    - Spring Boot
+  projectType: Maven
+  language: Java
+
+projects:
+  - name: zoo-project
+    git:
+      remotes:
+        origin: https://git.ntnu.no/IT1901-2025-groups/gr2502.git
+      checkoutFrom:
+        revision: main
+
 components:
-  - name: maven
+  - name: tools
     container:
-      image: quay.io/eclipse/che-java21-maven:latest
-      memoryLimit: 3Gi
+      image: quay.io/devfile/universal-developer-image:latest
+      memoryLimit: 4Gi
+      memoryRequest: 2Gi
+      cpuLimit: 2000m
+      cpuRequest: 1000m
       mountSources: true
-      command:
-        - tail
-        - -f
-        - /dev/null
+      endpoints:
+        - name: backend
+          targetPort: 8080
+          exposure: public
+          protocol: http
+        - name: frontend
+          targetPort: 5173
+          exposure: public
+          protocol: http
       env:
         - name: MAVEN_OPTS
           value: "-Xmx2G"
+        - name: JAVA_HOME
+          value: "/usr/lib/jvm/java-21-openjdk"
+
 commands:
   - id: build
     exec:
-      component: maven
+      label: "Build project"
+      component: tools
       commandLine: "mvn clean install -DskipTests"
-      workingDir: ${PROJECT_SOURCE}
+      workingDir: ${PROJECT_SOURCE}/zoo
       group:
         kind: build
         isDefault: true
-  - id: run-ui
+
+  - id: build-with-tests
     exec:
-      component: maven
-      commandLine: "cd zoo/fxui && mvn javafx:run"
-      workingDir: ${PROJECT_SOURCE}
+      label: "Build with tests"
+      component: tools
+      commandLine: "mvn clean install"
+      workingDir: ${PROJECT_SOURCE}/zoo
+      group:
+        kind: build
+
+  - id: run-backend
+    exec:
+      label: "Run Spring Boot backend"
+      component: tools
+      commandLine: "cd server && mvn spring-boot:run"
+      workingDir: ${PROJECT_SOURCE}/zoo
       group:
         kind: run
+        isDefault: true
+
+  - id: install-frontend
+    exec:
+      label: "Install React frontend dependencies"
+      component: tools
+      commandLine: "npm install"
+      workingDir: ${PROJECT_SOURCE}/zoo/reactui
+      group:
+        kind: build
+
+  - id: run-frontend
+    exec:
+      label: "Run React frontend"
+      component: tools
+      commandLine: "npm run dev"
+      workingDir: ${PROJECT_SOURCE}/zoo/reactui
+      group:
+        kind: run
+
+  - id: test
+    exec:
+      label: "Run tests"
+      component: tools
+      commandLine: "mvn test"
+      workingDir: ${PROJECT_SOURCE}/zoo
+      group:
+        kind: test
         isDefault: true
