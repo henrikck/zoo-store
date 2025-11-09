@@ -35,4 +35,7 @@ I denne releasen har vi delt prosjektet i en backend og en frontend, forbedret k
 - All kode er koblet til issues i GitLab  
 - Endringer håndteres gjennom pull requests med code review  
 - Kvalitetssikring utføres med CheckStyle, SpotBugs og Prettier  
-- Dokumentasjon og UML-diagrammer ligger i `/docs/release3`  
+- Dokumentasjon og UML-diagrammer ligger i `/docs/release3`
+
+## Brukerhistorie 6
+Miriam Johanson er helt tom for lagringsplass på pc'en hennes. Heldigvis har Zoo en nettside som kjøres på React slik at hun kan bruke applikasjonen uten å kjøre den lokalt.
