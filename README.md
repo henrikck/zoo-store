@@ -2,9 +2,9 @@
 
 A full-stack web shop for zoo animals: browse, search, filter and sort the catalogue, then build a cart that is saved per user.
 
-**Spring Boot REST API** in Java 17, a **React 19 + Vite** frontend, and a multi-module Maven build with automated tests and quality gates on both sides. The app started as a JavaFX desktop client and was migrated to React during the project. The JavaFX UI is still included.
+Spring Boot REST API in Java 17, a React 19 + Vite frontend, and a multi-module Maven build with tests and linting on both sides. The app started as a JavaFX desktop client and was migrated to React during the project. The JavaFX UI is still included.
 
-> Group project in **IT1901 Informatics, Project I** at NTNU, autumn 2025. Delivered in three releases (GA1–GA3).
+> Group project in IT1901 Informatics, Project I at NTNU, autumn 2025. Delivered in three releases (GA1–GA3).
 
 ![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2-6DB33F?logo=springboot&logoColor=white)
@@ -20,11 +20,11 @@ A full-stack web shop for zoo animals: browse, search, filter and sort the catal
 
 ## Features
 
-- **Catalogue** with images, species, price and diet for every animal
-- **Search** by name, **filter** by diet (carnivore, herbivore, omnivore) and **sort** by name or price
-- **Shopping cart** with quantity per animal, a running total and a downloadable receipt
-- **Per-user persistence**: log in with a username and your saved cart is restored
-- **Two clients, one API**: the React web app and the JavaFX desktop app talk to the same REST backend
+- Catalogue with images, species, price and diet for every animal
+- Search by name, filter by diet (carnivore, herbivore, omnivore) and sort by name or price
+- Shopping cart with quantity per animal, a running total and a downloadable receipt
+- Per-user persistence: log in with a username and your saved cart is restored
+- Two clients, one API: the React web app and the JavaFX desktop app talk to the same REST backend
 
 ## Architecture
 
